@@ -37,12 +37,22 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 6. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
 7. [컨테이너와 배포](Backend/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%99%80%20%EB%B0%B0%ED%8F%AC.md) - 끊김 없이 새 버전으로 바꾸기
 8. [관측성](Backend/%EA%B4%80%EC%B8%A1%EC%84%B1.md) - 왜 느린지 데이터로 답하기
+9. [스프링 핵심](Backend/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%95%B5%EC%8B%AC.md) - @Transactional이 안 먹히는 이유
+10. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
+11. [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md) - 느린 쿼리를 짐작 없이 고치기
+12. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
+
+<br>
+
+## Git
+- [Git 협업](Git/Git%20%ED%98%91%EC%97%85.md)
 
 <br>
 
 ## Language
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
 - [JavaScript](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/JavaScript.md)
+- [JVM과 가비지 컬렉션](Language/JVM%EA%B3%BC%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98.md)
 
 <br>
 
