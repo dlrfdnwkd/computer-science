@@ -1,4 +1,4 @@
-# 힙 정렬(Merge Sort)
+# 힙 정렬(Heap Sort)
 
 ## 순서
 1. [정의](#정의)
@@ -31,7 +31,7 @@
     }
     
     for(int i=n-1;i>0;i--){
-      swap(array, 0. i);
+      swap(array, 0, i);
       heapify(array, i, 0);
     }
   }
@@ -51,7 +51,7 @@
     
     if(i != parent){
       swap(array, parent, i);
-      heapfity(array, n, parent);
+      heapify(array, n, parent);
     }
   }
   

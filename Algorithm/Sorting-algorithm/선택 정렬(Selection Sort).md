@@ -11,7 +11,7 @@
   
 ## 복잡도
   - 시간복잡도 O(n^2)
-  - 공간복잡도 O(n)
+  - 공간복잡도 O(1) *(입력 배열을 뺀 추가 공간)*
 
 ## 동작과정
   1. 주어진 리스트 중에 최소값을 찾는다.
@@ -28,8 +28,9 @@
         if(array[j] < array[min_index])
           min_index = j;
       }
-      temp = array[mn_index];
+      temp = array[min_index];
       array[min_index] = array[i];
       array[i] = temp;
     }
+  }
   ```

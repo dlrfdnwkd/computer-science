@@ -24,8 +24,7 @@
   
 ## 코드
   ```java
-  int n = array.length;
-  int[] temp = new int[n];
+  int[] temp;  // 호출하기 전에 temp = new int[array.length]로 만들어 둔다
   public void merge_sort(int[] array, int start, int end){
     if(start<end){
       int mid = (start+end) / 2;
