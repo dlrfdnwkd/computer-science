@@ -66,7 +66,7 @@ INSERT INTO idempotency_keys (user_id, idem_key, request_hash)
 VALUES (1, '8e03978e-40d5-43e8-bc93-6894a57f9324', '요청 본문의 SHA-256')
 ON CONFLICT DO NOTHING;
 -- 1행 추가: 처음 온 요청 → 처리하고 응답을 저장
--- 0행 추가: 이미 온 요청 → 저장된 응답을 반환
+-- 0행 추가: 이미 온 요청 → request_hash가 같으면 저장된 응답을 반환, 다르면 422
 ```
 
 `Idempotency-Key` 헤더는 널리 쓰이지만 **아직 정식 표준이 아니라 IETF 초안**이다(초안 09, 2026-12-26 확인). 초안은 같은 키로 다른 내용을 보내면 `422`, 첫 요청을 아직 처리 중이면 `409`를 권한다.
