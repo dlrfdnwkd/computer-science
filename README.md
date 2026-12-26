@@ -16,6 +16,12 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 <br>
 
+## 개발 방식
+- [읽기 좋은 코드](Design/%EC%9D%BD%EA%B8%B0%20%EC%A2%8B%EC%9D%80%20%EC%BD%94%EB%93%9C.md) - 바꿀 때 한 곳만 고치면 되게
+- [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
+
+<br>
+
 ## Algorithm
 - [선택 정렬(Selection Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%EC%84%A0%ED%83%9D%20%EC%A0%95%EB%A0%AC(Selection%20Sort).md)
 - [삽입 정렬(Insertion Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%EC%82%BD%EC%9E%85%20%EC%A0%95%EB%A0%AC(Insertion%20Sort).md)
@@ -23,6 +29,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [퀵 정렬(Quick Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%80%B5%20%EC%A0%95%EB%A0%AC(Quick%20Sort).md)
 - [힙 정렬(Heap Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%9E%99%20%EC%A0%95%EB%A0%AC(Heap%20Sort).md)
 - [합병 정렬(Merge Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC(Merge%20Sort).md)
+- [탐색 알고리즘](Algorithm/%ED%83%90%EC%83%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98.md)
 
 <br>
 
@@ -59,6 +66,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 ## Language
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
+- [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md)
 - [JavaScript](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/JavaScript.md)
 - [JVM과 가비지 컬렉션](Language/JVM%EA%B3%BC%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98.md)
 
@@ -66,6 +74,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 ## Network
 - [HTTP vs HTTPS](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/HTTP%20vs%20HTTPS.md)
+- [실시간 통신](Network/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%ED%86%B5%EC%8B%A0.md)
 - [OSI 7계층](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/OSI%207%EA%B3%84%EC%B8%B5.md)
 - [TCP와 UDP](Network/TCP%EC%99%80%20UDP.md)
 - [브라우저에 주소를 입력하면](Network/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%20%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9E%85%EB%A0%A5%ED%95%98%EB%A9%B4.md)
