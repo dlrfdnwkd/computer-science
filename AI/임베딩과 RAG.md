@@ -77,7 +77,7 @@ LIMIT 5;
 
 `HNSW` 같은 인덱스는 빠른 대신 가장 가까운 것을 가끔 놓치는 **근사** 검색이다. 데이터가 적으면 인덱스 없이 정확하게 찾는 편이 낫다.
 
-`WHERE`로 거르면서 HNSW를 쓰면 결과가 모자랄 수 있다. `team_id`에도 인덱스를 만들고, pgvector 1.0 전 버전이라면 `SET hnsw.iterative_scan = strict_order;`를 켠다.
+`WHERE`로 거르면서 HNSW를 쓰면 결과가 모자랄 수 있다. `team_id`에도 인덱스를 만들고, pgvector 0.8 이상 1.0 미만이라면 `SET hnsw.iterative_scan = strict_order;`를 켠다.
 
 ## 실무에서 자주 하는 실수
 - **답이 틀리면 프롬프트부터 고친다.** 먼저 **찾아온 자료에 정답이 있었는지** 본다. 없었다면 검색 문제다.

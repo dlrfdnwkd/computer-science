@@ -22,7 +22,7 @@ flowchart LR
 |---|---|---|
 | 토큰(Token) | 글을 나눈 조각. 단어보다 작을 수 있다 | 요금, 길이 제한, 속도의 단위. 같은 글도 모델마다 개수가 다르다 |
 | 컨텍스트 윈도(Context Window) | 한 번에 볼 수 있는 최대 토큰 수. 입력과 출력을 합친다 | 넘치면 오류가 나거나 답이 중간에 끊긴다 |
-| 온도(Temperature) | 고를 때의 무작위 정도 | 낮추면 덜 흔들린다. 0이어도 완전히 같다는 보장은 없고, 바꿀 수 없는 모델도 있다 |
+| 온도(Temperature) | 고를 때의 무작위 정도 | 낮추면 덜 흔들린다. 0이어도 완전히 같다는 보장은 없고, 모델이나 추론 설정에 따라 바꿀 수 없기도 하다 |
 | 추론(Reasoning) | 답하기 전에 중간 과정을 더 생성하는 것 | 어려운 문제에 도움이 되지만 시간과 비용이 늘 수 있다 |
 
 ### 모델은 기억하지 않는다
@@ -71,4 +71,4 @@ flowchart LR
 - [Lost in the Middle (2023)](https://arxiv.org/abs/2307.03172)
 - [Claude Docs - Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Claude Docs - Glossary](https://platform.claude.com/docs/en/about-claude/glossary)
-- [OpenAI Docs - Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) - 온도를 바꿀 수 없는 모델 예
+- [OpenAI Docs - Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) - 추론을 켜면 온도 설정이 거절될 수 있는 예
