@@ -16,7 +16,7 @@
 | 데이터 경계 | 없다. 이어진 바이트 흐름이다 | 보낸 단위가 유지된다 |
 | 쓰는 곳 | HTTP/1.1, HTTP/2, DB 연결 | DNS 조회, 실시간 음성·영상, HTTP/3(QUIC) |
 
-HTTP/3은 UDP 위의 **QUIC**이 순서와 재전송을 맡는다. "UDP라서 유실된다"가 아니라 그 일을 QUIC이 대신 하는 것이다.
+HTTP/3은 UDP 위의 **QUIC**이 스트림별 순서와 재전송을 맡는다. "UDP라서 유실된다"가 아니라 그 일을 QUIC이 대신 하는 것이다.
 
 ### 연결 맺기: 3-way handshake
 ```mermaid
@@ -62,3 +62,4 @@ sequenceDiagram
 - [RFC 9293 - Transmission Control Protocol (TCP)](https://www.rfc-editor.org/rfc/rfc9293.html)
 - [RFC 768 - User Datagram Protocol](https://www.rfc-editor.org/rfc/rfc768.html)
 - [RFC 9000 - QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)
+- [AWS - Application Load Balancer 속성 (유휴 시간)](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html)
