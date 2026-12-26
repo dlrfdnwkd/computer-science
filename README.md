@@ -40,6 +40,14 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 <br>
 
+## Data-structure
+코드가 느려지는 이유를 미리 알아채는 기본기다.
+
+1. [시간복잡도와 자료구조 선택](Data-structure/%EC%8B%9C%EA%B0%84%EB%B3%B5%EC%9E%A1%EB%8F%84%EC%99%80%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%20%EC%84%A0%ED%83%9D.md) - 무엇을 언제 쓸지 고르기
+2. [해시 테이블](Data-structure/%ED%95%B4%EC%8B%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94.md) - HashMap이 동작하는 방식
+
+<br>
+
 ## Language
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
 - [JavaScript](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/JavaScript.md)
@@ -49,6 +57,17 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 ## Network
 - [HTTP vs HTTPS](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/HTTP%20vs%20HTTPS.md)
 - [OSI 7계층](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/OSI%207%EA%B3%84%EC%B8%B5.md)
+- [TCP와 UDP](Network/TCP%EC%99%80%20UDP.md)
+- [브라우저에 주소를 입력하면](Network/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%20%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9E%85%EB%A0%A5%ED%95%98%EB%A9%B4.md)
+
+<br>
+
+## OS
+서버가 느리거나 멈추는 이유를 설명해 주는 바탕이다. 위에서부터 읽는다.
+
+1. [프로세스와 스레드](OS/%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%EC%99%80%20%EC%8A%A4%EB%A0%88%EB%93%9C.md) - 스레드를 늘리면 왜 빨라지지 않을까
+2. [동기화와 교착상태](OS/%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EA%B5%90%EC%B0%A9%EC%83%81%ED%83%9C.md) - 동시에 바꿔도 안전하게
+3. [메모리와 가상 메모리](OS/%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EC%83%81%20%EB%A9%94%EB%AA%A8%EB%A6%AC.md) - 메모리가 모자라면 생기는 일
 
 <br>
 
