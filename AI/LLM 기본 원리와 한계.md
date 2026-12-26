@@ -71,3 +71,4 @@ flowchart LR
 - [Lost in the Middle (2023)](https://arxiv.org/abs/2307.03172)
 - [Claude Docs - Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Claude Docs - Glossary](https://platform.claude.com/docs/en/about-claude/glossary)
+- [OpenAI Docs - Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) - 온도를 바꿀 수 없는 모델 예
