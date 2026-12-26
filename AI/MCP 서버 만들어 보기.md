@@ -81,7 +81,7 @@ def handle(method, params):
     meta = params.get("_meta") or {}
     version = meta.get(META + "protocolVersion")
     if version is None or META + "clientCapabilities" not in meta:
-        raise RpcError(-32602, "Missing required _meta fields")
+        raise RpcError(-32602, f"Missing required _meta fields. Supported versions: {VERSION}")
     if version != VERSION:
         raise RpcError(-32022, "Unsupported protocol version",
                        {"supported": [VERSION], "requested": version})
@@ -100,6 +100,8 @@ def reply(line):
         request = json.loads(line)
     except ValueError:
         return {"jsonrpc": "2.0", "error": {"code": -32700, "message": "Parse error"}}
+    if not isinstance(request, dict):
+        return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
     if "id" not in request:                                  # 알림에는 답하지 않는다
         return None
     answer = {"jsonrpc": "2.0", "id": request["id"]}
@@ -109,18 +111,21 @@ def reply(line):
         return {**answer, "result": {"resultType": "complete", **result, "_meta": info}}
     except RpcError as e:
         return {**answer, "error": e.error}
+    except Exception:                                        # 요청 하나 때문에 서버가 죽지 않게 한다
+        return {**answer, "error": {"code": -32603, "message": "Internal error"}}
 
 
 if __name__ == "__main__":
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    sys.stderr.reconfigure(encoding="utf-8")
     for line in sys.stdin:                                   # 입력이 닫히면 반복이 끝나고 종료한다
         answer = reply(line)
         if answer is not None:
             print(json.dumps(answer, ensure_ascii=False), flush=True)
 ```
 
-원리를 보여 주는 코드라 요청의 모양을 모두 검사하지는 않는다. 진행 상황, 취소, 구독도 다루지 않는다.
+원리를 보여 주는 코드라 요청의 모양을 모두 검사하지는 않는다. **스키마는 안내일 뿐 저절로 검사되지 않는다.** 이 코드는 `order_id`만 확인하므로, 스키마에 없는 값이 더 와도 거절하지 않는다. 실제로는 모든 입력을 스키마로 검증한다. 진행 상황, 취소, 구독도 다루지 않는다.
 
 ### 직접 불러 보기
 AI 앱이 하는 일을 흉내 낸다. 같은 폴더에서 실행한다.
