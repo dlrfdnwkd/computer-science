@@ -5,7 +5,7 @@
 ## HTTP
 **HTTP**란 **HyperText Transfer Protocol**로 웹(WWW)에서 서버와 클라이언트가 데이터를 주고 받기 위한 요청/응답(request/response)하는 프로토콜이다.  
 **응용 계층 레벨의 프로토콜**이다. HTTP/1.1과 HTTP/2는 TCP 위에서, HTTP/3은 UDP 기반의 QUIC 위에서 동작한다.  
-**평문 데이터**를 주고 받는다.
+TLS 없이 쓰는 HTTP(`http://`)는 **평문 데이터**를 주고 받는다. HTTP/3은 항상 암호화된다.
 
 <br>
 
