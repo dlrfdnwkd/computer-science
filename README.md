@@ -26,6 +26,12 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 <br>
 
+## Database
+- [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) - 그럴듯하게 틀린 결과 피하기
+- [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+
+<br>
+
 ## Backend
 백엔드 개발자가 먼저 알아 둘 것만 골랐다. 처음이라면 위에서부터 읽는다.
 
@@ -41,12 +47,15 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 <br>
 
 ## Language
+- [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md)
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
 - [JavaScript](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/JavaScript.md)
 
 <br>
 
 ## Network
+- [HTTP 핵심](Network/HTTP%20%ED%95%B5%EC%8B%AC.md)
+- [IP와 클라우드 네트워크](Network/IP%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.md)
 - [HTTP vs HTTPS](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/HTTP%20vs%20HTTPS.md)
 - [OSI 7계층](https://github.com/dlrfdnwkd/computer-science/blob/main/Network/OSI%207%EA%B3%84%EC%B8%B5.md)
 
