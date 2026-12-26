@@ -37,8 +37,8 @@
     * #### let, const
       > 초기화 하기 전 참조에러
       ```javascript
-        console.log(name);  //RefrenceError
-        name = "Hoisting"; //RefrenceError
+        console.log(name);  //ReferenceError
+        name = "Hoisting"; //ReferenceError
         let name;
       ```
       
