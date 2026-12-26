@@ -60,6 +60,7 @@ git push -u origin feature/order-cancel
 ## 이어서 읽기
 - [테스트](../Backend/테스트.md)
 - [컨테이너와 배포](../Backend/컨테이너와%20배포.md)
+- [CI와 CD](../Backend/CI와%20CD.md)
 
 ## Reference
 확인 날짜: 2026-12-26
