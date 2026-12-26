@@ -54,3 +54,13 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 ## Web
 - [Web Server vs WAS](https://github.com/dlrfdnwkd/computer-science/blob/main/Web/Web%20Server%20vs%20WAS.md)
+- [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md)
+
+<br>
+
+## Backend 운영과 설계
+서비스가 커지거나 멈췄을 때 필요한 것들이다.
+
+- [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
+- [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
+- [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) - 당황해도 따라갈 수 있는 순서
