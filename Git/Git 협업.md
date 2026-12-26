@@ -34,10 +34,11 @@ git push -u origin feature/order-cancel
 ### 되돌리기
 | 상황 | 명령 | 조심할 점 |
 |---|---|---|
-| 아직 커밋하지 않은 변경 버리기 | `git restore 파일` | 되살릴 수 없다 |
+| 아직 `git add`하지 않은 변경 버리기 | `git restore 파일` | 되살릴 수 없다 |
+| 이미 `git add`한 변경까지 버리기 | `git restore --staged --worktree 파일` | 되살리기 어렵다 |
 | 올리기 전 마지막 커밋 고치기 | `git commit --amend` | 이미 올렸다면 쓰지 않는다 |
 | 올리기 전 커밋 취소, 변경은 남기기 | `git reset --soft HEAD~1` | |
-| **이미 올린 커밋 되돌리기** | `git revert 커밋` | 반대로 바꾸는 새 커밋을 만든다. 안전하다 |
+| **이미 올린 커밋 되돌리기** | `git revert 커밋` | 반대로 바꾸는 새 커밋을 만들어 안전하다. 병합 커밋은 `git revert -m 1 커밋` |
 | 커밋을 잃어버린 것 같을 때 | `git reflog` | 한동안은 기록이 남아 찾을 수 있다 |
 
 ### 좋은 PR
@@ -64,6 +65,7 @@ git push -u origin feature/order-cancel
 확인 날짜: 2026-12-26
 - [Pro Git - Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
 - [git push - force-with-lease](https://git-scm.com/docs/git-push)
+- [git restore](https://git-scm.com/docs/git-restore)
 - [git revert](https://git-scm.com/docs/git-revert)
 - [GitHub Docs - GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
 - [GitHub Docs - Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

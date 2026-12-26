@@ -47,7 +47,7 @@ List<Order> findWithMember(@Param("status") OrderStatus status);
 | 배치 조회 (`hibernate.default_batch_fetch_size`) | 여러 연관을 나눠 읽을 때. `WHERE id IN (...)`으로 묶는다 |
 | 필요한 열만 DTO로 조회 | 목록, 통계처럼 읽기만 할 때 |
 
-**컬렉션(1:N)을 `join fetch`하면서 페이지를 나누면 안 된다.** 행이 불어나 DB에서 정확히 자를 수 없어, 모두 읽은 뒤 메모리에서 자를 수 있다.
+**컬렉션(1:N)을 `join fetch`하면서 페이지를 나누면 안 된다.** 행이 불어나 DB에서 정확히 자를 수 없다. JPA 표준도 이때의 결과를 정해 두지 않았고, 구현체가 모두 읽은 뒤 메모리에서 자를 수 있다.
 
 ### 지연 로딩과 즉시 로딩
 | | 지연(LAZY) | 즉시(EAGER) |
