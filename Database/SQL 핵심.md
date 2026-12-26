@@ -67,6 +67,8 @@ JOIN (SELECT member_id, COUNT(*) AS cnt FROM coupon GROUP BY member_id) c ON c.m
 -- 가 300 2
 ```
 
+쿠폰이 없는 `나`도 보려면 `coupon` 쪽을 `LEFT JOIN`으로 바꾸고 `COALESCE(c.cnt, 0)`을 쓴다.
+
 `DISTINCT`로 덮으면 금액이 우연히 같은 주문까지 사라진다.
 
 ### 함정 2: `NULL`은 "모름"이다

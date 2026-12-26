@@ -1,6 +1,6 @@
 # IP와 클라우드 네트워크
 
-> **한 줄 요약**: 밖에서 닿아야 하는 것만 공개된 곳에 두고, 나머지는 안쪽에 숨긴다. 연결이 안 될 때는 **주소 → 길 → 문** 순서로 본다.
+> **한 줄 요약**: 밖에서 닿아야 하는 것만 공개된 곳에 두고, 나머지는 안쪽에 숨긴다. 연결이 안 될 때는 **주소 → 포트 → 길과 방화벽 → 듣는 주소** 순서로 본다.
 
 ## 왜 필요한가
 "앱에서 DB에 접속이 안 돼요"의 원인은 대부분 코드가 아니라 네트워크 설정이다. 반대로 급하다고 DB를 인터넷에 열어 두면 사고가 난다.
@@ -27,6 +27,8 @@
 | `/24` | 256개 |
 | `/16` | 65,536개 |
 | `0.0.0.0/0` | 전체 (**누구나**) |
+
+클라우드는 이 중 몇 개를 미리 쓴다. AWS는 서브넷마다 5개라서 `/24`에서 251개를 쓸 수 있다.
 
 ```python
 import ipaddress
@@ -72,10 +74,10 @@ flowchart LR
 
 ### 연결이 안 될 때 보는 순서
 1. **주소**: 이름이 맞는 IP로 바뀌는가? `nslookup db.internal`
-2. **문**: 그 포트가 열려 있는가? `nc -vz db.internal 5432` (Windows는 `Test-NetConnection db.internal -Port 5432`)
-   - 바로 거절되면 앱이 그 포트를 듣지 않는다. 한참 뒤 시간 초과면 길이나 방화벽을 본다.
-3. **길**: 서브넷의 라우팅, 보안 그룹의 들어오는 규칙
-4. **듣는 주소**: 앱이 `127.0.0.1`에만 묶여 있으면 밖에서 못 들어온다. 컨테이너에서는 `0.0.0.0`으로 연다.
+2. **포트**: 그 포트가 열려 있는가? `nc -vz db.internal 5432` (Windows는 `Test-NetConnection db.internal -Port 5432`)
+   - 바로 거절되면 그 주소와 포트에서 듣는 앱이 없을 때가 많다(4번도 확인). 방화벽이 거절한 것일 수도 있다. 한참 뒤 시간 초과면 길이나 방화벽을 본다.
+3. **길과 방화벽**: 서브넷의 라우팅, 보안 그룹의 들어오는 규칙
+4. **듣는 주소**: 앱이 `127.0.0.1`에만 묶여 있으면 밖에서 못 들어온다. 컨테이너에서는 `0.0.0.0`으로 연다. 이때 호스트로 공개(`-p`)하는 포트는 꼭 필요한 것만 두고, 내 PC에서만 쓸 때는 `-p 127.0.0.1:5432:5432`처럼 묶는다.
 
 시험은 **실제로 연결하는 그 서버에서** 한다. 내 PC에서 되는 것은 근거가 되지 않는다.
 
@@ -99,4 +101,6 @@ flowchart LR
 - [RFC 1918 - Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html)
 - [RFC 4632 - Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632.html)
 - [AWS - Subnets for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)
+- [AWS - Subnet CIDR blocks](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html)
+- [Docker - Port publishing](https://docs.docker.com/engine/network/port-publishing/)
 - [AWS - Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)
