@@ -18,6 +18,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 ## 개발 방식
 - [읽기 좋은 코드](Design/%EC%9D%BD%EA%B8%B0%20%EC%A2%8B%EC%9D%80%20%EC%BD%94%EB%93%9C.md) - 바꿀 때 한 곳만 고치면 되게
+- [디자인 패턴](Design/%EB%94%94%EC%9E%90%EC%9D%B8%20%ED%8C%A8%ED%84%B4.md) - 문제로 찾는 패턴
 - [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
 
 <br>
@@ -30,6 +31,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [힙 정렬(Heap Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%9E%99%20%EC%A0%95%EB%A0%AC(Heap%20Sort).md)
 - [합병 정렬(Merge Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC(Merge%20Sort).md)
 - [탐색 알고리즘](Algorithm/%ED%83%90%EC%83%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98.md)
+- [재귀와 동적 계획법](Algorithm/%EC%9E%AC%EA%B7%80%EC%99%80%20%EB%8F%99%EC%A0%81%20%EA%B3%84%ED%9A%8D%EB%B2%95.md)
 
 <br>
 
@@ -96,6 +98,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 1. [프로세스와 스레드](OS/%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%EC%99%80%20%EC%8A%A4%EB%A0%88%EB%93%9C.md) - 스레드를 늘리면 왜 빨라지지 않을까
 2. [동기화와 교착상태](OS/%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EA%B5%90%EC%B0%A9%EC%83%81%ED%83%9C.md) - 동시에 바꿔도 안전하게
 3. [메모리와 가상 메모리](OS/%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EC%83%81%20%EB%A9%94%EB%AA%A8%EB%A6%AC.md) - 메모리가 모자라면 생기는 일
+4. [리눅스 기본](OS/%EB%A6%AC%EB%88%85%EC%8A%A4%20%EA%B8%B0%EB%B3%B8.md) - 파일, 권한, 프로세스, 셸
 
 <br>
 
@@ -111,3 +114,5 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
 - [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 - [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) - 당황해도 따라갈 수 있는 순서
+- [쿠버네티스 기초](Backend/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B8%B0%EC%B4%88.md) - 원하는 상태를 적어 두고 맡기기
+- [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
