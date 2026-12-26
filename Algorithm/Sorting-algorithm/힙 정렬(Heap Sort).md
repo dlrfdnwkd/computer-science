@@ -1,4 +1,4 @@
-# 힙 정렬(Merge Sort)
+# 힙 정렬(Heap Sort)
 
 ## 순서
 1. [정의](#정의)
@@ -13,7 +13,7 @@
   
 ## 복잡도
   - **시간복잡도** *O(n log n)* 
-  - **공간복잡도** *O(1)*
+  - **공간복잡도** *O(1)* *(반복문으로 구현한 경우. 아래 재귀 코드는 호출 스택 O(log n))*
 
 ## 동작과정
   1. 최대 힙을 구성한다.
@@ -31,7 +31,7 @@
     }
     
     for(int i=n-1;i>0;i--){
-      swap(array, 0. i);
+      swap(array, 0, i);
       heapify(array, i, 0);
     }
   }
@@ -51,7 +51,7 @@
     
     if(i != parent){
       swap(array, parent, i);
-      heapfity(array, n, parent);
+      heapify(array, n, parent);
     }
   }
   

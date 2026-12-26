@@ -3,7 +3,7 @@
 ## AI(Artificial Intelligence)
   > 인공지능
 
-## JPA(Java Persistence API)
+## JPA(Jakarta Persistence, 옛 이름 Java Persistence API)
   > 자바에서의 ORM 기술 표준 API
 
 ## Kernel
