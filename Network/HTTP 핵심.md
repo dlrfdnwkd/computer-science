@@ -84,6 +84,15 @@ sequenceDiagram
 2. `DELETE`를 두 번 보내 두 번째에 `404`가 나왔다. 그래도 멱등인가?
 3. 배포했는데 일부 사용자에게 옛 화면이 보인다. 어떤 헤더를 확인하겠는가?
 
+<details>
+<summary>해설 보기</summary>
+
+1. `no-cache`는 저장하되 쓰기 전에 서버에 확인한다. `no-store`는 저장하지 않는다. 이름 때문에 거꾸로 알기 쉽다.
+2. 멱등이다. 응답 코드는 달라도 서버의 상태는 "없음"으로 같다.
+3. HTML 응답의 `Cache-Control`을 먼저 본다. HTML은 매번 확인하게(`no-cache`) 하고, JS와 CSS는 이름에 해시를 넣어 오래 저장한다. CDN과 서비스 워커에 남은 것도 확인한다.
+
+</details>
+
 ## 이어서 읽기
 - [HTTP vs HTTPS](HTTP%20vs%20HTTPS.md)
 - [캐시](../Backend/캐시.md)

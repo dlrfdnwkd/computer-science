@@ -2,6 +2,34 @@
 
 <br>
 
+## 처음이라면 이 순서로
+모두 읽을 필요는 없다. 단계마다 4개씩, 가장 먼저 도움이 되는 것만 골랐다. 이미 아는 단계는 건너뛴다.
+
+| 단계 | 읽고 나면 | 문서 |
+|---|---|---|
+| **1. 요청 하나가 지나가는 길** | 주소를 입력한 뒤 화면이 뜨기까지를 설명할 수 있다 | [브라우저에 주소를 입력하면](Network/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%20%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9E%85%EB%A0%A5%ED%95%98%EB%A9%B4.md) → [HTTP 핵심](Network/HTTP%20%ED%95%B5%EC%8B%AC.md) → [TCP와 UDP](Network/TCP%EC%99%80%20UDP.md) → [프로세스와 스레드](OS/%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4%EC%99%80%20%EC%8A%A4%EB%A0%88%EB%93%9C.md) |
+| **2. 데이터를 다루는 법** | 틀리지 않는 쿼리를 쓰고, 느린 이유를 찾는다 | [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) → [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) → [인덱스](Database/%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) → [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) |
+| **3. 코드를 쓰고 확인하는 법** | 바꾸기 쉬운 코드를 쓰고, 고쳐도 괜찮은지 확인한다 | [시간복잡도와 자료구조 선택](Data-structure/%EC%8B%9C%EA%B0%84%EB%B3%B5%EC%9E%A1%EB%8F%84%EC%99%80%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%20%EC%84%A0%ED%83%9D.md) → [읽기 좋은 코드](Design/%EC%9D%BD%EA%B8%B0%20%EC%A2%8B%EC%9D%80%20%EC%BD%94%EB%93%9C.md) → [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) → [Git 협업](Git/Git%20%ED%98%91%EC%97%85.md) |
+| **4. 안전한 API 만들기** | 두 번 불려도, 남이 불러도 문제없는 API를 만든다 | [API 설계와 멱등성](Backend/API%20%EC%84%A4%EA%B3%84%EC%99%80%20%EB%A9%B1%EB%93%B1%EC%84%B1.md) → [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) → [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md) → [스프링 핵심](Backend/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%95%B5%EC%8B%AC.md) |
+| **5. 배포하고 지키는 법** | 끊김 없이 배포하고, 문제가 나면 원인을 찾는다 | [컨테이너와 배포](Backend/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%99%80%20%EB%B0%B0%ED%8F%AC.md) → [관측성](Backend/%EA%B4%80%EC%B8%A1%EC%84%B1.md) → [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) → [캐시](Backend/%EC%BA%90%EC%8B%9C.md) |
+| **6. AI와 함께 만들기** | AI에게 일을 맡기고, AI가 든 기능을 안전하게 만든다 | [LLM 기본 원리와 한계](AI/LLM%20%EA%B8%B0%EB%B3%B8%20%EC%9B%90%EB%A6%AC%EC%99%80%20%ED%95%9C%EA%B3%84.md) → [AI 코딩 도구와 일하는 법](AI/AI%20%EC%BD%94%EB%94%A9%20%EB%8F%84%EA%B5%AC%EC%99%80%20%EC%9D%BC%ED%95%98%EB%8A%94%20%EB%B2%95.md) → [LLM 보안](AI/LLM%20%EB%B3%B4%EC%95%88.md) → [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) |
+
+### 이렇게 읽으면 오래 남는다
+1. 문서 끝의 **스스로 확인할 질문**을 먼저 읽고, 답을 짐작해 본다.
+2. 본문을 읽고 예시를 직접 실행해 본다. 값을 하나 바꿔 결과를 예상해 본다.
+3. 질문에 말로 답해 본 뒤 **해설 보기**를 펼쳐 비교한다. "우리 서비스는"으로 시작하는 질문에는 정답 대신 확인하는 방법을 적었다.
+
+### 지금 겪는 문제로 찾기
+| 상황 | 먼저 볼 문서 |
+|---|---|
+| 화면이나 API가 느리다 | [성능 측정과 부하 테스트](Backend/%EC%84%B1%EB%8A%A5%20%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EB%B6%80%ED%95%98%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md), [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md), [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) |
+| 같은 일이 두 번 처리됐다 | [API 설계와 멱등성](Backend/API%20%EC%84%A4%EA%B3%84%EC%99%80%20%EB%A9%B1%EB%93%B1%EC%84%B1.md), [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md), [동기화와 교착상태](OS/%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EA%B5%90%EC%B0%A9%EC%83%81%ED%83%9C.md) |
+| 서버가 죽거나 접속이 안 된다 | [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md), [메모리와 가상 메모리](OS/%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EC%83%81%20%EB%A9%94%EB%AA%A8%EB%A6%AC.md), [IP와 클라우드 네트워크](Network/IP%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.md) |
+| 합계나 개수가 이상하다 | [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md), [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md), [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) |
+| AI의 답이 이상하다 | [LLM 평가](AI/LLM%20%ED%8F%89%EA%B0%80.md), [토큰과 컨텍스트 관리](AI/%ED%86%A0%ED%81%B0%EA%B3%BC%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B4%80%EB%A6%AC.md), [임베딩과 RAG](AI/%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC%20RAG.md) |
+
+<br>
+
 ## AI
 AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 한다면 1~2번, LLM 기능을 직접 만든다면 끝까지 순서대로 읽는다.
 
