@@ -47,7 +47,10 @@ jobs:
       - run: ./gradlew build
 ```
 
-외부 액션은 태그(`@v4`)가 아니라 **전체 커밋 SHA**로 고정하는 것이 안전하다. 태그는 나중에 다른 코드로 바뀔 수 있다. 커밋 SHA 옆에 버전을 주석으로 남기고, Dependabot 같은 도구로 갱신한다.
+외부 액션을 태그(`@v4`)로만 적으면 나중에 다른 코드로 바뀔 수 있다. 그래서 실행할 커밋을 고정한다.
+
+- GitHub가 먼저 권하는 방법은 **워크플로 lockfile**(`.github/workflows/actions.lock`)이다. 액션이 다시 부르는 액션까지 고정한다. `gh actions-lock`으로 만들고 손으로 고치지 않는다.
+- 쓸 수 없다면 위 예시처럼 **전체 커밋 SHA**로 적는다. 옆에 버전을 주석으로 남기고, Dependabot 같은 도구로 갱신한다.
 
 ### 비밀값 지키기
 CI는 배포 권한을 가진 곳이라 공격자가 노린다.
@@ -79,4 +82,5 @@ CI는 배포 권한을 가진 곳이라 공격자가 노린다.
 확인 날짜: 2026-12-26
 - [GitHub Docs - Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
 - [GitHub Docs - Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub Docs - Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 - [GitHub Docs - OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect)
