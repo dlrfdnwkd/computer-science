@@ -32,20 +32,14 @@
 - [ ] Terraform - 서버와 네트워크를 코드로 만들기
 - [ ] 클라우드 핵심 서비스와 비용 읽기
 
-**컴퓨터 과학의 바탕**
-- [ ] 컴파일러 - 코드가 실행되기까지
-- [ ] HTTP/3와 QUIC
-
 **AI**
 - [x] 이미지 인식 모델 직접 돌려 보기 - YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
 - [ ] 작은 언어 모델(LLM)을 내 PC에서 돌리고 크기별로 견준 기록 남기기
 - [ ] 추천 시스템
-- [ ] AI와 법 - 저작권, 개인정보, 규제
 
 **언어와 화면**
 - [ ] PHP, Elixir, Zig
 - [ ] Next.js와 서버 컴포넌트
-- [ ] 웹 접근성
 
 <br>
 
@@ -93,14 +87,15 @@
 
 1. [브라우저에 주소를 입력하면](Network/%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%EC%97%90%20%EC%A3%BC%EC%86%8C%EB%A5%BC%20%EC%9E%85%EB%A0%A5%ED%95%98%EB%A9%B4.md) - 화면이 뜨기까지의 모든 단계
 2. [HTTP 핵심](Network/HTTP%20%ED%95%B5%EC%8B%AC.md) - 메서드, 상태 코드, 캐시
-3. [HTTP vs HTTPS](Network/HTTP%20vs%20HTTPS.md) - 암호화가 더하는 것
-4. [TCP와 UDP](Network/TCP%EC%99%80%20UDP.md) - 확실하게, 또는 빠르게
-5. [OSI 7계층](Network/OSI%207%EA%B3%84%EC%B8%B5.md) - 통신을 층으로 나눠 보기
-6. [IP와 클라우드 네트워크](Network/IP%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.md) - 주소, 서브넷, 방화벽
-7. [실시간 통신](Network/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%ED%86%B5%EC%8B%A0.md) - 폴링, SSE, 웹소켓
-8. [Web Server vs WAS](Web/Web%20Server%20vs%20WAS.md) - 정적인 파일과 동적인 처리
-9. [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md) - XSS, CSRF, 인젝션
-10. [암호화 기초](Web/%EC%95%94%ED%98%B8%ED%99%94%20%EA%B8%B0%EC%B4%88.md) - 해시, 암호화, 서명 구분하기
+3. [HTTP/3와 QUIC](Network/HTTP3%EC%99%80%20QUIC.md) - 하나가 빠져도 나머지는 기다리지 않는 통신
+4. [HTTP vs HTTPS](Network/HTTP%20vs%20HTTPS.md) - 암호화가 더하는 것
+5. [TCP와 UDP](Network/TCP%EC%99%80%20UDP.md) - 확실하게, 또는 빠르게
+6. [OSI 7계층](Network/OSI%207%EA%B3%84%EC%B8%B5.md) - 통신을 층으로 나눠 보기
+7. [IP와 클라우드 네트워크](Network/IP%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.md) - 주소, 서브넷, 방화벽
+8. [실시간 통신](Network/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%ED%86%B5%EC%8B%A0.md) - 폴링, SSE, 웹소켓
+9. [Web Server vs WAS](Web/Web%20Server%20vs%20WAS.md) - 정적인 파일과 동적인 처리
+10. [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md) - XSS, CSRF, 인젝션
+11. [암호화 기초](Web/%EC%95%94%ED%98%B8%ED%99%94%20%EA%B8%B0%EC%B4%88.md) - 해시, 암호화, 서명 구분하기
 
 #### 수학
 개발에 바로 쓰는 만큼만.
@@ -119,6 +114,7 @@
 - [세 언어 비교](Language/%EC%84%B8%20%EC%96%B8%EC%96%B4%20%EB%B9%84%EA%B5%90.md) - 같은 문제를 세 언어로, 문법 대응표, 헷갈리는 곳
 - [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md) - 기다리는 동안 다른 일 하기
 - [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md) - 글자, 돈, 시각에서 틀리지 않기
+- [컴파일러](Language/%EC%BB%B4%ED%8C%8C%EC%9D%BC%EB%9F%AC.md) - 작은 언어를 만들며 코드가 실행되기까지
 
 #### 서버와 데이터
 
@@ -139,6 +135,7 @@
 - [JavaScript](Language/JavaScript.md) - 비교, 클로저, this, 호이스팅
 - [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
 - [React](Language/React.md) - 컴포넌트, state, 흔한 useEffect 실수
+- [웹 접근성](Web/%EC%9B%B9%20%EC%A0%91%EA%B7%BC%EC%84%B1.md) - 키보드와 낭독기로도 쓸 수 있는 화면
 - [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md) - FreeMarker와 옛 화면을 조금씩 바꾸기
 
 #### 앱, 시스템, 자동화
@@ -264,6 +261,7 @@ AI 도구를 쓰는 개발자라면 누구나.
 3. [LLM 비용과 지연](AI/LLM%20%EB%B9%84%EC%9A%A9%EA%B3%BC%20%EC%A7%80%EC%97%B0.md) - 싸고 빠르게 운영하기
 4. [모델 고르기와 파인튜닝](AI/%EB%AA%A8%EB%8D%B8%20%EA%B3%A0%EB%A5%B4%EA%B8%B0%EC%99%80%20%ED%8C%8C%EC%9D%B8%ED%8A%9C%EB%8B%9D.md) - 내 시험지로 고르고 갈아탈 준비하기
 5. [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) - 틀리고, 느리고, 멈출 때의 설계
+6. [AI와 법](AI/AI%EC%99%80%20%EB%B2%95.md) - 알리기, 저작권, 개인정보, 자동 결정
 
 <br>
 
@@ -308,3 +306,4 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 오래된 화면을 고쳐야 한다 | [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md), [레거시 코드 고치기](Design/%EB%A0%88%EA%B1%B0%EC%8B%9C%20%EC%BD%94%EB%93%9C%20%EA%B3%A0%EC%B9%98%EA%B8%B0.md) |
 | 메시지가 밀리거나 순서가 뒤집힌다 | [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 실험이나 평가의 차이가 진짜인지 모르겠다 | [확률과 통계](Math/%ED%99%95%EB%A5%A0%EA%B3%BC%20%ED%86%B5%EA%B3%84.md) |
+| AI 기능을 내놓기 전에 무엇을 확인할지 모르겠다 | [AI와 법](AI/AI%EC%99%80%20%EB%B2%95.md), [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) |
