@@ -65,7 +65,7 @@ public class Approvals {
     private final Map<String, Pending> pending = new HashMap<>();
     private final SecureRandom random = new SecureRandom();
 
-    String propose(String user, String action, Map<String, Integer> args) {  // 모델이 제안하면 실행하지 않고 저장만 한다
+    synchronized String propose(String user, String action, Map<String, Integer> args) {  // 모델이 제안하면 실행하지 않고 저장만 한다
         byte[] bytes = new byte[16];
         random.nextBytes(bytes);
         String key = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
