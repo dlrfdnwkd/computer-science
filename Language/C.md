@@ -17,7 +17,7 @@ flowchart LR
 gcc -std=c23 -Wall -Wextra -g -fsanitize=address,undefined main.c -o app && ./app
 ```
 
-`-Wall -Wextra`는 의심스러운 코드를 알려 주고, `-fsanitize`는 잘못된 메모리 접근을 **실행 중에** 잡아 준다. 배울 때는 늘 켠다.
+`-std=c23`은 GCC 14 이상에서 쓴다. PC에 컴파일러가 없다면 [Compiler Explorer](https://godbolt.org/)에서 바로 돌려 볼 수 있다. `-Wall -Wextra`는 의심스러운 코드를 알려 주고, `-fsanitize`는 잘못된 메모리 접근을 **실행 중에** 잡아 준다. 배울 때는 늘 켠다.
 
 ### 1. 기본 문법
 ```c

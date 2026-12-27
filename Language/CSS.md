@@ -42,9 +42,10 @@ CSS는 틀려도 오류가 나지 않는다. 조용히 무시된다. 그래서 �
 같은 속성을 여러 곳에서 정하면 하나만 이긴다. 대략 이 차례로 따진다.
 
 1. `!important`가 붙었는가
-2. 어느 레이어(`@layer`)인가
-3. 선택자 점수(명시도)가 높은가: `#id` > `.class` > `태그`
-4. 점수가 같으면 **나중에 적은 것**
+2. 태그에 직접 적은 `style="..."`인가
+3. 어느 레이어(`@layer`)인가
+4. 선택자 점수(명시도)가 높은가: `#id` > `.class` > `태그`
+5. 점수가 같으면 **나중에 적은 것**
 
 | 선택자 | id | class | 태그 |
 |---|---|---|---|
@@ -63,12 +64,14 @@ CSS는 틀려도 오류가 나지 않는다. 조용히 무시된다. 그래서 �
 @layer app     { .item { color: blue; } }            /* 점수가 낮아도 blue */
 ```
 
+**레이어에 넣지 않은 스타일은 모든 레이어를 이긴다.** 그러니 라이브러리도 레이어에 넣어야 한다: `@import "library.css" layer(library);`. `!important`끼리는 레이어 순서가 거꾸로다.
+
 ### 4. Flexbox: 한 줄로 놓기
 ```css
 .toolbar {
   display: flex;
   justify-content: space-between;      /* 놓이는 방향으로 */
-  align-items: center;                 /* 그 반대 방향으로 */
+  align-items: center;                 /* 그와 직각인 방향으로 (가로로 놓였다면 세로) */
   gap: 12px;
   flex-wrap: wrap;                     /* 좁으면 다음 줄로 */
 }
@@ -145,7 +148,7 @@ CSS는 틀려도 오류가 나지 않는다. 조용히 무시된다. 그래서 �
 <details>
 <summary>해설 보기</summary>
 
-1. id의 점수가 높아서다. 되도록 `#menu a`를 `.menu a`처럼 class로 낮추고, 우리가 고칠 수 없는 코드라면 레이어에 넣어 낮춘다. `!important`는 마지막 방법이다.
+1. id의 점수가 높아서다. `#menu a`를 `.menu-link`처럼 **class 하나로** 바꾸고 `.link`를 그보다 뒤에 적는다. `.menu a`로만 낮추면 (0,1,1)이라 아직 `.link`(0,1,0)를 이긴다. 우리가 고칠 수 없는 코드라면 레이어에 넣어 낮춘다. `!important`는 마지막 방법이다.
 2. 기본은 padding이 너비 밖에 더해지기 때문이다. `box-sizing: border-box`를 준다.
 3. Grid가 낫다. Flexbox는 줄마다 따로 남는 자리를 나누므로 마지막 줄이 커진다. Grid는 칸의 너비가 모든 줄에서 같다.
 
@@ -159,6 +162,7 @@ CSS는 틀려도 오류가 나지 않는다. 조용히 무시된다. 그래서 �
 ## Reference
 확인 날짜: 2026-12-27
 - [MDN - Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
+- [MDN - @layer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer)
 - [MDN - Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts)
 - [MDN - Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries)
 - [MDN - box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing)

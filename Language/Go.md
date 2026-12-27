@@ -205,5 +205,6 @@ func main() {
 ## Reference
 확인 날짜: 2026-12-27
 - [Go - Release History (확인한 버전 1.27)](https://go.dev/doc/devel/release)
+- [Go 1.25 Release Notes (`WaitGroup.Go`)](https://go.dev/doc/go1.25)
 - [Effective Go](https://go.dev/doc/effective_go)
 - [Go Blog - Error handling and Go](https://go.dev/blog/error-handling-and-go)

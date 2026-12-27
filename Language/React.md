@@ -168,4 +168,6 @@ flowchart TD
 - [React - State as a Snapshot](https://react.dev/learn/state-as-a-snapshot)
 - [React - Rendering Lists](https://react.dev/learn/rendering-lists)
 - [React - You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect)
+- [React - Server Components](https://react.dev/reference/rsc/server-components)
+- [React - 'use server' (보안 주의)](https://react.dev/reference/rsc/use-server)
 - [React - React Compiler](https://react.dev/learn/react-compiler/introduction)

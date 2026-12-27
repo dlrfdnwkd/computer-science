@@ -8,7 +8,7 @@
 ## 핵심 개념
 
 ### 1. 기본 문법
-아래 예시는 C++23이다. `g++ -std=c++23 -Wall -Wextra main.cpp`로 만든다.
+아래 예시는 C++23이다. `g++ -std=c++23 -Wall -Wextra main.cpp`로 만든다. `<print>`는 GCC 14부터 있다. 컴파일러가 없다면 [Compiler Explorer](https://godbolt.org/)에서 돌려 본다.
 
 ```cpp
 #include <print>
@@ -190,4 +190,5 @@ int main() {
 ## Reference
 확인 날짜: 2026-12-27
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+- [GCC 14 - Changes](https://gcc.gnu.org/gcc-14/changes.html)
 - [cppreference - C++](https://en.cppreference.com/cpp)
