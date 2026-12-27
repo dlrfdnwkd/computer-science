@@ -34,7 +34,7 @@ sequenceDiagram
 - 입력이 닫히면 바로 끝낸다.
 
 ### 서버 전체 코드
-주문 상태를 알려 주는 도구 하나를 가진 서버다. `McpServer.java`로 저장한다. JSON을 읽고 쓰는 데만 Jackson을 쓴다. `lib` 폴더에 `jackson-core`, `jackson-databind`, `jackson-annotations` 세 파일을 넣는다.
+주문 상태를 알려 주는 도구 하나를 가진 서버다. `McpServer.java`로 저장한다. JSON을 읽고 쓰는 데만 Jackson 2.x를 쓴다. `lib` 폴더에 `jackson-core`, `jackson-databind`, `jackson-annotations` 세 파일을 넣는다.
 
 ```java
 import com.fasterxml.jackson.core.JsonProcessingException;
