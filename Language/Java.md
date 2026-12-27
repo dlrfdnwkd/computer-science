@@ -32,7 +32,7 @@ public class Hello {
 
 `Hello.java`로 저장하고 `java Hello.java`를 실행한다. 한글이 깨지면 JDK 21 이상을 쓴다. 17이라면 `java -Dfile.encoding=UTF-8 Hello.java`로 실행한다.
 
-아래의 짧은 예시는 `main` 안에 넣고, `import` 줄은 파일 맨 위로 옮긴다. `class`가 있는 예시는 그 이름으로 파일을 만든다. `jshell`에서는 여러 줄로 이어지는 스트림을 한 줄로 붙여 쓴다. Java 25부터는 연습할 때 `void main() { IO.println("안녕"); }`만 써도 된다.
+`public class`가 있는 예시는 그 이름으로 파일을 만든다. 나머지 짧은 예시는 `main` 안에 통째로 넣고, `import` 줄은 파일 맨 위로 옮긴다. `unreported exception` 오류가 나면 `main(String[] args)` 뒤에 `throws Exception`을 붙인다. `jshell`에서는 여러 줄로 이어지는 스트림을 한 줄로 붙여 쓴다. Java 25부터는 연습할 때 `void main() { IO.println("안녕"); }`만 써도 된다.
 
 ## 문법
 
