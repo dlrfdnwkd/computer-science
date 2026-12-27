@@ -3,7 +3,7 @@
 > **한 줄 요약**: MSA(Microservices Architecture, 마이크로서비스 아키텍처)는 서비스를 업무별로 나눠 **팀이 따로 배포하게** 하는 방법이다. 얻는 것은 독립이고, 내는 값은 네트워크와 운영의 복잡함이다. 나눌 이유가 분명할 때만 쓴다.
 
 ## 왜 필요한가
-한 덩어리(모놀리스)를 50명이 함께 고치면 배포 한 번에 모두가 기다린다. 결제만 고쳤는데 상품까지 다시 띄워야 한다. MSA는 이 문제를 푼다. 하지만 5명이 쓰는 서비스를 열 개로 나누면, 없던 문제만 열 배가 된다. **무엇을 풀려는지**부터 분명해야 한다.
+한 덩어리(모놀리스)를 50명이 함께 고치면 배포 한 번에 모두가 기다린다. 결제만 고쳤는데 상품까지 다시 띄워야 한다. MSA는 이 문제를 푼다. 하지만 5명이 만드는 서비스를 열 개로 나누면, 없던 문제만 열 배가 된다. **무엇을 풀려는지**부터 분명해야 한다.
 
 나누는 때와 기준은 [계층과 아키텍처](../Design/계층과%20아키텍처.md)에서 다뤘다. 이 글은 나누기로 했을 때 무엇이 필요하고 스프링으로 어떻게 하는지를 본다.
 
@@ -81,11 +81,11 @@ class ClientConfig {
 }
 ```
 
-`RestTemplate`은 이제 `RestClient`를 쓰라고 안내하며 사용 중단(deprecated)으로 표시되어 있다. 새 코드에는 쓰지 않는다.
+부트 4에서는 `spring-boot-starter-restclient`를 더해야 `RestClient.Builder`를 받을 수 있다. `RestTemplate`은 이제 `RestClient`를 쓰라고 안내하며 사용 중단(deprecated)으로 표시되어 있다. 새 코드에는 쓰지 않는다.
 
 ### 실패를 번지지 않게
 1. **시간 제한**: 가장 먼저, 모든 호출에 둔다. 없으면 상대가 느려질 때 우리 스레드가 모두 기다리다 함께 멈춘다.
-2. **재시도**: 조회처럼 두 번 해도 되는 것만, 조금씩 늘려 기다리며 한다. 부르는 층마다 3번씩이면 세 층에서 27번이 된다.
+2. **재시도**: 조회처럼 두 번 해도 되는 것만, 조금씩 늘려 기다리며 한다. 층마다 3번씩 **다시** 부르면(처음까지 4번) 세 층에서 최대 64번이 된다. 한 층에서만 한다.
 3. **차단기**: 계속 실패하면 잠시 부르지 않고 바로 실패시킨다. 상대가 쉴 틈을 준다.
 4. **대신할 답**: 추천이 죽었으면 인기 상품을 보여 준다. 결제처럼 대신할 답이 없으면 솔직하게 실패를 알린다.
 
@@ -141,4 +141,4 @@ class ClientConfig {
 - [Spring Framework - REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)
 - [Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/reference/)
 - [Spring Cloud Circuit Breaker](https://docs.spring.io/spring-cloud-circuitbreaker/reference/)
-- [Spring Modulith](https://docs.spring.io/spring-modulith/reference/)
+- [Spring Modulith](https://docs.spring.io/spring-modulith/reference/verification.html)

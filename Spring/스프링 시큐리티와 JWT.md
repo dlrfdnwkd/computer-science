@@ -95,13 +95,15 @@ public class JwtDemo {
     }
 
     static String check(String token, long now) {
-        String[] p = token.split("\\.", -1);
-        if (p.length != 3) return "거절: 모양이 다름";
-        if (!text(p[0]).equals("{\"alg\":\"HS256\"}")) return "거절: 정해 둔 방법이 아님";      // 토큰이 말하는 방법을 따르지 않는다
-        if (!MessageDigest.isEqual(sign(p[0] + "." + p[1]), Base64.getUrlDecoder().decode(p[2]))) return "거절: 서명이 다름";
-        Matcher exp = Pattern.compile("\"exp\":(\\d+)").matcher(text(p[1]));
-        if (!exp.find() || Long.parseLong(exp.group(1)) <= now) return "거절: 기한이 지남";
-        return "통과";
+        try {
+            String[] p = token.split("\\.", -1);
+            if (p.length != 3) return "거절: 모양이 다름";
+            if (!text(p[0]).equals("{\"alg\":\"HS256\"}")) return "거절: 정해 둔 방법이 아님";      // 토큰이 말하는 방법을 따르지 않는다
+            if (!MessageDigest.isEqual(sign(p[0] + "." + p[1]), Base64.getUrlDecoder().decode(p[2]))) return "거절: 서명이 다름";
+            Matcher exp = Pattern.compile("\"exp\":(\\d+)").matcher(text(p[1]));
+            if (!exp.find() || Long.parseLong(exp.group(1)) <= now) return "거절: 기한이 지남";
+            return "통과";
+        } catch (IllegalArgumentException e) { return "거절: 모양이 다름"; }        // Base64가 깨진 토큰
     }
 
     public static void main(String[] args) {
@@ -116,14 +118,15 @@ public class JwtDemo {
 
         String none = b64("{\"alg\":\"none\"}".getBytes(StandardCharsets.UTF_8));
         System.out.println(check(none + "." + admin + ".", 500));                   // 거절: 정해 둔 방법이 아님
+        System.out.println(check("a.b.c", 500));                                    // 거절: 모양이 다름
     }
 }
 ```
 
-첫 줄처럼 열쇠 없이도 내용이 읽힌다. 마지막 줄은 실제로 있었던 공격이다. "서명 안 함"이라고 적힌 토큰을 믿어 버린 라이브러리들이 있었다. **실제 서비스에서는 이 코드를 쓰지 말고** 시큐리티에 맡긴다.
+첫 줄처럼 열쇠 없이도 내용이 읽힌다. `none` 줄은 실제로 있었던 공격이다. "서명 안 함"이라고 적힌 토큰을 믿어 버린 라이브러리들이 있었다. 이 코드는 발급자(`iss`)와 대상(`aud`)도 확인하지 않는다. **실제 서비스에서는 쓰지 말고** 시큐리티에 맡긴다.
 
 ### 시큐리티에 맡기기
-로그인 서버(인증 서버)가 따로 있다면 주소만 적는다. 그러면 공개 열쇠를 받아 와 서명, 기한, 발급자를 확인하고, 토큰의 `scope`를 `SCOPE_` 권한으로 바꿔 준다.
+부트 4에서는 `spring-boot-starter-security-oauth2-resource-server`를 더한다. 예전 이름은 `spring-boot-starter-oauth2-resource-server`다. 로그인 서버(인증 서버)가 따로 있다면 주소만 적는다. 그러면 공개 열쇠를 받아 와 서명, 기한, 발급자를 확인하고, 토큰의 `scope`를 `SCOPE_` 권한으로 바꿔 준다.
 
 ```yaml
 spring:
@@ -156,7 +159,7 @@ CSRF는 브라우저가 쿠키를 **알아서 붙이는** 점을 노린다. 물�
 | `Authorization` 헤더에 코드로 넣는다 | 꺼도 된다 |
 | 쿠키에 담는다. JWT여도 마찬가지다 | **켜 둔다** |
 
-위의 설정은 첫째 경우다.
+위의 설정은 첫째 경우로, 앱이나 다른 서버가 부르는 API에 맞는다. 브라우저라면 토큰을 `localStorage`에 두지 않는다([이유](../Backend/인증과%20인가.md)). 갱신 토큰만 쿠키에 담아도 그 주소에는 CSRF 보호가 필요하다.
 
 ## 실무에서 자주 하는 실수
 - **내용만 풀어 보고 믿는다.** 서명을 확인하지 않는 `decode`와 확인하는 `verify`를 헷갈린다.
