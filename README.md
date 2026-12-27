@@ -30,15 +30,10 @@
 
 **백엔드와 인프라**
 - [ ] Terraform - 서버와 네트워크를 코드로 만들기
-- [ ] Kafka 깊이 보기 - 파티션, 순서, 다시 처리하기
-- [ ] Redis 깊이 보기 - 자료형, 만료, 지속성
-- [ ] 검색 엔진 - 역색인과 한국어 형태소
 - [ ] 클라우드 핵심 서비스와 비용 읽기
 
 **컴퓨터 과학의 바탕**
-- [ ] 컴퓨터 구조 - CPU 캐시가 속도를 바꾸는 이유
 - [ ] 컴파일러 - 코드가 실행되기까지
-- [ ] 확률과 통계 - 실험 결과를 바르게 읽기
 - [ ] HTTP/3와 QUIC
 
 **AI**
@@ -91,6 +86,7 @@
 3. [메모리와 가상 메모리](OS/%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EC%83%81%20%EB%A9%94%EB%AA%A8%EB%A6%AC.md) - 메모리가 모자라면 생기는 일
 4. [리눅스 기본](OS/%EB%A6%AC%EB%88%85%EC%8A%A4%20%EA%B8%B0%EB%B3%B8.md) - 파일, 권한, 프로세스, 셸
 5. [파일과 입출력](OS/%ED%8C%8C%EC%9D%BC%EA%B3%BC%20%EC%9E%85%EC%B6%9C%EB%A0%A5.md) - 저장했다는 말의 뜻
+6. [컴퓨터 구조](OS/%EC%BB%B4%ED%93%A8%ED%84%B0%20%EA%B5%AC%EC%A1%B0.md) - CPU 캐시가 속도를 바꾸는 까닭
 
 #### 네트워크와 웹
 요청 하나가 오가는 길.
@@ -105,6 +101,11 @@
 8. [Web Server vs WAS](Web/Web%20Server%20vs%20WAS.md) - 정적인 파일과 동적인 처리
 9. [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md) - XSS, CSRF, 인젝션
 10. [암호화 기초](Web/%EC%95%94%ED%98%B8%ED%99%94%20%EA%B8%B0%EC%B4%88.md) - 해시, 암호화, 서명 구분하기
+
+#### 수학
+개발에 바로 쓰는 만큼만.
+
+- [확률과 통계](Math/%ED%99%95%EB%A5%A0%EA%B3%BC%20%ED%86%B5%EA%B3%84.md) - 우연에 속지 않고 차이를 말하는 법
 
 <br>
 
@@ -170,17 +171,20 @@
 1. [API 설계와 멱등성](Backend/API%20%EC%84%A4%EA%B3%84%EC%99%80%20%EB%A9%B1%EB%93%B1%EC%84%B1.md) - 같은 요청이 두 번 와도 안전하게
 2. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
 3. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
-4. [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) - 누구인지, 해도 되는지 확인하기
-5. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
-6. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
-7. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
-8. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
-9. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
-10. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
-11. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
-12. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
-13. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
-14. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
+4. [검색 엔진](Backend/%EA%B2%80%EC%83%89%20%EC%97%94%EC%A7%84.md) - 역색인과 점수, 한국어 자르기
+5. [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) - 누구인지, 해도 되는지 확인하기
+6. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
+7. [Redis 깊이 보기](Backend/Redis%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 자료형, 만료, 꺼지면 사라지는 것
+8. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
+9. [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 파티션, 오프셋, 밀릴 때 보는 순서
+10. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
+11. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
+12. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
+13. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
+14. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
+15. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
+16. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
+17. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
 
 #### 스프링
 Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
@@ -302,3 +306,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 어떤 언어를 배울지 모르겠다 | [언어 고르기](Language/%EC%96%B8%EC%96%B4%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) |
 | 엑셀 내려받기를 하면 서버가 멈춘다 | [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
 | 오래된 화면을 고쳐야 한다 | [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md), [레거시 코드 고치기](Design/%EB%A0%88%EA%B1%B0%EC%8B%9C%20%EC%BD%94%EB%93%9C%20%EA%B3%A0%EC%B9%98%EA%B8%B0.md) |
+| 메시지가 밀리거나 순서가 뒤집힌다 | [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
+| 실험이나 평가의 차이가 진짜인지 모르겠다 | [확률과 통계](Math/%ED%99%95%EB%A5%A0%EA%B3%BC%20%ED%86%B5%EA%B3%84.md) |
