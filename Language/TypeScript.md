@@ -302,6 +302,7 @@ console.log(results.map(r => r.status));                // [ 'fulfilled', 'rejec
 - [JavaScript](JavaScript.md)
 - [비동기와 이벤트 루프](비동기와%20이벤트%20루프.md)
 - [문자와 숫자와 시간](문자와%20숫자와%20시간.md)
+- [React](React.md)
 
 ## Reference
 확인 날짜: 2026-12-27
