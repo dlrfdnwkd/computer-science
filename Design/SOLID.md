@@ -231,7 +231,7 @@ class OrderService {
 인터페이스 없이 구체 클래스를 주입하면 DI이지만 DIP는 아니다. 그래도 괜찮은 경우가 많다.
 
 ## 모두 이어서 돌려 보기
-위의 고친 코드를 한 파일(`SolidDemo.java`)에 모으고 아래를 더하면 실행된다. 리스코프 예시의 `Rectangle`, `Square`, `Client`도 넣는다. Java 17 이상이면 된다.
+위의 고친 코드를 한 파일(`SolidDemo.java`)에 모으고 아래를 더하면 실행된다. 리스코프 예시의 `Rectangle`, `Square`, `Client`도 넣는다. Java 17 이상이면 된다. `javac -encoding UTF-8 SolidDemo.java`로 컴파일한 뒤 `java SolidDemo`로 실행한다.
 
 ```java
 class SolidDemo {
