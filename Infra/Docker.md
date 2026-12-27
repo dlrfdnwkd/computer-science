@@ -90,7 +90,7 @@ docker stop shop && docker rm shop               # 멈추고 지우기
 docker system df                                 # 무엇이 디스크를 차지하나
 ```
 
-`docker system prune -a --volumes`는 쓰지 않는 이미지와 볼륨을 **지운다.** 연습 DB의 데이터가 사라질 수 있으니 무엇이 지워지는지 먼저 본다.
+`docker system prune -a --volumes`는 **멈춘 컨테이너**, 쓰지 않는 이미지와 네트워크, 빌드 캐시, 이름 없는 볼륨을 **지운다.** 멈춰 둔 컨테이너 안의 데이터도 사라지니, 실행할 때 나오는 목록을 먼저 읽는다.
 
 ### 데이터는 밖에 둔다
 컨테이너 안에 쓴 파일은 컨테이너를 지우면 함께 사라진다.
@@ -163,9 +163,10 @@ volumes:
 - [프로세스와 스레드](../OS/프로세스와%20스레드.md)
 
 ## Reference
-확인 날짜: 2026-12-27
+확인 날짜: 2026-12-27 (Java 예시는 실행했다. Docker 명령과 설정 파일은 실행하지 못해 공식 문서와 대조했다)
 - [Docker - 컨테이너란](https://docs.docker.com/learn/content/what-is-a-container/)
 - [Docker - 이미지 층과 빌드 캐시](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/)
+- [docker system prune](https://docs.docker.com/reference/cli/docker/system/prune/)
 - [Docker - Storage](https://docs.docker.com/engine/storage/)
 - [Docker - Networking](https://docs.docker.com/engine/network/)
 - [PostgreSQL 공식 이미지 설명](https://hub.docker.com/_/postgres)

@@ -118,7 +118,7 @@ Future<void> main() async {
 }
 ```
 
-기다리는 일은 `async`로 충분하지만, **오래 계산하는 일**은 화면을 멈춘다. `Isolate.run`으로 다른 곳에서 돌린다.
+기다리는 일은 `async`로 충분하지만, **오래 계산하는 일**은 화면을 멈춘다. `Isolate.run`으로 다른 곳에서 돌린다(웹에서는 쓸 수 없다).
 
 ### 6. Flutter 맛보기
 화면을 이루는 모든 것이 **위젯**이다. [React](React.md)처럼 "상태가 이러면 화면은 이렇다"를 적는다. (이 예시는 실행하지 못했다. 위의 예시들은 실행했다.)
@@ -144,7 +144,7 @@ class _CounterPageState extends State<CounterPage> {
 }
 ```
 
-React Native가 각 운영체제의 버튼을 쓰는 것과 달리, Flutter는 **화면을 직접 그린다.** 그래서 어디서나 모양이 같다. 출시할 때는 기계어로 컴파일한다.
+React Native가 각 운영체제의 버튼을 쓰는 것과 달리, Flutter는 **화면을 직접 그린다.** 그래서 어디서나 모양이 같다. 출시할 때 앱은 기계어로, 웹은 JavaScript나 WebAssembly로 컴파일한다.
 
 ## 실무에서 자주 하는 실수
 - **`await` 뒤에 화면이 이미 닫혔는데 `setState`를 부른다.** `if (!mounted) return;`으로 확인한다.

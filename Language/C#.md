@@ -6,7 +6,7 @@
 Unity로 게임을 만들거나, 회사의 업무 시스템이 .NET이라면 꼭 만난다. Java를 안다면 며칠이면 읽을 수 있다. 다른 언어들이 따라 한 `async`/`await`를 널리 알린 언어이기도 하다.
 
 ## 핵심 개념
-.NET SDK를 설치하고 `dotnet new console`로 만들어 `dotnet run`으로 돌린다. 예전의 Windows 전용은 ".NET Framework", 지금의 여러 운영체제용은 그냥 ".NET"이다. **새로 배운다면 .NET**이다.
+.NET SDK를 설치하고 `dotnet new console`로 만들어 `dotnet run`으로 돌린다. 예전의 Windows 전용은 ".NET Framework", 지금의 여러 운영체제용은 그냥 ".NET"이다. **새로 배운다면 .NET**이고, 지원 중인 버전(확인일 기준 10 LTS나 11)을 고른다. Unity(6.3 기준)는 C# 9까지라서 아래 예시의 일부(클래스 이름 옆 생성자 등)가 안 될 수 있다.
 
 ### 1. 기본 문법
 ```csharp
@@ -155,7 +155,8 @@ Console.WriteLine(string.Join("+", done));      // 주문+쿠폰
 - [언어 고르기](언어%20고르기.md)
 
 ## Reference
-확인 날짜: 2026-12-27 (예시는 .NET 9에서 실행)
+확인 날짜: 2026-12-27 (예시는 .NET 9에서 실행. .NET 9는 2026-11-10에 지원이 끝났다)
 - [.NET 지원 정책](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)
+- [Unity - C# compiler](https://docs.unity3d.com/6000.3/Documentation/Manual/csharp-compiler.html)
 - [C# 문서](https://learn.microsoft.com/en-us/dotnet/csharp/)
 - [C# 14의 새 기능](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14)

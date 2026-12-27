@@ -192,7 +192,7 @@ import { tax } from "./price.js";
 
 1. 아니다. `const`는 변수에 다른 것을 다시 넣지 못하게 할 뿐, 안의 내용은 바꿀 수 있다.
 2. 0을 "없음"으로 보고 1로 바꾼다. `input.count ?? 1`을 쓴다.
-3. 서로 기다릴 필요가 없다면 `await Promise.all(ids.map(load))`로 함께 보낸다. 아주 많으면 상대 서버에 몰리므로 몇 개씩 나눠 보낸다.
+3. 서로 기다릴 필요가 없다면 `await Promise.all(ids.map(id => load(id)))`로 함께 보낸다. 아주 많으면 상대 서버에 몰리므로 몇 개씩 나눠 보낸다.
 
 </details>
 

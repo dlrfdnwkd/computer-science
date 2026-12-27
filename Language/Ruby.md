@@ -3,7 +3,7 @@
 > **한 줄 요약**: Ruby는 일본의 마쓰모토 유키히로가 **사람이 즐겁게 쓰도록** 만든 언어다. 모든 것이 객체이고 문장처럼 읽힌다. 웹 프레임워크 Ruby on Rails로 널리 알려졌다.
 
 ## 왜 필요한가
-Rails는 "정해진 대로 하면 설정이 필요 없다"는 생각으로 웹 서비스를 아주 빨리 만들게 했고, 스프링 부트를 비롯한 많은 도구에 영향을 주었다. 작은 팀이 빨리 만들어 볼 때 지금도 좋은 선택이다. GitHub과 Shopify도 Rails로 시작했다.
+Rails는 "정해진 대로 하면 설정이 필요 없다"는 생각으로 웹 서비스를 아주 빨리 만들게 했고, 지금도 작은 팀이 빨리 만들어 볼 때 좋은 선택이다.
 
 ## 핵심 개념
 
@@ -98,9 +98,10 @@ puts a.with(y: 5).y                       # 5
 
 ```ruby
 class Integer
-  def won = "#{to_s.reverse.scan(/\d{1,3}/).join(",").reverse}원"
+  def won = "#{to_s.gsub(/(\d)(?=(\d{3})+$)/, '\1,')}원"
 end
 puts 1234567.won                          # 1,234,567원
+puts (-1000).won                          # -1,000원
 ```
 
 편하지만 **모든 곳에 영향을 준다.** 라이브러리 둘이 같은 이름을 더하면 찾기 어려운 버그가 된다. 회사 코드에서는 아낀다.
@@ -162,6 +163,6 @@ end
 
 ## Reference
 확인 날짜: 2026-12-27 (예시는 Ruby 4.0에서 실행)
-- [Ruby - Downloads (확인한 버전 4.0.10)](https://www.ruby-lang.org/en/downloads/)
+- [Ruby - Downloads (확인 날짜의 최신 4.1.0)](https://www.ruby-lang.org/en/downloads/)
 - [Ruby - Methods](https://docs.ruby-lang.org/en/master/syntax/methods_rdoc.html)
 - [Ruby on Rails Guides](https://guides.rubyonrails.org/)
