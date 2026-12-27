@@ -26,6 +26,7 @@
 | 같은 일이 두 번 처리됐다 | [API 설계와 멱등성](Backend/API%20%EC%84%A4%EA%B3%84%EC%99%80%20%EB%A9%B1%EB%93%B1%EC%84%B1.md), [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md), [동기화와 교착상태](OS/%EB%8F%99%EA%B8%B0%ED%99%94%EC%99%80%20%EA%B5%90%EC%B0%A9%EC%83%81%ED%83%9C.md) |
 | 서버가 죽거나 접속이 안 된다 | [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md), [메모리와 가상 메모리](OS/%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80%20%EA%B0%80%EC%83%81%20%EB%A9%94%EB%AA%A8%EB%A6%AC.md), [IP와 클라우드 네트워크](Network/IP%EC%99%80%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC.md) |
 | 합계나 개수가 이상하다 | [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md), [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md), [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) |
+| 잘 되던 것이 안 된다 | [디버깅](Design/%EB%94%94%EB%B2%84%EA%B9%85.md), [Git 협업](Git/Git%20%ED%98%91%EC%97%85.md), [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) |
 | AI의 답이 이상하다 | [LLM 평가](AI/LLM%20%ED%8F%89%EA%B0%80.md), [토큰과 컨텍스트 관리](AI/%ED%86%A0%ED%81%B0%EA%B3%BC%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B4%80%EB%A6%AC.md), [임베딩과 RAG](AI/%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC%20RAG.md) |
 
 <br>
@@ -52,6 +53,8 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [읽기 좋은 코드](Design/%EC%9D%BD%EA%B8%B0%20%EC%A2%8B%EC%9D%80%20%EC%BD%94%EB%93%9C.md) - 바꿀 때 한 곳만 고치면 되게
 - [객체지향](Design/%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5.md) - 데이터와 규칙을 함께 두기
 - [디자인 패턴](Design/%EB%94%94%EC%9E%90%EC%9D%B8%20%ED%8C%A8%ED%84%B4.md) - 문제로 찾는 패턴
+- [디버깅](Design/%EB%94%94%EB%B2%84%EA%B9%85.md) - 짐작 대신 좁혀 가며 원인 찾기
+- [의존성 관리](Design/%EC%9D%98%EC%A1%B4%EC%84%B1%20%EA%B4%80%EB%A6%AC.md) - 남의 코드를 안전하게 쓰기
 - [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
 
 <br>
@@ -71,6 +74,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 ## Database
 - [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) - 그럴듯하게 틀린 결과 피하기
 - [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+- [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
 
 <br>
 
@@ -140,6 +144,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 ## Web
 - [Web Server vs WAS](https://github.com/dlrfdnwkd/computer-science/blob/main/Web/Web%20Server%20vs%20WAS.md)
 - [웹 보안](Web/%EC%9B%B9%20%EB%B3%B4%EC%95%88.md)
+- [암호화 기초](Web/%EC%95%94%ED%98%B8%ED%99%94%20%EA%B8%B0%EC%B4%88.md) - 해시, 암호화, 서명 구분하기
 
 <br>
 
@@ -149,6 +154,8 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
 - [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 - [분산 시스템 기초](Backend/%EB%B6%84%EC%82%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B8%B0%EC%B4%88.md) - 시계, 락, 사가
+- [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
+- [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
 - [성능 측정과 부하 테스트](Backend/%EC%84%B1%EB%8A%A5%20%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EB%B6%80%ED%95%98%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 평균 대신 느린 쪽 보기
 - [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) - 당황해도 따라갈 수 있는 순서
 - [쿠버네티스 기초](Backend/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B8%B0%EC%B4%88.md) - 원하는 상태를 적어 두고 맡기기
