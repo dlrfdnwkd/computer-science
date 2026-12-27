@@ -117,6 +117,7 @@ Content-Type: application/problem+json
 - [메시지 큐와 이벤트](메시지%20큐와%20이벤트.md)
 - [목록과 검색 API](목록과%20검색%20API.md)
 - [예외 처리](../Design/예외%20처리.md)
+- [REST, gRPC, GraphQL 고르기](REST,%20gRPC,%20GraphQL%20고르기.md)
 
 ## Reference
 확인 날짜: 2026-12-26

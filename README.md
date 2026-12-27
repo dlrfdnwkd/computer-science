@@ -46,6 +46,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 10. [모델 고르기와 파인튜닝](AI/%EB%AA%A8%EB%8D%B8%20%EA%B3%A0%EB%A5%B4%EA%B8%B0%EC%99%80%20%ED%8C%8C%EC%9D%B8%ED%8A%9C%EB%8B%9D.md) - 내 시험지로 고르고 갈아탈 준비하기
 11. [MCP 서버 만들어 보기](AI/MCP%20%EC%84%9C%EB%B2%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%20%EB%B3%B4%EA%B8%B0.md) - 오가는 메시지를 직접 확인하기
 12. [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) - 틀리고, 느리고, 멈출 때의 설계
+13. [이미지와 문서 읽히기](AI/%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80%20%EB%AC%B8%EC%84%9C%20%EC%9D%BD%ED%9E%88%EA%B8%B0.md) - 읽은 값을 코드로 다시 확인하기
 
 <br>
 
@@ -54,6 +55,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [객체지향](Design/%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5.md) - 데이터와 규칙을 함께 두기
 - [SOLID](Design/SOLID.md) - 다섯 글자의 뜻과 어긴 코드, 고친 코드
 - [디자인 패턴](Design/%EB%94%94%EC%9E%90%EC%9D%B8%20%ED%8C%A8%ED%84%B4.md) - 문제로 찾는 패턴
+- [계층과 아키텍처](Design/%EA%B3%84%EC%B8%B5%EA%B3%BC%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98.md) - 무엇이 무엇을 알아도 되는가
 - [디버깅](Design/%EB%94%94%EB%B2%84%EA%B9%85.md) - 짐작 대신 좁혀 가며 원인 찾기
 - [예외 처리](Design/%EC%98%88%EC%99%B8%20%EC%B2%98%EB%A6%AC.md) - 실패를 숨기지 않고 알맞게 알리기
 - [코드 리뷰와 결정 기록](Design/%EC%BD%94%EB%93%9C%20%EB%A6%AC%EB%B7%B0%EC%99%80%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) - 작게 올리고, 왜를 남기기
@@ -79,6 +81,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 ## Database
 - [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) - 그럴듯하게 틀린 결과 피하기
 - [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+- [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
 - [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
 
 <br>
@@ -100,6 +103,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 12. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
 13. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
 14. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
+15. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
 
 <br>
 
