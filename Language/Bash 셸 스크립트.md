@@ -142,6 +142,7 @@ printf '첫째 줄\n둘째 줄\n' | while IFS= read -r line; do echo "> $line"; 
 </details>
 
 ## 이어서 읽기
+- [PowerShell](PowerShell.md)
 - [리눅스 기본](../OS/리눅스%20기본.md)
 - [Python](Python.md)
 - [CI와 CD](../Backend/CI와%20CD.md)

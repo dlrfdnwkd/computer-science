@@ -52,6 +52,35 @@ jobs:
 - GitHub가 먼저 권하는 방법은 **워크플로 lockfile**(`.github/workflows/actions.lock`)이다. 액션이 다시 부르는 액션까지 고정한다. `gh actions-lock`으로 만들고 손으로 고치지 않는다.
 - 쓸 수 없다면 위 예시처럼 **전체 커밋 SHA**로 적는다. 옆에 버전을 주석으로 남기고, Dependabot 같은 도구로 갱신한다.
 
+### Jenkins와 견주기
+Jenkins는 **직접 설치해 운영하는** CI 서버다. 사내망 안에서만 빌드해야 하거나 이미 잘 돌고 있는 곳에서 많이 만난다.
+
+| | GitHub Actions | Jenkins |
+|---|---|---|
+| 서버 | GitHub이 맡는다(직접 둘 수도 있다) | 우리가 설치하고 고친다 |
+| 설정 파일 | `.github/workflows/*.yml` | `Jenkinsfile` |
+| 기능 더하기 | 액션 | 플러그인. 업데이트와 취약점도 우리 몫이다 |
+
+```groovy
+pipeline {
+    agent { label 'linux' }
+    options { timeout(time: 20, unit: 'MINUTES') }
+    stages {
+        stage('검사') { steps { sh './gradlew test' } }
+        stage('배포') {
+            when { branch 'main' }
+            steps { sh './deploy.sh' }
+        }
+    }
+    post { always { junit 'build/test-results/**/*.xml' } }
+}
+```
+
+- `when { branch ... }`는 **Multibranch Pipeline**에서만 동작한다. 다른 종류의 작업에서는 배포가 건너뛰어질 수 있다. `junit`은 JUnit 플러그인이 필요하다.
+- 화면에서 만든 작업은 기본으로는 누가 왜 바꿨는지 남지 않는다. `Jenkinsfile`로 저장소에 둔다.
+- 빌드는 Jenkins 본체(컨트롤러)가 아니라 **에이전트**에서 돌린다. 본체에서 돌리면 빌드 코드가 Jenkins의 비밀값과 설정에 손댈 수 있다.
+- 잘 돌고 있다면 유행 때문에 옮길 필요는 없다. 돌보는 시간이 아까워질 때 옮긴다. (이 예시는 실행하지 못했다.)
+
 ### 비밀값 지키기
 CI는 배포 권한을 가진 곳이라 공격자가 노린다.
 
@@ -95,3 +124,6 @@ CI는 배포 권한을 가진 곳이라 공격자가 노린다.
 - [GitHub Docs - Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
 - [GitHub Docs - Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 - [GitHub Docs - OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect)
+- [Jenkins - Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+- [Jenkins - Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
+- [Jenkins - Controller Isolation](https://www.jenkins.io/doc/book/security/controller-isolation/)
