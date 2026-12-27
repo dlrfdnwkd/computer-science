@@ -1,11 +1,11 @@
 # MCP 서버 만들어 보기
 
-> **한 줄 요약**: MCP 서버는 **한 줄짜리 JSON 요청을 받아 한 줄짜리 JSON으로 답하는 프로그램**이다. 라이브러리 없이 한 번 만들어 보면 무엇이 오가는지 보이고, 문제가 생겼을 때 어디를 볼지 안다.
+> **한 줄 요약**: MCP 서버는 **한 줄짜리 JSON 요청을 받아 한 줄짜리 JSON으로 답하는 프로그램**이다. SDK 없이 한 번 만들어 보면 무엇이 오가는지 보이고, 문제가 생겼을 때 어디를 볼지 안다.
 
 MCP가 무엇이고 언제 쓰는지는 [도구 호출과 에이전트](도구%20호출과%20에이전트.md)에 있다. 여기서는 규격 `2026-07-28`의 표준 입출력(stdio) 방식을 다룬다.
 
 ## 왜 필요한가
-"서버를 연결했는데 도구가 안 보인다"는 문제는 오가는 메시지를 모르면 풀기 어렵다. 원리는 단순하므로 작게 만들어 본다. **실제 서비스에는 공식 SDK를 쓴다.** 파이썬 SDK는 v2부터 이 규격을 지원하며, 함수의 타입 표시에서 입력 스키마를 만들어 준다.
+"서버를 연결했는데 도구가 안 보인다"는 문제는 오가는 메시지를 모르면 풀기 어렵다. 원리는 단순하므로 작게 만들어 본다. **실제 서비스에는 공식 SDK를 쓴다.** 공식 SDK는 자바, 타입스크립트, 파이썬 등으로 나와 있다. 예를 들어 파이썬 SDK는 v2부터 이 규격을 지원하며, 함수의 타입 표시에서 입력 스키마를 만들어 준다.
 
 ## 핵심 개념
 
@@ -34,133 +34,181 @@ sequenceDiagram
 - 입력이 닫히면 바로 끝낸다.
 
 ### 서버 전체 코드
-주문 상태를 알려 주는 도구 하나를 가진 서버다. `server.py`로 저장한다.
+주문 상태를 알려 주는 도구 하나를 가진 서버다. `McpServer.java`로 저장한다. JSON을 읽고 쓰는 데만 Jackson 2.x를 쓴다. `lib` 폴더에 `jackson-core`, `jackson-databind`, `jackson-annotations` 세 파일을 넣는다.
 
-```python
-import json
-import sys
+```java
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
-VERSION = "2026-07-28"
-META = "io.modelcontextprotocol/"
-ORDERS = {1002: "배송 중", 1003: "결제 완료"}
+public class McpServer {
+    static final String VERSION = "2026-07-28";
+    static final String META = "io.modelcontextprotocol/";
+    static final Map<Integer, String> ORDERS = Map.of(1002, "배송 중", 1003, "결제 완료");
+    static final ObjectMapper JSON = new ObjectMapper();
 
-TOOLS = [{
-    "name": "get_order",
-    "description": "주문 하나의 상태를 조회한다. 주문 번호를 알 때만 쓴다.",
-    "inputSchema": {
-        "type": "object",
-        "properties": {"order_id": {"type": "integer", "description": "주문 번호. 예: 1002"}},
-        "required": ["order_id"],
-        "additionalProperties": False,
-    },
-}]
+    static final String TOOLS = """
+            [{
+              "name": "get_order",
+              "description": "주문 하나의 상태를 조회한다. 주문 번호를 알 때만 쓴다.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {"order_id": {"type": "integer", "description": "주문 번호. 예: 1002"}},
+                "required": ["order_id"],
+                "additionalProperties": false
+              }
+            }]""";
 
+    static class RpcError extends Exception {
+        final int code;
+        final Map<String, Object> data;
 
-class RpcError(Exception):
-    def __init__(self, code, message, data=None):
-        super().__init__(message)
-        self.error = {"code": code, "message": message, **({"data": data} if data else {})}
+        RpcError(int code, String message, Map<String, Object> data) {
+            super(message);
+            this.code = code;
+            this.data = data;
+        }
+    }
 
+    static ObjectNode text(String message, boolean isError) {
+        ObjectNode result = JSON.createObjectNode();
+        result.putArray("content").addObject().put("type", "text").put("text", message);
+        return result.put("isError", isError);
+    }
 
-def text(message, is_error=False):
-    return {"content": [{"type": "text", "text": message}], "isError": is_error}
+    static ObjectNode callTool(JsonNode params) throws RpcError {
+        String name = params.path("name").asText();
+        if (!name.equals("get_order")) throw new RpcError(-32602, "Unknown tool: " + name, null);
+        JsonNode id = params.path("arguments").path("order_id");
+        if (!id.isInt()) return text("order_id는 정수여야 합니다. 예: 1002", true);   // 모델이 준 값은 믿지 않는다
+        String status = ORDERS.get(id.intValue());
+        if (status == null) return text(id + "번 주문이 없습니다. 번호를 다시 확인해 주세요.", true);
+        return text(id + "번 주문: " + status, false);
+    }
 
+    static ObjectNode handle(String method, JsonNode params) throws RpcError, JsonProcessingException {
+        JsonNode meta = params.path("_meta");
+        JsonNode version = meta.path(META + "protocolVersion");
+        if (version.isMissingNode() || !meta.has(META + "clientCapabilities")) {
+            throw new RpcError(-32602, "Missing required _meta fields. Supported versions: " + VERSION, null);
+        }
+        if (!version.asText().equals(VERSION)) {
+            throw new RpcError(-32022, "Unsupported protocol version",
+                    Map.of("supported", List.of(VERSION), "requested", version));
+        }
+        if (method.equals("tools/call")) return callTool(params);
 
-def call_tool(params):
-    if params.get("name") != "get_order":
-        raise RpcError(-32602, f"Unknown tool: {params.get('name')}")
-    order_id = (params.get("arguments") or {}).get("order_id")
-    if type(order_id) is not int:                            # 모델이 준 값은 믿지 않는다
-        return text("order_id는 정수여야 합니다. 예: 1002", is_error=True)
-    if order_id not in ORDERS:
-        return text(f"{order_id}번 주문이 없습니다. 번호를 다시 확인해 주세요.", is_error=True)
-    return text(f"{order_id}번 주문: {ORDERS[order_id]}")
+        ObjectNode result = JSON.createObjectNode().put("ttlMs", 60_000).put("cacheScope", "public");  // 1분 동안 다시 써도 된다
+        switch (method) {
+            case "server/discover" -> {
+                result.putArray("supportedVersions").add(VERSION);
+                result.putObject("capabilities").putObject("tools");
+            }
+            case "tools/list" -> result.set("tools", JSON.readTree(TOOLS));
+            default -> throw new RpcError(-32601, "Method not found: " + method, null);
+        }
+        return result;
+    }
 
+    static ObjectNode error(ObjectNode answer, int code, String message, Map<String, Object> data) {
+        ObjectNode error = answer.putObject("error").put("code", code).put("message", message);
+        if (data != null) error.set("data", JSON.valueToTree(data));
+        return answer;
+    }
 
-def handle(method, params):
-    meta = params.get("_meta") or {}
-    version = meta.get(META + "protocolVersion")
-    if version is None or META + "clientCapabilities" not in meta:
-        raise RpcError(-32602, f"Missing required _meta fields. Supported versions: {VERSION}")
-    if version != VERSION:
-        raise RpcError(-32022, "Unsupported protocol version",
-                       {"supported": [VERSION], "requested": version})
-    cache = {"ttlMs": 60_000, "cacheScope": "public"}        # 이 목록은 1분 동안 다시 써도 된다
-    if method == "server/discover":
-        return {"supportedVersions": [VERSION], "capabilities": {"tools": {}}, **cache}
-    if method == "tools/list":
-        return {"tools": TOOLS, **cache}
-    if method == "tools/call":
-        return call_tool(params)
-    raise RpcError(-32601, f"Method not found: {method}")
+    static Optional<ObjectNode> reply(String line) {
+        ObjectNode answer = JSON.createObjectNode().put("jsonrpc", "2.0");
+        JsonNode request;
+        try {
+            request = JSON.readTree(line);
+        } catch (JsonProcessingException e) {
+            return Optional.of(error(answer, -32700, "Parse error", null));
+        }
+        if (!request.isObject()) return Optional.of(error(answer, -32600, "Invalid Request", null));
+        if (!request.has("id")) return Optional.empty();          // 알림에는 답하지 않는다
+        answer.set("id", request.get("id"));
+        try {
+            ObjectNode result = handle(request.path("method").asText(), request.path("params"));
+            result.put("resultType", "complete");
+            result.putObject("_meta").putObject(META + "serverInfo").put("name", "order-server").put("version", "0.1.0");
+            answer.set("result", result);
+            return Optional.of(answer);
+        } catch (RpcError e) {
+            return Optional.of(error(answer, e.code, e.getMessage(), e.data));
+        } catch (Exception e) {                                   // 요청 하나 때문에 서버가 죽지 않게 한다
+            return Optional.of(error(answer, -32603, "Internal error", null));
+        }
+    }
 
-
-def reply(line):
-    try:
-        request = json.loads(line)
-    except ValueError:
-        return {"jsonrpc": "2.0", "error": {"code": -32700, "message": "Parse error"}}
-    if not isinstance(request, dict):
-        return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
-    if "id" not in request:                                  # 알림에는 답하지 않는다
-        return None
-    answer = {"jsonrpc": "2.0", "id": request["id"]}
-    try:
-        result = handle(request.get("method"), request.get("params") or {})
-        info = {META + "serverInfo": {"name": "order-server", "version": "0.1.0"}}
-        return {**answer, "result": {"resultType": "complete", **result, "_meta": info}}
-    except RpcError as e:
-        return {**answer, "error": e.error}
-    except Exception:                                        # 요청 하나 때문에 서버가 죽지 않게 한다
-        return {**answer, "error": {"code": -32603, "message": "Internal error"}}
-
-
-if __name__ == "__main__":
-    sys.stdin.reconfigure(encoding="utf-8")
-    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-    sys.stderr.reconfigure(encoding="utf-8")
-    for line in sys.stdin:                                   # 입력이 닫히면 반복이 끝나고 종료한다
-        answer = reply(line)
-        if answer is not None:
-            print(json.dumps(answer, ensure_ascii=False), flush=True)
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+        PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
+        String line;
+        while ((line = in.readLine()) != null) {                  // 입력이 닫히면 끝난다
+            Optional<ObjectNode> answer = reply(line);
+            if (answer.isPresent()) {
+                out.print(JSON.writeValueAsString(answer.get()) + "\n");
+                out.flush();
+            }
+        }
+    }
+}
 ```
 
-원리를 보여 주는 코드라 요청의 모양을 모두 검사하지는 않는다. 글자 인코딩이 깨졌거나 지나치게 깊은 입력은 막지 않는다. **스키마는 안내일 뿐 저절로 검사되지 않는다.** 이 코드는 `order_id`만 확인하므로, 스키마에 없는 값이 더 와도 거절하지 않는다. 실제로는 모든 입력을 스키마로 검증한다. 진행 상황, 취소, 구독도 다루지 않는다.
+원리를 보여 주는 코드라 요청의 모양을 모두 검사하지는 않는다. 글자 인코딩이 깨진 입력은 막지 않는다. **스키마는 안내일 뿐 저절로 검사되지 않는다.** 이 코드는 `order_id`만 확인하므로, 스키마에 없는 값이 더 와도 거절하지 않는다. 실제로는 모든 입력을 스키마로 검증한다. 진행 상황, 취소, 구독도 다루지 않는다.
 
 ### 직접 불러 보기
-AI 앱이 하는 일을 흉내 낸다. 같은 폴더에서 실행한다.
+AI 앱이 하는 일을 흉내 낸다. `McpClient.java`로 저장하고 같은 폴더에서 실행한다. macOS와 리눅스에서는 `;` 대신 `:`를 쓴다.
 
-```python
-import json
-import subprocess
-import sys
+```bash
+javac -encoding UTF-8 -cp "lib/*" -d out McpServer.java McpClient.java
+java -cp "out;lib/*" McpClient
+```
 
-META = {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
-        "io.modelcontextprotocol/clientInfo": {"name": "test-client", "version": "0.1.0"},
-        "io.modelcontextprotocol/clientCapabilities": {}}
-calls = [
-    ("tools/list", {}),
-    ("tools/call", {"name": "get_order", "arguments": {"order_id": 1002}}),
-    ("tools/call", {"name": "get_order", "arguments": {"order_id": 9}}),
-    ("tools/call", {"name": "delete_all", "arguments": {}}),
-]
-lines = [json.dumps({"jsonrpc": "2.0", "id": i, "method": m, "params": {**p, "_meta": META}})
-         for i, (m, p) in enumerate(calls, 1)]
-done = subprocess.run([sys.executable, "server.py"], input="\n".join(lines) + "\n",
-                      capture_output=True, encoding="utf-8", timeout=10)
-for line in done.stdout.splitlines():
-    message = json.loads(line)
-    result = message.get("result", {})
-    if "tools" in result:
-        print([t["name"] for t in result["tools"]])
-    elif "content" in result:
-        print(result["isError"], result["content"][0]["text"])
-    else:
-        print(message["error"])
-# ['get_order']
-# False 1002번 주문: 배송 중
-# True 9번 주문이 없습니다. 번호를 다시 확인해 주세요.
-# {'code': -32602, 'message': 'Unknown tool: delete_all'}
+```java
+import com.fasterxml.jackson.databind.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+public class McpClient {
+    public static void main(String[] args) throws Exception {
+        String meta = """
+                "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                "io.modelcontextprotocol/clientInfo": {"name": "test-client", "version": "0.1.0"},
+                "io.modelcontextprotocol/clientCapabilities": {}}""".replace("\n", " ");
+        List<String> calls = List.of(
+                "\"method\": \"tools/list\", \"params\": {" + meta + "}",
+                "\"method\": \"tools/call\", \"params\": {\"name\": \"get_order\", \"arguments\": {\"order_id\": 1002}, " + meta + "}",
+                "\"method\": \"tools/call\", \"params\": {\"name\": \"get_order\", \"arguments\": {\"order_id\": 9}, " + meta + "}",
+                "\"method\": \"tools/call\", \"params\": {\"name\": \"delete_all\", \"arguments\": {}, " + meta + "}");
+
+        Process server = new ProcessBuilder("java", "-cp", System.getProperty("java.class.path"), "McpServer")
+                .redirectError(ProcessBuilder.Redirect.INHERIT).start();
+        try (Writer out = new OutputStreamWriter(server.getOutputStream(), StandardCharsets.UTF_8)) {
+            for (int i = 0; i < calls.size(); i++) {
+                out.write("{\"jsonrpc\": \"2.0\", \"id\": " + (i + 1) + ", " + calls.get(i) + "}\n");
+            }
+        }                                                         // 닫으면 서버도 끝난다
+        try (BufferedReader in = server.inputReader(StandardCharsets.UTF_8)) {
+            for (String line; (line = in.readLine()) != null; ) {
+                JsonNode message = new ObjectMapper().readTree(line);
+                JsonNode result = message.path("result");
+                if (result.has("tools")) System.out.println(result.at("/tools/0/name").asText());
+                else if (result.has("content"))
+                    System.out.println(result.get("isError") + " " + result.at("/content/0/text").asText());
+                else System.out.println(message.get("error"));
+            }
+        }
+        // get_order
+        // false 1002번 주문: 배송 중
+        // true 9번 주문이 없습니다. 번호를 다시 확인해 주세요.
+        // {"code":-32602,"message":"Unknown tool: delete_all"}
+    }
+}
 ```
 
 ### 오류는 두 종류다
@@ -182,7 +230,7 @@ for line in done.stdout.splitlines():
 원격으로 여는 순간 **인터넷에 공개한 API**와 같다. [인증과 인가](../Backend/인증과%20인가.md), 요청 제한, 기록이 필요하다.
 
 ## 실무에서 자주 하는 실수
-- **`print()`로 디버깅한다.** stdout에 섞여 연결이 깨진다. `print(..., file=sys.stderr)`를 쓴다.
+- **`System.out.println()`으로 디버깅한다.** stdout에 섞여 연결이 깨진다. `System.err.println()`을 쓴다. 로그 라이브러리도 stderr로 보내게 설정한다.
 - **이미 있는 API를 그대로 하나씩 도구로 만든다.** 모델이 여러 번 불러야 한다. "내 최근 주문 상태"처럼 **사용자가 하려는 일** 단위로 만든다.
 - **수천 줄을 그대로 돌려준다.** [컨텍스트](토큰과%20컨텍스트%20관리.md)가 가득 찬다. 줄이고, 더 있다는 것을 알린다.
 - **앱의 확인 창만 믿는다.** 보여 주지 않는 앱도 있을 수 있다. 권한과 한도는 서버에서도 지킨다.
@@ -212,4 +260,5 @@ for line in done.stdout.splitlines():
 - [MCP 2026-07-28 - stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio)
 - [MCP 2026-07-28 - Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [MCP 2026-07-28 - Caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching)
+- [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk)
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)

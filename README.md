@@ -52,6 +52,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 ## 개발 방식
 - [읽기 좋은 코드](Design/%EC%9D%BD%EA%B8%B0%20%EC%A2%8B%EC%9D%80%20%EC%BD%94%EB%93%9C.md) - 바꿀 때 한 곳만 고치면 되게
 - [객체지향](Design/%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5.md) - 데이터와 규칙을 함께 두기
+- [SOLID](Design/SOLID.md) - 다섯 글자의 뜻과 어긴 코드, 고친 코드
 - [디자인 패턴](Design/%EB%94%94%EC%9E%90%EC%9D%B8%20%ED%8C%A8%ED%84%B4.md) - 문제로 찾는 패턴
 - [디버깅](Design/%EB%94%94%EB%B2%84%EA%B9%85.md) - 짐작 대신 좁혀 가며 원인 찾기
 - [의존성 관리](Design/%EC%9D%98%EC%A1%B4%EC%84%B1%20%EA%B4%80%EB%A6%AC.md) - 남의 코드를 안전하게 쓰기

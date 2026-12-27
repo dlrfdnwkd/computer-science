@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="삽입 정렬이 5, 3, 8, 1, 4를 정렬하는 과정" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>삽입 정렬이 5, 3, 8, 1, 4를 정렬하는 과정</title>
+<rect width="640" height="340" rx="10" fill="#ffffff"/>
+<rect x="20" y="16" width="15" height="15" rx="3" fill="#bfdbfe" stroke="#2563eb"/><text x="41" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">이번에 끼워 넣을 값</text>
+<rect x="195" y="16" width="15" height="15" rx="3" fill="#bbf7d0" stroke="#16a34a"/><text x="216" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">이미 정렬된 부분</text>
+<text x="20" y="71" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">시작</text>
+<rect x="96" y="48" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="142" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="162.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="71" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">첫 값 하나는 이미 정렬된 것으로 본다</text>
+<text x="20" y="119" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">1회전</text>
+<rect x="96" y="96" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="142" y="96" width="40" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="162.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="119" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">3을 꺼내 5를 한 칸씩 뒤로 민다</text>
+<text x="20" y="167" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">2회전</text>
+<rect x="96" y="144" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="144" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="162.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="144" width="40" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="208.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="144" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="144" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="167" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">8은 앞의 5보다 커서 그대로 둔다</text>
+<text x="20" y="215" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">3회전</text>
+<rect x="96" y="192" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="192" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="162.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="192" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="208.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="192" width="40" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="254.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="192" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="215" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">1을 꺼내 3, 5, 8을 한 칸씩 뒤로 민다</text>
+<text x="20" y="263" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">4회전</text>
+<rect x="96" y="240" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="142" y="240" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="162.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="240" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="208.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="234" y="240" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="280" y="240" width="40" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="300.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="263" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">4를 꺼내 5, 8을 한 칸씩 뒤로 민다</text>
+<text x="20" y="311" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">끝</text>
+<rect x="96" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="142" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="162.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="208.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="234" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="280" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="311" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">정렬 완료</text>
+</svg>

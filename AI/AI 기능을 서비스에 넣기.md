@@ -55,32 +55,39 @@ sequenceDiagram
 ### 사람의 승인은 서버가 지킨다
 화면에 "환불할까요?"를 띄우는 것만으로는 부족하다. **승인한 내용과 실행하는 내용이 같아야 한다.** 그래서 제안을 서버에 저장하고, 화면은 번호만 보낸다. 화면에 보여 주는 내용도 모델의 문장이 아니라 **서버에 저장한 값**으로 만든다.
 
-```python
-import secrets
+```java
+import java.security.SecureRandom;
+import java.util.*;
 
+public class Approvals {
+    record Pending(String owner, String action, Map<String, Integer> args) {}
 
-class Approvals:
-    def __init__(self):
-        self.pending = {}
+    private final Map<String, Pending> pending = new HashMap<>();
+    private final SecureRandom random = new SecureRandom();
 
-    def propose(self, user, action, args):            # 모델이 제안하면 실행하지 않고 저장만 한다
-        key = secrets.token_urlsafe(16)
-        self.pending[key] = (user, action, dict(args))
-        return key
+    synchronized String propose(String user, String action, Map<String, Integer> args) {  // 모델이 제안하면 실행하지 않고 저장만 한다
+        byte[] bytes = new byte[16];
+        random.nextBytes(bytes);
+        String key = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        pending.put(key, new Pending(user, action, Map.copyOf(args)));
+        return key;
+    }
 
-    def approve(self, user, key):                     # 화면은 번호만 보낸다. 금액은 받지 않는다
-        owner, action, args = self.pending.get(key, (None, None, None))
-        if owner is None or owner != user:
-            return "거절: 없거나 내 것이 아닌 요청"
-        del self.pending[key]                         # 한 번만 쓸 수 있다
-        return f"{action} 실행: {args}"
+    synchronized String approve(String user, String key) {   // 화면은 번호만 보낸다. 금액은 받지 않는다
+        Pending p = pending.get(key);
+        if (p == null || !p.owner().equals(user)) return "거절: 없거나 내 것이 아닌 요청";
+        pending.remove(key);                                  // 한 번만 쓸 수 있다
+        return p.action() + " 실행: " + new TreeMap<>(p.args());
+    }
 
-
-a = Approvals()
-key = a.propose("kim", "refund", {"order": 1002, "amount": 5000})
-print(a.approve("lee", key))      # 거절: 없거나 내 것이 아닌 요청
-print(a.approve("kim", key))      # refund 실행: {'order': 1002, 'amount': 5000}
-print(a.approve("kim", key))      # 거절: 없거나 내 것이 아닌 요청
+    public static void main(String[] args) {
+        Approvals a = new Approvals();
+        String key = a.propose("kim", "refund", Map.of("order", 1002, "amount", 5000));
+        System.out.println(a.approve("lee", key));   // 거절: 없거나 내 것이 아닌 요청
+        System.out.println(a.approve("kim", key));   // refund 실행: {amount=5000, order=1002}
+        System.out.println(a.approve("kim", key));   // 거절: 없거나 내 것이 아닌 요청
+    }
+}
 ```
 
 실제 서비스에서는 DB에 저장하고, 만료 시간을 두고, 두 번 눌러도 한 번만 실행되게 한다. 승인하는 사이에 주문 상태가 바뀌었을 수 있으니 **실행 직전에 권한과 상태를 다시 확인**한다.
