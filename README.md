@@ -2,7 +2,7 @@
 
 **배운 것을 기록하고, 앞으로 배울 것을 적어 두는 저장소**입니다.
 
-2021년 5월 선택 정렬 한 편으로 시작했습니다. 읽은 것을 그대로 옮기지 않고 쉬운 말과, 되도록 실행해 확인한 예시로 다시 정리합니다. 정리했다고 다 아는 것은 아니어서, 문서 끝의 질문에 답해 보며 계속 고쳐 나갑니다.
+저장소는 2021년 5월 선택 정렬 한 편으로 시작했습니다. 읽은 것을 그대로 옮기지 않고 쉬운 말과, 되도록 실행해 확인한 예시로 다시 정리합니다. 정리했다고 다 아는 것은 아니어서, 문서 끝의 질문에 답해 보며 계속 고쳐 나갑니다.
 
 **[배워 온 길](#배워-온-길)** · **[앞으로 배울 것](#앞으로-배울-것)** · **[정리한 것](#정리한-것)** · **[읽는 순서](#읽는-순서)** · **[문제로 찾기](#지금-겪는-문제로-찾기)**
 
@@ -11,10 +11,11 @@
 ## 배워 온 길
 | 때 | 기록한 것 |
 |---|---|
+| 2019년 | 카메라 두 대로 차종과 번호판 알아보기. YOLO v3와 OpenCV를 내 손으로 돌려 봄([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD)) |
 | 2021년 | 정렬 알고리즘 여섯 가지, OSI 7계층, HTTP와 HTTPS, Web Server와 WAS, HTML |
 | 2022년 | JavaScript 호이스팅 |
 | 2023년~ | [프로그래머스 문제 풀이](Algorithm/Problems/README.md) |
-| 2026년 | 백엔드, 데이터베이스, 스프링, Docker와 쿠버네티스, AI, 여러 언어 |
+| 2026년 | 백엔드, 데이터베이스, 스프링, Docker와 쿠버네티스, AI, 여러 언어. 일하며 만난 기술(MyBatis, 엑셀, DB마다 다른 SQL, 옛 화면, Jenkins, PowerShell) |
 
 <br>
 
@@ -41,7 +42,8 @@
 - [ ] HTTP/3와 QUIC
 
 **AI**
-- [ ] 작은 모델을 내 PC에서 돌려 보기
+- [x] 모델을 내 컴퓨터에서 돌려 보기 - 이미지 인식 YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
+- [ ] 작은 언어 모델(LLM)을 내 PC에서 돌리고 크기별로 견준 기록 남기기
 - [ ] 추천 시스템
 - [ ] AI와 법 - 저작권, 개인정보, 규제
 
@@ -136,6 +138,7 @@
 - [JavaScript](Language/JavaScript.md) - 비교, 클로저, this, 호이스팅
 - [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
 - [React](Language/React.md) - 컴포넌트, state, 흔한 useEffect 실수
+- [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md) - FreeMarker와 옛 화면을 조금씩 바꾸기
 
 #### 앱, 시스템, 자동화
 
@@ -145,6 +148,7 @@
 - [C++](Language/C++.md) - RAII와 스마트 포인터, 요즘 방식으로
 - [Rust](Language/Rust.md) - 소유권으로 메모리 실수를 막는 언어
 - [Bash 셸 스크립트](Language/Bash%20%EC%85%B8%20%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8.md) - 따옴표, 파이프, 안전한 틀
+- [PowerShell](Language/PowerShell.md) - 객체를 넘기는 Windows 자동화
 
 <br>
 
@@ -158,7 +162,8 @@
 5. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
 6. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
 7. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
-8. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+8. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
+9. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
 
 #### API와 서버
 
@@ -171,10 +176,11 @@
 7. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
 8. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
 9. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
-10. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
-11. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
-12. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
-13. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
+10. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
+11. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
+12. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
+13. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
+14. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
 
 #### 스프링
 Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
@@ -183,8 +189,9 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 2. [스프링이 요청을 처리하는 과정](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4%20%EC%9A%94%EC%B2%AD%EC%9D%84%20%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 컨테이너, 부트의 자동 설정, 필터와 인터셉터
 3. [AOP](Spring/AOP.md) - 여러 곳에 똑같이 필요한 일을 한곳에
 4. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
-5. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
-6. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
+5. [MyBatis](Backend/MyBatis.md) - JPA와의 차이, 안전하게 값 넣기
+6. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
+7. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
 
 #### 큰 시스템
 
@@ -293,3 +300,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | AI의 답이 이상하다 | [LLM 평가](AI/LLM%20%ED%8F%89%EA%B0%80.md), [토큰과 컨텍스트 관리](AI/%ED%86%A0%ED%81%B0%EA%B3%BC%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%20%EA%B4%80%EB%A6%AC.md), [임베딩과 RAG](AI/%EC%9E%84%EB%B2%A0%EB%94%A9%EA%B3%BC%20RAG.md) |
 | 컨테이너가 안 뜨거나 접속이 안 된다 | [쿠버네티스 기초](Backend/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B8%B0%EC%B4%88.md), [Docker](Infra/Docker.md), [쿠버네티스 깊이 보기](Infra/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 어떤 언어를 배울지 모르겠다 | [언어 고르기](Language/%EC%96%B8%EC%96%B4%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) |
+| 엑셀 내려받기를 하면 서버가 멈춘다 | [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
+| 오래된 화면을 고쳐야 한다 | [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md), [레거시 코드 고치기](Design/%EB%A0%88%EA%B1%B0%EC%8B%9C%20%EC%BD%94%EB%93%9C%20%EA%B3%A0%EC%B9%98%EA%B8%B0.md) |
