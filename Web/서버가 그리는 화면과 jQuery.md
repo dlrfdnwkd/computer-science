@@ -58,6 +58,8 @@ jQuery는 브라우저마다 다르던 것을 한 가지로 쓰게 해 준 도�
 | `$(el).on("click", f)` | `el.addEventListener("click", f)` |
 | `$.ajax(...)` | `fetch(...)` |
 
+`fetch`는 `$.ajax`와 달리 404나 500도 성공으로 넘기므로 `response.ok`를 확인한다.
+
 자주 막히는 것이 **나중에 더한 요소**다. `$(".delete").on("click", f)`는 그때 있던 버튼에만 붙는다. 부모에 걸면 나중에 생긴 것도 된다.
 
 ```js

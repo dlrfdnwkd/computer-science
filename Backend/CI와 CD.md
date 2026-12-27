@@ -76,7 +76,8 @@ pipeline {
 }
 ```
 
-- 화면에서 만든 작업은 누가 왜 바꿨는지 남지 않는다. `Jenkinsfile`로 저장소에 둔다.
+- `when { branch ... }`는 **Multibranch Pipeline**에서만 동작한다. 다른 종류의 작업에서는 배포가 건너뛰어질 수 있다. `junit`은 JUnit 플러그인이 필요하다.
+- 화면에서 만든 작업은 기본으로는 누가 왜 바꿨는지 남지 않는다. `Jenkinsfile`로 저장소에 둔다.
 - 빌드는 Jenkins 본체(컨트롤러)가 아니라 **에이전트**에서 돌린다. 본체에서 돌리면 빌드 코드가 Jenkins의 비밀값과 설정에 손댈 수 있다.
 - 잘 돌고 있다면 유행 때문에 옮길 필요는 없다. 돌보는 시간이 아까워질 때 옮긴다. (이 예시는 실행하지 못했다.)
 
@@ -124,4 +125,5 @@ CI는 배포 권한을 가진 곳이라 공격자가 노린다.
 - [GitHub Docs - Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
 - [GitHub Docs - OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect)
 - [Jenkins - Pipeline](https://www.jenkins.io/doc/book/pipeline/)
+- [Jenkins - Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
 - [Jenkins - Controller Isolation](https://www.jenkins.io/doc/book/security/controller-isolation/)

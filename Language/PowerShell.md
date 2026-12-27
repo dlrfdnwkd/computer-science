@@ -15,7 +15,7 @@ Windows 서버의 서비스, 예약 작업, 배포 스크립트를 다룰 때 �
 | `&&`, `\|\|`, `? :` | 없다 | 있다 |
 | 파일의 기본 인코딩 | 명령마다 다르다 | BOM 없는 UTF-8 |
 
-아래 예시는 둘 모두에서 되는 문법이다.
+아래 예시는 5.1에서도 되는 문법만 썼다.
 
 ### 1. 기본 문법
 ```powershell
@@ -105,7 +105,7 @@ cmd /c exit 3
 
 ```powershell
 $old = (Get-Date).AddDays(-30)
-Get-ChildItem 'D:\logs' -Filter *.log |
+Get-ChildItem 'D:\logs' -Filter *.log -File |
     Where-Object LastWriteTime -lt $old |
     Remove-Item -WhatIf                       # 확인한 뒤 -WhatIf를 뗀다
 ```

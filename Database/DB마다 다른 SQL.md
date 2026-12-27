@@ -15,7 +15,7 @@ Oracle을 쓰던 시스템을 PostgreSQL로 옮기거나, 고객마다 다른 DB
 | 글자 붙이기 | `a \|\| b` | `a + b`, `CONCAT(a, b)` | `a \|\| b` |
 | null이면 대신 | `NVL(a, 0)` | `ISNULL(a, 0)` | `COALESCE(a, 0)` |
 | 지금 시각 | `SYSTIMESTAMP` | `SYSDATETIMEOFFSET()` | `now()` |
-| 저절로 느는 번호 | `IDENTITY`, 시퀀스 | `IDENTITY` | `IDENTITY`, 시퀀스 |
+| 저절로 느는 번호 | `IDENTITY`, 시퀀스 | `IDENTITY`, 시퀀스 | `IDENTITY`, 시퀀스 |
 | 있으면 고치고 없으면 넣기 | `MERGE` | `MERGE` | `INSERT ... ON CONFLICT` |
 
 `COALESCE`는 표준이라 셋 모두에서 된다. 되도록 표준을 쓴다. Oracle 11g까지는 `FETCH FIRST`가 없어 옛 코드에는 `ROWNUM`이 많다. `ROWNUM`은 **정렬하기 전에** 번호를 매기므로, 정렬한 것을 한 번 감싼 뒤에 써야 한다.
@@ -99,5 +99,6 @@ SQL Server에서 조회가 막힌다고 `WITH (NOLOCK)`을 붙이는 일이 흔�
 - [Oracle - SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html)
 - [Oracle - Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html)
 - [SQL Server - ORDER BY](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-order-by-clause-transact-sql)
+- [SQL Server - CREATE SEQUENCE](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql)
 - [SQL Server - Isolation Level](https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql)
 - [PostgreSQL - LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html)

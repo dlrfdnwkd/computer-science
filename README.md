@@ -11,7 +11,7 @@
 ## 배워 온 길
 | 때 | 기록한 것 |
 |---|---|
-| 2019년 | 카메라 두 대로 차종과 번호판 알아보기. YOLO v3와 OpenCV를 내 손으로 돌려 봄([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD)) |
+| 2019년 | 카메라 두 대로 차종과 번호판 알아보기. 세 명이 함께 만들며 YOLO v3와 OpenCV를 다룸([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD)) |
 | 2021년 | 정렬 알고리즘 여섯 가지, OSI 7계층, HTTP와 HTTPS, Web Server와 WAS, HTML |
 | 2022년 | JavaScript 호이스팅 |
 | 2023년~ | [프로그래머스 문제 풀이](Algorithm/Problems/README.md) |
@@ -20,7 +20,7 @@
 <br>
 
 ## 앞으로 배울 것
-정리하면 체크하고 [정리한 것](#정리한-것)으로 옮깁니다.
+정리한 것은 [정리한 것](#정리한-것)으로 옮기고, 직접 해 본 것은 체크해 둡니다.
 
 **직접 해 보기**: 글로만 정리한 것을 손으로 익힌다
 - [ ] 작은 서비스 하나를 Docker로 묶어 실제로 배포하기
@@ -42,7 +42,7 @@
 - [ ] HTTP/3와 QUIC
 
 **AI**
-- [x] 모델을 내 컴퓨터에서 돌려 보기 - 이미지 인식 YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
+- [x] 이미지 인식 모델 직접 돌려 보기 - YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
 - [ ] 작은 언어 모델(LLM)을 내 PC에서 돌리고 크기별로 견준 기록 남기기
 - [ ] 추천 시스템
 - [ ] AI와 법 - 저작권, 개인정보, 규제
