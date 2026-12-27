@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 580" width="560" height="580" role="img" aria-label="버블 정렬이 5, 3, 8, 1, 4를 정렬하는 과정" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>버블 정렬이 5, 3, 8, 1, 4를 정렬하는 과정</title>
+<rect width="560" height="580" rx="10" fill="#ffffff"/>
+<rect x="20" y="16" width="15" height="15" rx="3" fill="#fde68a" stroke="#d97706"/><text x="41" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">비교만 한다</text>
+<rect x="142" y="16" width="15" height="15" rx="3" fill="#fecaca" stroke="#dc2626"/><text x="163" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">비교하고 바꾼다</text>
+<rect x="290" y="16" width="15" height="15" rx="3" fill="#bbf7d0" stroke="#16a34a"/><text x="311" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">자리가 정해졌다</text>
+<text x="20" y="71" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">1회전</text>
+<rect x="96" y="48" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="116.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="142" y="48" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="162.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="48" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="71.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="71" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">5 &gt; 3 → 바꾼다</text>
+<text x="20" y="119" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="96" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="162.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="96" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="208.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="96" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="119.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="119" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">5 &lt; 8 → 그대로</text>
+<text x="20" y="167" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="144" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="144" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="162.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="144" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="208.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="234" y="144" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="254.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="280" y="144" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="300.0" y="167.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="167" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">8 &gt; 1 → 바꾼다</text>
+<text x="20" y="215" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="192" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="192" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="162.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="192" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="234" y="192" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="254.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<rect x="280" y="192" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="300.0" y="215.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<text x="338" y="215" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">8 &gt; 4 → 바꾼다</text>
+<text x="20" y="263" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">2회전</text>
+<rect x="96" y="240" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="116.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="240" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="162.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="240" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="234" y="240" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="280" y="240" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="263.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="263" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">3 &lt; 5 → 그대로</text>
+<text x="20" y="311" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="288" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="288" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="162.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="188" y="288" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="208.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="234" y="288" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="254.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="280" y="288" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="311.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="311" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">5 &gt; 1 → 바꾼다</text>
+<text x="20" y="359" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="336" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="359.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="336" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="162.0" y="359.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="188" y="336" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="208.0" y="359.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="234" y="336" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="254.0" y="359.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="280" y="336" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="359.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="359" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">5 &gt; 4 → 바꾼다</text>
+<text x="20" y="407" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">3회전</text>
+<rect x="96" y="384" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="116.0" y="407.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="142" y="384" width="40" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="162.0" y="407.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="188" y="384" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="208.0" y="407.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="234" y="384" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="407.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="280" y="384" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="407.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="407" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">3 &gt; 1 → 바꾼다</text>
+<text x="20" y="455" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600"></text>
+<rect x="96" y="432" width="40" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="116.0" y="455.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="142" y="432" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="162.0" y="455.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="432" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="208.0" y="455.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="234" y="432" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="455.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="280" y="432" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="455.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="455" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">3 &lt; 4 → 그대로</text>
+<text x="20" y="503" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">4회전</text>
+<rect x="96" y="480" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="116.0" y="503.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="142" y="480" width="40" height="36" rx="5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/><text x="162.0" y="503.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="480" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="208.0" y="503.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="234" y="480" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="503.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="280" y="480" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="503.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="503" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">1 &lt; 3 → 그대로</text>
+<text x="20" y="551" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">끝</text>
+<rect x="96" y="528" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="116.0" y="551.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="142" y="528" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="162.0" y="551.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="188" y="528" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="208.0" y="551.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="234" y="528" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="254.0" y="551.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="280" y="528" width="40" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300.0" y="551.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text>
+<text x="338" y="551" font-size="13.5" text-anchor="start" fill="#334155" font-weight="400">정렬 완료</text>
+</svg>

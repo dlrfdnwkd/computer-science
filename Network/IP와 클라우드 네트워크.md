@@ -30,14 +30,40 @@
 
 클라우드는 이 중 몇 개를 미리 쓴다. AWS는 서브넷마다 5개라서 `/24`에서 251개를 쓸 수 있다.
 
-```python
-import ipaddress
+```java
+import java.util.stream.Stream;
 
-net = ipaddress.ip_network("10.0.1.0/24")
-print(net.num_addresses)                          # 256
-print(ipaddress.ip_address("10.0.1.77") in net)   # True
-print(ipaddress.ip_address("10.0.2.77") in net)   # False
-print(net.overlaps(ipaddress.ip_network("10.0.0.0/16")))   # True: 겹친다
+public class Cidr {
+    static long toNumber(String ip) {                       // 10.0.1.77 -> 32비트 숫자
+        return Stream.of(ip.split("\\.")).mapToLong(Long::parseLong).reduce(0, (a, b) -> a * 256 + b);
+    }
+
+    static long size(String cidr) {                         // /24라면 뒤의 8비트가 자유롭다
+        return 1L << (32 - Integer.parseInt(cidr.split("/")[1]));
+    }
+
+    static long first(String cidr) {
+        long size = size(cidr);
+        return toNumber(cidr.split("/")[0]) / size * size;
+    }
+
+    static boolean contains(String cidr, String ip) {
+        long n = toNumber(ip);
+        return n >= first(cidr) && n < first(cidr) + size(cidr);
+    }
+
+    static boolean overlaps(String a, String b) {
+        return first(a) < first(b) + size(b) && first(b) < first(a) + size(a);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(size("10.0.1.0/24"));                        // 256
+        System.out.println(contains("10.0.1.0/24", "10.0.1.77"));       // true
+        System.out.println(contains("10.0.1.0/24", "10.0.2.77"));       // false
+        System.out.println(overlaps("10.0.1.0/24", "10.0.0.0/16"));     // true
+        // 겹치는 두 네트워크는 서로 연결하기 어렵다
+    }
+}
 ```
 
 나중에 연결할 네트워크끼리 대역이 겹치면 이어 붙이기 어렵다. 처음에 나눠 정한다.

@@ -18,20 +18,29 @@ LLM은 우리 회사의 휴가 규정도, 어제 바뀐 가격도 모른다. 이
 
 얼마나 가까운지는 보통 **코사인 유사도**로 잰다.
 
-```python
-import math
+```java
+public class Cosine {
+    static double cosine(double[] a, double[] b) {
+        double dot = 0, lengthA = 0, lengthB = 0;
+        for (int i = 0; i < a.length; i++) {
+            dot += a[i] * b[i];
+            lengthA += a[i] * a[i];
+            lengthB += b[i] * b[i];
+        }
+        return dot / (Math.sqrt(lengthA) * Math.sqrt(lengthB));
+    }
 
-def cosine(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    return dot / (math.hypot(*a) * math.hypot(*b))
+    public static void main(String[] args) {
+        // 실제 벡터는 수백~수천 개의 숫자다. 이해를 돕기 위해 3개로 줄였다
+        double[] refund   = {0.9, 0.1, 0.0};   // "환불하고 싶어요"
+        double[] money    = {0.8, 0.2, 0.1};   // "돈을 돌려받고 싶어요"
+        double[] delivery = {0.1, 0.9, 0.2};   // "배송이 언제 오나요"
 
-# 실제 벡터는 수백~수천 개의 숫자다. 이해를 돕기 위해 3개로 줄였다
-refund   = [0.9, 0.1, 0.0]   # "환불하고 싶어요"
-money    = [0.8, 0.2, 0.1]   # "돈을 돌려받고 싶어요"
-delivery = [0.1, 0.9, 0.2]   # "배송이 언제 오나요"
-
-print(round(cosine(refund, money), 2))     # 0.98 → 가깝다
-print(round(cosine(refund, delivery), 2))  # 0.21 → 멀다
+        // 1에 가까울수록 뜻이 가깝다
+        System.out.printf("%.2f%n", cosine(refund, money));      // 0.98
+        System.out.printf("%.2f%n", cosine(refund, delivery));   // 0.21
+    }
+}
 ```
 
 ### RAG의 흐름

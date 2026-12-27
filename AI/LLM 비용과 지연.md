@@ -10,16 +10,21 @@
 ### 비용 계산해 보기
 보통 출력 토큰이 입력 토큰보다 비싸다. 아래 단가는 **계산 연습용으로 지어낸 값**이다. 실제 단가는 제공사의 가격표에서 확인한다.
 
-```python
-def cost(input_tokens, output_tokens, calls, in_price, out_price):
-    """단가는 100만 토큰당 달러"""
-    one = (input_tokens * in_price + output_tokens * out_price) / 1_000_000
-    return one * calls
+```java
+public class LlmCost {
+    // 단가는 100만 토큰당 달러
+    static double cost(long inputTokens, long outputTokens, long calls, double inPrice, double outPrice) {
+        double one = (inputTokens * inPrice + outputTokens * outPrice) / 1_000_000;
+        return one * calls;
+    }
 
-# 입력 4,000 + 출력 500 토큰, 하루 1만 번, 단가 2달러/10달러라고 가정
-print(cost(4_000, 500, 10_000, 2, 10))   # 130.0 달러/일
-# 입력을 1,500 토큰으로 줄이면
-print(cost(1_500, 500, 10_000, 2, 10))   # 80.0 달러/일
+    public static void main(String[] args) {
+        // 입력 4,000 + 출력 500 토큰, 하루 1만 번, 단가 2달러/10달러라고 가정
+        System.out.printf("%.1f%n", cost(4_000, 500, 10_000, 2, 10));   // 130.0
+        // 입력을 1,500 토큰으로 줄이면
+        System.out.printf("%.1f%n", cost(1_500, 500, 10_000, 2, 10));   // 80.0
+    }
+}
 ```
 
 ### 지연은 두 가지로 나눠 본다
