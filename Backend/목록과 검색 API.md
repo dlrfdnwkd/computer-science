@@ -123,7 +123,7 @@ Base64는 **암호가 아니다.** 누구나 풀어 본다. 커서에 비밀값�
 
 | 단계 | 쓰는 것 | 알맞은 때 |
 |---|---|---|
-| 1 | `LIKE '노트북%'` + 일반 인덱스 | 앞부분만 맞으면 될 때 |
+| 1 | `LIKE '노트북%'` + 일반 인덱스 | 앞부분만 맞으면 될 때 (PostgreSQL은 로캘에 따라 `text_pattern_ops` 인덱스가 필요하다) |
 | 2 | DB의 검색 기능 (PostgreSQL의 전문 검색, `pg_trgm`) | 수가 많지 않고 단순한 검색 |
 | 3 | 검색 엔진 | 오타, 동의어, 순위, 많은 양이 중요할 때 |
 
@@ -161,6 +161,7 @@ Base64는 **암호가 아니다.** 누구나 풀어 본다. 커서에 비밀값�
 
 ## Reference
 확인 날짜: 2026-12-27
+- [PostgreSQL - Operator Classes](https://www.postgresql.org/docs/current/indexes-opclass.html)
 - [PostgreSQL - LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html)
 - [PostgreSQL - Row and Array Comparisons](https://www.postgresql.org/docs/current/functions-comparisons.html)
 - [PostgreSQL - Full Text Search](https://www.postgresql.org/docs/current/textsearch-intro.html)
