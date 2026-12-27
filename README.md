@@ -2,7 +2,7 @@
 
 **배운 것을 기록하고, 앞으로 배울 것을 적어 두는 저장소**입니다.
 
-2021년 5월 선택 정렬 한 편으로 시작했습니다. 읽은 것을 그대로 옮기지 않고 쉬운 말과 직접 돌려 본 예시로 다시 정리합니다. 정리했다고 다 아는 것은 아니어서, 문서 끝의 질문에 답해 보며 계속 고쳐 나갑니다.
+2021년 5월 선택 정렬 한 편으로 시작했습니다. 읽은 것을 그대로 옮기지 않고 쉬운 말과 실행해 확인한 예시로 다시 정리합니다. 정리했다고 다 아는 것은 아니어서, 문서 끝의 질문에 답해 보며 계속 고쳐 나갑니다.
 
 **[배워 온 길](#배워-온-길)** · **[앞으로 배울 것](#앞으로-배울-것)** · **[정리한 것](#정리한-것)** · **[읽는 순서](#읽는-순서)** · **[문제로 찾기](#지금-겪는-문제로-찾기)**
 
@@ -68,12 +68,12 @@
 #### 알고리즘
 정렬은 이 저장소에서 가장 먼저 쓴 글이다.
 
-- [선택 정렬(Selection Sort)](Algorithm/Sorting-algorithm/%EC%84%A0%ED%83%9D%20%EC%A0%95%EB%A0%AC(Selection%20Sort).md)
-- [삽입 정렬(Insertion Sort)](Algorithm/Sorting-algorithm/%EC%82%BD%EC%9E%85%20%EC%A0%95%EB%A0%AC(Insertion%20Sort).md)
-- [버블 정렬(Bubble Sort)](Algorithm/Sorting-algorithm/%EB%B2%84%EB%B8%94%20%EC%A0%95%EB%A0%AC(Bubble%20Sort).md)
-- [퀵 정렬(Quick Sort)](Algorithm/Sorting-algorithm/%ED%80%B5%20%EC%A0%95%EB%A0%AC(Quick%20Sort).md)
-- [힙 정렬(Heap Sort)](Algorithm/Sorting-algorithm/%ED%9E%99%20%EC%A0%95%EB%A0%AC(Heap%20Sort).md)
-- [합병 정렬(Merge Sort)](Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC(Merge%20Sort).md)
+- [선택 정렬(Selection Sort)](Algorithm/Sorting-algorithm/%EC%84%A0%ED%83%9D%20%EC%A0%95%EB%A0%AC%28Selection%20Sort%29.md)
+- [삽입 정렬(Insertion Sort)](Algorithm/Sorting-algorithm/%EC%82%BD%EC%9E%85%20%EC%A0%95%EB%A0%AC%28Insertion%20Sort%29.md)
+- [버블 정렬(Bubble Sort)](Algorithm/Sorting-algorithm/%EB%B2%84%EB%B8%94%20%EC%A0%95%EB%A0%AC%28Bubble%20Sort%29.md)
+- [퀵 정렬(Quick Sort)](Algorithm/Sorting-algorithm/%ED%80%B5%20%EC%A0%95%EB%A0%AC%28Quick%20Sort%29.md)
+- [힙 정렬(Heap Sort)](Algorithm/Sorting-algorithm/%ED%9E%99%20%EC%A0%95%EB%A0%AC%28Heap%20Sort%29.md)
+- [합병 정렬(Merge Sort)](Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC%28Merge%20Sort%29.md)
 - [탐색 알고리즘](Algorithm/%ED%83%90%EC%83%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98.md) - 이진 탐색, BFS, DFS
 - [재귀와 동적 계획법](Algorithm/%EC%9E%AC%EA%B7%80%EC%99%80%20%EB%8F%99%EC%A0%81%20%EA%B3%84%ED%9A%8D%EB%B2%95.md) - 작게 나누고 기억하기
 - [백트래킹과 그리디](Algorithm/%EB%B0%B1%ED%8A%B8%EB%9E%98%ED%82%B9%EA%B3%BC%20%EA%B7%B8%EB%A6%AC%EB%94%94.md) - 되돌아가며 찾기, 한 번에 고르기
