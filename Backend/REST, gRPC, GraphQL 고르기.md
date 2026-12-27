@@ -16,6 +16,8 @@ GET /members/7 HTTP/1.1
 ```
 
 ```protobuf
+syntax = "proto3";
+
 service OrderService {
   rpc GetOrder (GetOrderRequest) returns (Order);
 }
@@ -23,6 +25,7 @@ message GetOrderRequest { int64 id = 1; }
 message Order {
   int64 id = 1;
   string status = 2;
+  string member_name = 3;
 }
 ```
 
@@ -115,7 +118,8 @@ public class BatchLoad {
 
     static Map<Long, String> many(Set<Long> ids) {               // SELECT ... WHERE id IN (...)
         queries++;
-        return ids.stream().collect(Collectors.toMap(id -> id, MEMBER::get));
+        return ids.stream().filter(MEMBER::containsKey)              // 없는 회원은 건너뛴다
+                .collect(Collectors.toMap(id -> id, MEMBER::get));
     }
 
     public static void main(String[] args) {

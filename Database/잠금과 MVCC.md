@@ -1,6 +1,6 @@
 # 잠금과 MVCC
 
-> **한 줄 요약**: DB는 옛 버전을 남겨 두어 읽는 사람과 쓰는 사람이 서로 기다리지 않게 한다(MVCC). 같은 행을 함께 고칠 때만 잠그고 기다리므로, 트랜잭션은 짧게, 잠그는 순서는 똑같이 한다.
+> **한 줄 요약**: DB는 옛 버전을 남겨 두어 읽는 사람과 쓰는 사람이 서로 기다리지 않게 한다(MVCC). 주로 같은 행을 함께 고칠 때 기다리므로, 트랜잭션은 짧게, 잠그는 순서는 똑같이 한다.
 
 ## 왜 필요한가
 "가끔 주문이 30초씩 걸린다", "어제까지 되던 배치가 교착상태로 죽는다"는 대부분 잠금 이야기다. [격리 수준](트랜잭션과%20격리%20수준.md)이 "무엇이 보이는가"라면, 이 문서는 **"누가 누구를 기다리는가"**를 다룬다. 자세한 동작은 DB마다 다르며 여기서는 PostgreSQL을 기준으로 설명한다.
@@ -29,7 +29,7 @@ sequenceDiagram
 Read Committed에서는 **문장마다** 새로 보므로 두 번째에 9가 보인다.
 
 ### 버전을 고르는 규칙
-각 버전에는 "누가 만들었는지"가 붙어 있다. 내가 시작할 때 **이미 커밋된 것 중 가장 새것**을 고른다. 아주 줄이면 이런 코드다.
+각 버전에는 "누가 만들었는지"가 붙어 있다. 내가 바꾼 것과, 시작할 때 **이미 커밋된 것 중 가장 새것**을 고른다. 아주 줄이면 이런 코드다. 내가 바꾼 경우는 뺐다.
 
 ```java
 import java.util.*;
@@ -116,8 +116,8 @@ public class LockOrder {
 ### 멈췄을 때 보는 순서
 1. 누가 누구를 막고 있는지 본다. PostgreSQL에는 `pg_stat_activity`와 `pg_blocking_pids()`가 있다.
 2. 막고 있는 쪽이 무엇을 하는지 본다. `idle in transaction`이면 **커밋하지 않고 놀고 있는** 것이다. 앱의 버그일 때가 많다.
-3. 끊기 전에 무엇을 하던 것인지 확인한다. 큰 배치를 끊으면 되돌리는 데도 시간이 걸린다.
-4. 다시 생기지 않게 기다리는 시간의 상한(`lock_timeout`)을 둔다.
+3. 끊기 전에 무엇을 하던 것인지 확인한다. 큰 배치를 끊으면 한 일이 모두 취소된다. PostgreSQL에서는 취소된 버전도 나중에 치워야 한다.
+4. 기다리는 쪽에는 `lock_timeout`, 열어 둔 채 노는 트랜잭션에는 `idle_in_transaction_session_timeout`으로 상한을 둔다.
 
 ## 실무에서 자주 하는 실수
 - **트랜잭션 안에서 외부 API를 부르거나 메일을 보낸다.** 그동안 잠금과 DB 연결을 함께 붙잡는다.
@@ -134,7 +134,7 @@ public class LockOrder {
 <details>
 <summary>해설 보기</summary>
 
-1. 그냥 조회라면 주문은 막히지 않는다. 대신 2시간 동안 옛 버전을 치우지 못해 자주 바뀌는 표가 부풀고, DB의 CPU와 디스크를 함께 쓴다. 보고서는 읽기 복제본에서 돌리거나 미리 집계해 둔다.
+1. 그냥 조회라면 주문은 막히지 않는다. 대신 2시간 동안 옛 버전을 치우지 못해 자주 바뀌는 표가 부풀고, DB의 CPU와 디스크를 함께 쓴다. 보고서는 읽기 복제본에서 돌리거나 미리 집계해 둔다. 복제본에서도 긴 조회는 취소될 수 있으니 설정을 확인한다.
 2. 모두가 같은 행을 고치려고 줄을 선다. 한 번에 10ms면 1초에 100명뿐이다. 트랜잭션을 아주 짧게 하고, 그래도 모자라면 쿠폰을 1,000개의 행으로 만들어 `SKIP LOCKED`로 하나씩 집게 한다. 앞에서 [대기열](../Backend/메시지%20큐와%20이벤트.md)로 받는 방법도 있다.
 3. 그 트랜잭션이 한 일은 모두 되돌려졌는데 성공한 것처럼 보인다. 주문이 조용히 사라진다. 처음부터 다시 하고, 정해진 횟수를 넘으면 실패를 알린다.
 
@@ -151,4 +151,6 @@ public class LockOrder {
 - [PostgreSQL - Introduction to MVCC](https://www.postgresql.org/docs/current/mvcc-intro.html)
 - [PostgreSQL - Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
 - [PostgreSQL - SELECT (NOWAIT, SKIP LOCKED)](https://www.postgresql.org/docs/current/sql-select.html)
+- [PostgreSQL - Client Connection Defaults (lock_timeout 등)](https://www.postgresql.org/docs/current/runtime-config-client.html)
+- [PostgreSQL - Hot Standby](https://www.postgresql.org/docs/current/hot-standby.html)
 - [PostgreSQL - Routine Vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html)
