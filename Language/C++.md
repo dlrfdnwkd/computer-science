@@ -8,7 +8,7 @@
 ## 핵심 개념
 
 ### 1. 기본 문법
-아래 예시는 C++23이다. `g++ -std=c++23 -Wall -Wextra main.cpp`로 만든다. `<print>`는 GCC 14부터 있다. 컴파일러가 없다면 [Compiler Explorer](https://godbolt.org/)에서 돌려 본다.
+아래 예시는 C++23이다. `g++ -std=c++23 -Wall -Wextra main.cpp`로 만든다. `<print>`는 GCC 14부터 있고, Windows에서는 명령 끝에 `-lstdc++exp`를 붙인다. 컴파일러가 없다면 [Compiler Explorer](https://godbolt.org/)에서 돌려 본다.
 
 ```cpp
 #include <print>

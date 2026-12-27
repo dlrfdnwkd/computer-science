@@ -64,7 +64,7 @@ CSS는 틀려도 오류가 나지 않는다. 조용히 무시된다. 그래서 �
 @layer app     { .item { color: blue; } }            /* 점수가 낮아도 blue */
 ```
 
-**레이어에 넣지 않은 스타일은 모든 레이어를 이긴다.** 그러니 라이브러리도 레이어에 넣어야 한다: `@import "library.css" layer(library);`. `!important`끼리는 레이어 순서가 거꾸로다.
+**레이어에 넣지 않은 스타일은 모든 레이어를 이긴다.** 그러니 라이브러리도 레이어에 넣어야 한다: `@import "library.css" layer(library);`. `@import`는 파일 맨 위에 적는다. `!important`끼리는 레이어 순서가 거꾸로다.
 
 ### 4. Flexbox: 한 줄로 놓기
 ```css
