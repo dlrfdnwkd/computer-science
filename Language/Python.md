@@ -8,11 +8,11 @@
 | 동적 타입 | 변수에 타입이 정해져 있지 않다 | 짧고 빠르게 쓴다 / 오타를 실행할 때 안다 |
 | 들여쓰기가 문법이다 | `{ }` 대신 공백 4칸 | 누가 써도 모양이 비슷하다 |
 | 라이브러리가 많다 | 데이터, AI, 자동화 | 몇 줄로 많은 일을 한다 |
-| 순수한 계산은 느린 편이다 | 한 줄씩 해석한다 | 무거운 계산은 C로 만든 NumPy 등에 맡긴다 |
+| 순수한 계산은 느린 편이다 | 바이트코드로 바꾼 뒤 해석하며 실행한다 | 무거운 계산은 C로 만든 NumPy 등에 맡긴다 |
 
 **어디에 쓰나**: 데이터 분석, 머신러닝과 AI, 자동화 스크립트, 작은 웹 서버(FastAPI, Django).
 
-**버전**: 2026년 12월 기준 최신은 3.15이고, 3.14까지 버그를 고쳐 준다. 이 문서의 예시는 3.13에서 실행했다.
+**버전**: 2026년 12월 기준 최신은 3.15다. 버그 수정은 3.15와 3.14가 받고, 3.13은 보안 수정만 받는다. 이 문서의 예시는 3.13에서 실행했다.
 
 ## 실행하기
 ```python
@@ -78,6 +78,16 @@ for i, x in enumerate(["가", "나"], start=1):
     print(i, x)
 # 1 가
 # 2 나
+
+n = 0
+while True:
+    n += 1
+    if n == 2:
+        continue           # 이번만 건너뛴다
+    if n > 3:
+        break              # 반복을 끝낸다
+    print(n, end=" ")
+print()                    # 1 3
 
 print("통과" if score > 60 else "탈락")   # 통과
 print(bool([]), bool(""), bool(0), bool("0"))   # False False False True
@@ -209,6 +219,34 @@ print(Point(1, 2), Point(1, 2) == Point(1, 2))   # Point(x=1, y=2) True
 
 `self`는 Java의 `this`다. 메서드의 첫 칸에 직접 적는다.
 
+물려받을 때는 괄호에 부모를 적고, 부모의 것은 `super()`로 부른다.
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def sound(self):
+        return "..."
+
+
+class Dog(Animal):
+    def __init__(self, name, age):
+        super().__init__(name)          # 부모의 준비를 먼저 한다
+        self.age = age
+
+    def sound(self):                    # 바꿔 만든다
+        return "멍멍"
+
+
+for pet in [Animal("이름 모를 동물"), Dog("초코", 3)]:
+    print(pet.name, pet.sound())
+# 이름 모를 동물 ...
+# 초코 멍멍
+```
+
+`sound()`가 있기만 하면 물려받지 않은 객체도 똑같이 쓸 수 있다. 이것을 **덕 타이핑**이라고 한다.
+
 ### 8. 타입 힌트
 적어도 **실행할 때는 검사하지 않는다.** mypy나 Pyright 같은 도구와 편집기가 읽는다.
 
@@ -281,6 +319,8 @@ for part in chunks([1, 2, 3, 4, 5], 2):
 | 계산이 많다 | `ProcessPoolExecutor`, NumPy |
 
 보통의 Python은 **GIL**이라는 잠금 때문에 한 번에 한 스레드만 Python 코드를 실행한다. 그래서 스레드를 늘려도 계산은 빨라지지 않는다. GIL 없는 빌드도 공식 지원되지만 따로 골라 설치해야 하고, 쓰는 라이브러리가 지원하는지 확인해야 한다.
+
+`ProcessPoolExecutor`를 쓰는 코드는 `if __name__ == "__main__":` 안에서 시작한다(12절). 새 프로세스가 내 파일을 다시 불러올 수 있기 때문이다.
 
 ### 12. 파일 나누기
 ```python

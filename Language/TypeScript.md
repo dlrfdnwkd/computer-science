@@ -27,7 +27,13 @@ const message: string = "안녕";
 console.log(message); // 안녕
 ```
 
-`hello.ts`로 저장한다. 최신 Node.js는 `node hello.ts`로 바로 실행한다. 이때는 **타입을 지우기만 하고 검사하지 않는다.** 검사는 `typescript`를 설치한 뒤 `npx tsc --noEmit`으로 따로 한다.
+`hello.ts`로 저장한다. 최신 Node.js는 `node hello.ts`로 바로 실행한다. 이때는 **타입을 지우기만 하고 검사하지 않는다.** 검사는 따로 한다.
+
+```bash
+npm install -D typescript
+npx tsc --noEmit hello.ts     # tsconfig.json이 없는 연습 폴더
+npx tsc --noEmit              # tsconfig.json이 있는 프로젝트
+```
 
 연습 파일 끝에는 `export {};`를 한 줄 둔다. 없으면 `name`처럼 브라우저가 이미 쓰는 이름과 겹쳐 검사 오류가 나거나, 파일 맨 바깥에서 `await`를 쓰지 못할 수 있다.
 
@@ -149,11 +155,24 @@ type User = { id: number; name: string };
 type NewUser = Omit<User, "id">;                  // id를 뺀 타입
 const draft: Partial<NewUser> = {};               // 모두 없어도 되는 타입
 console.log(Object.keys(draft).length);           // 0
+
+const stock: Record<string, number> = { 사과: 3 };  // 키는 글자열, 값은 숫자
+console.log(stock["사과"]);                        // 3
 ```
 
 `type`과 `interface`는 대부분 바꿔 쓸 수 있다. 유니언은 `type`으로만 만든다. 팀에서 하나로 정한다.
 
 ### 7. 좁히기: 확인하면 타입이 정해진다
+```typescript
+function size(x: string | number): number {
+  if (typeof x === "string") return x.length;   // 여기서 x는 글자열
+  return x;                                      // 여기서 x는 숫자
+}
+console.log(size("abc"), size(10));              // 3 10
+```
+
+객체는 **구분하는 필드**를 하나 두고 그 값으로 나눈다.
+
 ```typescript
 type Result =
   | { ok: true; amount: number }
@@ -249,7 +268,13 @@ console.log(results.map(r => r.status));                // [ 'fulfilled', 'rejec
 `await`를 빠뜨리면 값이 아니라 `Promise`가 나온다. 순서와 원리는 [비동기와 이벤트 루프](비동기와%20이벤트%20루프.md)에 있다.
 
 ### 11. 파일 나누기
-`export function add() {}`로 내보내고 `import { add } from "./math.js"`로 가져온다. 타입만 가져올 때는 `import type { User } from "./user.js"`로 적는다. 확장자를 어떻게 적는지는 빌드 도구의 설정에 따라 다르다.
+`export function add() {}`로 내보내고 `import { add } from "./math.ts"`로 가져온다. 타입만 가져올 때는 `import type { User } from "./user.ts"`로 적는다.
+
+| 실행하는 방법 | 적는 확장자 |
+|---|---|
+| Node.js로 `.ts`를 바로 실행 | `./math.ts`. 검사하려면 `tsconfig.json`에서 `allowImportingTsExtensions`를 켠다 |
+| `tsc`로 JavaScript를 만들어 Node.js에서 실행 | 보통 `./math.js` |
+| Vite 같은 화면용 도구 | 도구의 설정을 따른다 |
 
 ## 실무에서 자주 하는 실수
 - **`as`로 오류를 없앤다.** 검사를 끈 것이다. 확인하는 함수를 만든다.
@@ -260,7 +285,7 @@ console.log(results.map(r => r.status));                // [ 'fulfilled', 'rejec
 
 ## 스스로 확인할 질문
 1. 서버 응답을 `as User`로 받았는데 `user.name.length`에서 오류가 났다. 타입이 있는데 왜 막지 못했나?
-2. `type A = { x: number }`인 함수에 `{ x: 1, y: 2 }`를 담은 변수를 넘길 수 있는가? Java와 어떻게 다른가?
+2. `type A = { x: number }`를 받는 함수에 `{ x: 1, y: 2 }`를 담은 변수를 넘길 수 있는가? Java와 어떻게 다른가?
 3. 주문 상태를 `{ paid: boolean; shipped: boolean; canceled: boolean }`으로 적었다. 무엇이 문제인가?
 
 <details>
@@ -268,7 +293,7 @@ console.log(results.map(r => r.status));                // [ 'fulfilled', 'rejec
 
 1. `as`는 검사를 하지 않고, 타입은 실행할 때 사라진다. 서버가 `name`을 빼고 보내면 `undefined`가 된다. 받는 곳에서 모양을 확인한 뒤에 쓴다.
 2. 넘길 수 있다. 필요한 `x`가 있으면 된다. Java는 이름으로 비교하므로 `implements A`라고 적어야 한다. 단, 변수에 담지 않고 `{ x: 1, y: 2 }`를 바로 넘기면 오타를 막으려고 오류를 낸다.
-3. "취소됐는데 배송됨" 같은 말이 안 되는 조합까지 8가지가 생긴다. `status: "paid" | "shipped" | "canceled"`처럼 하나의 유니언으로 적으면 가능한 상태만 남는다.
+3. "취소됐는데 배송됨" 같은 말이 안 되는 조합까지 8가지가 생긴다. `status: "pending" | "paid" | "shipped" | "canceled"`처럼 하나의 유니언으로 적으면 가능한 상태만 남는다.
 
 </details>
 

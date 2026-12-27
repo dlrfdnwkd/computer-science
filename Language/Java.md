@@ -12,7 +12,7 @@
 
 **어디에 쓰나**: 스프링으로 만드는 서버, 대규모 데이터 처리, 안드로이드의 오래된 코드. 잠깐 쓸 스크립트에는 Python이 편하다.
 
-**버전**: 오래 지원하는 버전(LTS)은 17, 21, 25다. 새 프로젝트라면 25, 라이브러리가 아직이라면 21을 본다. 이 문서의 예시는 **17에서도 돌아가고**, 더 새로운 문법에는 버전을 적었다.
+**버전**: 오래 지원하는 버전(LTS) 가운데 최근 것은 17, 21, 25다(8과 11도 LTS지만 오래됐다). 새 프로젝트라면 25, 라이브러리가 아직이라면 21을 본다. 이 문서의 예시는 **17에서도 돌아가고**, 더 새로운 문법에는 버전을 적었다.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,9 @@ public class Hello {
 }
 ```
 
-`Hello.java`로 저장하고 `java Hello.java`를 실행한다. 아래의 짧은 예시는 `main` 안에 넣거나 `jshell`에 붙여 넣는다. Java 25부터는 연습할 때 `void main() { IO.println("안녕"); }`만 써도 된다.
+`Hello.java`로 저장하고 `java Hello.java`를 실행한다. 한글이 깨지면 JDK 21 이상을 쓴다. 17이라면 `java -Dfile.encoding=UTF-8 Hello.java`로 실행한다.
+
+아래의 짧은 예시는 `main` 안에 넣고, `import` 줄은 파일 맨 위로 옮긴다. `class`가 있는 예시는 그 이름으로 파일을 만든다. `jshell`에서는 여러 줄로 이어지는 스트림을 한 줄로 붙여 쓴다. Java 25부터는 연습할 때 `void main() { IO.println("안녕"); }`만 써도 된다.
 
 ## 문법
 
@@ -52,7 +54,7 @@ System.out.println(Integer.MAX_VALUE + 1);   // -2147483648
 ```
 
 - **정수끼리 나누면 소수점 아래를 버린다.** 하나를 `double`로 바꾼다.
-- 범위를 넘으면 오류 없이 음수가 된다. 걱정되면 `Math.addExact`를 쓴다.
+- 범위를 넘으면 오류 없이 **엉뚱한 값**이 된다. 음수일 수도 양수일 수도 있어서 `x < 0`으로는 찾지 못한다. 걱정되면 `Math.addExact`를 쓴다.
 
 **타입은 두 종류다.** `int`, `double`, `boolean` 같은 **기본 타입**은 값을 직접 담는다. `String`, 배열, 클래스 같은 **참조 타입**은 객체가 있는 곳을 가리킨다.
 
@@ -186,7 +188,38 @@ public class AccountExample {
 | `static` | 객체를 만들지 않고 클래스 이름으로 쓴다. 모두가 함께 쓴다 |
 | `final` | 변수는 다시 넣을 수 없고, 메서드는 바꿔 만들 수 없고, 클래스는 상속할 수 없다 |
 
-### 6. record, enum, 인터페이스
+### 6. 인터페이스와 상속
+**인터페이스**는 "이런 일을 할 수 있다"는 약속이고 `implements`로 지킨다. **상속**은 있는 클래스를 물려받는 것이고 `extends`로 적는다. 클래스는 하나만 물려받지만 인터페이스는 여러 개를 지킬 수 있다.
+
+```java
+import java.util.List;
+
+public class GreetExample {
+    interface Greeter { String greet(); }           // 할 수 있는 일만 적는다
+
+    static class Person implements Greeter {
+        protected final String name;
+        Person(String name) { this.name = name; }
+        @Override public String greet() { return "안녕, " + name; }
+    }
+
+    static class Student extends Person {
+        Student(String name) { super(name); }       // 부모의 생성자를 부른다
+        @Override public String greet() { return super.greet() + " 학생"; }   // 바꿔 만든다
+    }
+
+    public static void main(String[] args) {
+        List<Greeter> all = List.of(new Person("kim"), new Student("lee"));
+        for (Greeter g : all) System.out.println(g.greet());
+        // 안녕, kim
+        // 안녕, lee 학생
+    }
+}
+```
+
+부르는 쪽은 `Greeter`만 안다. 실제로 어느 `greet()`가 실행될지는 객체가 정한다(**다형성**). 언제 인터페이스를 나누는지는 [SOLID](../Design/SOLID.md)에, 상속보다 조합이 나은 때는 [객체지향](../Design/객체지향.md)에 있다.
+
+### 7. record, enum, sealed
 ```java
 public class ShapeExample {
     enum Size { SMALL, LARGE }                      // 정해진 값만
@@ -214,9 +247,7 @@ public class ShapeExample {
 
 Java 21부터는 `switch (s) { case Circle c -> ...; case Square q -> ...; }`로 쓴다. 종류를 하나 빠뜨리면 **컴파일이 안 된다.**
 
-인터페이스는 "이런 일을 할 수 있다"는 약속이다. 언제 나누는지는 [SOLID](../Design/SOLID.md)에 있다.
-
-### 7. 람다와 스트림
+### 8. 람다와 스트림
 **람다**는 이름 없는 짧은 함수다. **스트림**은 목록을 거르고 바꾸고 모으는 흐름이다.
 
 ```java
@@ -240,7 +271,7 @@ System.out.println(total);                          // {kim=3500, lee=1000}
 
 단순한 반복이라면 `for`가 더 읽기 쉽다. 스트림 안에서 바깥의 목록을 고치지 않는다.
 
-### 8. null과 Optional
+### 9. null과 Optional
 아무것도 가리키지 않는 값이 `null`이다. `null`에 점을 찍으면 `NullPointerException`이 난다.
 
 ```java
@@ -254,7 +285,7 @@ System.out.println(Objects.requireNonNullElse(users.get(1), "없음"));   // kim
 
 `Optional`은 **"없을 수 있다"는 것을 돌려주는 타입으로 알리는 것**이다. 필드나 매개변수에는 보통 쓰지 않는다. 목록이 비었다면 `null` 대신 빈 목록을 돌려준다.
 
-### 9. 예외
+### 10. 예외
 ```java
 import java.io.*;
 
@@ -277,7 +308,7 @@ try (Resource r = new Resource()) {     // 끝나면 오류가 나도 닫는다
 | 체크 예외 | `IOException`, `SQLException` | `catch`하거나 `throws`로 알려야 컴파일된다 |
 | 언체크 예외 | `NullPointerException`, `IllegalArgumentException` | 대부분 코드의 잘못이다. 고친다 |
 
-### 10. 동시에 실행하기
+### 11. 동시에 실행하기
 ```java
 import java.util.*;
 import java.util.concurrent.*;
@@ -294,7 +325,7 @@ try {
 
 Java 21부터는 기다리는 일이 많을 때 **가상 스레드**(`Executors.newVirtualThreadPerTaskExecutor()`)를 쓸 수 있다. 함께 쓰는 값은 여전히 [동기화](../OS/동기화와%20교착상태.md)해야 한다.
 
-### 11. 파일과 이름 규칙
+### 12. 파일과 이름 규칙
 - `package com.example.order;`는 폴더와 같은 구조다. 다른 패키지의 것은 `import`로 가져온다.
 - 클래스는 `OrderService`, 메서드와 변수는 `totalPrice`, 상수는 `MAX_SIZE`로 쓴다.
 - 라이브러리와 빌드는 Gradle이나 Maven이 맡는다. [의존성 관리](../Design/의존성%20관리.md)를 본다.
