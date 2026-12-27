@@ -87,7 +87,7 @@ public class PoolDemo {
 연결 2개로 100번을 처리했지만, 두 번 돌려주지 않자 바로 멈췄다. 직접 연결을 다룰 때는 반드시 `try (...)`를 쓴다.
 
 ### 스스로를 기다리는 교착
-한 요청이 연결을 **두 개** 쓰면 위험하다. 풀이 10개일 때 10명이 하나씩 쥐고 두 번째를 기다리면 아무도 끝나지 않는다. 스프링의 `REQUIRES_NEW`가 대표적이다. 바깥 트랜잭션의 연결을 쥔 채 새 연결을 빌린다.
+한 요청이 연결을 **두 개** 쓰면 위험하다. 풀이 10개일 때 10명이 하나씩 쥐고 두 번째를 기다리면 시간 제한이 될 때까지 모두 멈춘다. 스프링의 `REQUIRES_NEW`가 대표적이다. 바깥 트랜잭션의 연결을 쥔 채 새 연결을 빌린다.
 
 되도록 하나만 쓰게 바꾼다. 어렵다면 HikariCP 문서의 `스레드 수 × (한 스레드가 쓰는 연결 수 - 1) + 1`이 교착을 피하는 최소 크기다. 10명이 2개씩이면 11개다.
 
@@ -102,7 +102,7 @@ public class PoolDemo {
 - **`@Transactional`을 넓게 건다.** 파일 올리기나 메일 보내기까지 감싸면 그동안 연결을 쥔다.
 - **스프링의 `open-in-view`를 모르고 쓴다.** JPA를 쓰면 기본으로 켜져 있어, 응답을 다 만들 때까지 연결을 쥐고 있을 수 있다.
 - **배치와 화면이 같은 풀을 쓴다.** 배치가 연결을 다 가져가면 화면이 멈춘다. 풀을 나눈다.
-- **가상 스레드로 바꾸고 풀을 그대로 둔다.** 스레드는 만 개, 연결은 열 개라 [기다리는 줄만 길어진다](../Language/Java%20동시성.md).
+- **가상 스레드로 바꾸고 DB로 가는 수를 막지 않는다.** 스레드는 만 개, 연결은 열 개라 기다리는 줄만 길어진다. 풀을 키우지 말고 [`Semaphore`로 동시에 가는 수를 제한한다](../Language/Java%20동시성.md).
 
 ## 스스로 확인할 질문
 1. 풀이 10개이고 트랜잭션 하나가 20ms다. 이론으로 초당 몇 번까지 처리하는가?
@@ -114,7 +114,7 @@ public class PoolDemo {
 
 1. 연결 하나가 1초에 50번이므로 500번이다. 실제로는 요청이 고르게 오지 않으니 그보다 일찍 기다림이 생긴다.
 2. 외부 API를 기다리는 트랜잭션이 연결을 모두 쥐고 있어서, 같은 풀을 쓰는 다른 화면이 연결을 얻지 못한다. 외부 호출을 트랜잭션 밖으로 빼고 짧은 시간 제한을 둔다.
-3. 밤새 쓰지 않은 연결을 DB나 방화벽이 끊었는데 풀은 모르는 경우다. `maxLifetime`을 그쪽의 제한보다 짧게 잡고, 쉬는 연결을 가끔 확인하는 `keepaliveTime`을 살펴본다.
+3. 밤새 쓰지 않은 연결을 DB나 방화벽이 끊었는데 풀은 모르는 경우다. `maxLifetime`을 그쪽의 제한보다 짧게 잡고, 쉬는 연결을 가끔 확인하는 `keepaliveTime`을 살펴본다. 지금 HikariCP는 기본이 각각 30분과 2분이다. 이 값을 끄거나 늘렸는지, DB나 방화벽의 제한이 이보다 짧은지 본다.
 
 </details>
 
@@ -128,4 +128,8 @@ public class PoolDemo {
 확인 날짜: 2026-12-27
 - [HikariCP](https://github.com/brettwooldridge/HikariCP)
 - [HikariCP - About Pool Sizing](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)
+- [HikariCP - MBean Monitoring](https://github.com/brettwooldridge/HikariCP/wiki/MBean-(JMX)-Monitoring-and-Management)
+- [Spring - Transaction Propagation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html)
+- [Spring Boot - SQL Databases](https://docs.spring.io/spring-boot/reference/data/sql.html)
+- [PgBouncer - Features](https://www.pgbouncer.org/features.html)
 - [PostgreSQL - Connections and Authentication](https://www.postgresql.org/docs/current/runtime-config-connection.html)
