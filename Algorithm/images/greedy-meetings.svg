@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 316" width="570" height="316" role="img" aria-label="끝나는 시각이 빠른 회의부터 골라 네 개를 여는 모습" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>끝나는 시각이 빠른 회의부터 골라 네 개를 여는 모습</title>
+<rect width="570" height="316" rx="10" fill="#ffffff"/>
+<rect x="20" y="16" width="15" height="15" rx="3" fill="#bbf7d0" stroke="#16a34a"/><text x="41" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">고른 회의</text>
+<rect x="129" y="16" width="15" height="15" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><text x="150" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">겹쳐서 뺀 회의</text>
+<line x1="60" y1="60" x2="60" y2="306" stroke="#e2e8f0"/><text x="60" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">9시</text>
+<line x1="156" y1="60" x2="156" y2="306" stroke="#e2e8f0"/><text x="156" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">10시</text>
+<line x1="252" y1="60" x2="252" y2="306" stroke="#e2e8f0"/><text x="252" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">11시</text>
+<line x1="348" y1="60" x2="348" y2="306" stroke="#e2e8f0"/><text x="348" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">12시</text>
+<line x1="444" y1="60" x2="444" y2="306" stroke="#e2e8f0"/><text x="444" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">13시</text>
+<line x1="540" y1="60" x2="540" y2="306" stroke="#e2e8f0"/><text x="540" y="54" font-size="13" text-anchor="middle" fill="#475569" font-weight="400">14시</text>
+<text x="24" y="89" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">B</text><rect x="60" y="68" width="96" height="30" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="108" y="88" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="400">9시~10시</text>
+<text x="24" y="129" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">C</text><rect x="156" y="108" width="96" height="30" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="204" y="128" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="400">10시~11시</text>
+<text x="24" y="169" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">A</text><rect x="60" y="148" width="288" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/><text x="204" y="168" font-size="13" text-anchor="middle" fill="#64748b" font-weight="400">9시~12시</text>
+<text x="24" y="209" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">E</text><rect x="252" y="188" width="96" height="30" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="300" y="208" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="400">11시~12시</text>
+<text x="24" y="249" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">D</text><rect x="252" y="228" width="288" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/><text x="396" y="248" font-size="13" text-anchor="middle" fill="#64748b" font-weight="400">11시~14시</text>
+<text x="24" y="289" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">F</text><rect x="444" y="268" width="96" height="30" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="492" y="288" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="400">13시~14시</text>
+</svg>
