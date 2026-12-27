@@ -112,6 +112,12 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 <br>
 
 ## Language
+언어마다 특징과 문법을 실행해 볼 수 있는 예시로 정리했다. 하나를 아는 사람은 비교 문서부터 본다.
+
+- [Java](Language/Java.md) - 특징, 타입, 컬렉션, 클래스, 스트림, 예외
+- [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
+- [Python](Language/Python.md) - 특징, 자료형, 함수, 클래스, 타입 힌트
+- [세 언어 비교](Language/%EC%84%B8%20%EC%96%B8%EC%96%B4%20%EB%B9%84%EA%B5%90.md) - 같은 문제를 세 언어로, 문법 대응표, 헷갈리는 곳
 - [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md)
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
 - [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md)
