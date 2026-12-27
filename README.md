@@ -47,6 +47,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 11. [MCP 서버 만들어 보기](AI/MCP%20%EC%84%9C%EB%B2%84%20%EB%A7%8C%EB%93%A4%EC%96%B4%20%EB%B3%B4%EA%B8%B0.md) - 오가는 메시지를 직접 확인하기
 12. [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) - 틀리고, 느리고, 멈출 때의 설계
 13. [이미지와 문서 읽히기](AI/%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80%20%EB%AC%B8%EC%84%9C%20%EC%9D%BD%ED%9E%88%EA%B8%B0.md) - 읽은 값을 코드로 다시 확인하기
+14. [에이전트 오래 일하게 하기](AI/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EC%98%A4%EB%9E%98%20%EC%9D%BC%ED%95%98%EA%B2%8C%20%ED%95%98%EA%B8%B0.md) - 잊지 않고, 맴돌지 않고, 제대로 끝내게
 
 <br>
 
@@ -73,6 +74,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [합병 정렬(Merge Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC(Merge%20Sort).md)
 - [탐색 알고리즘](Algorithm/%ED%83%90%EC%83%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98.md)
 - [재귀와 동적 계획법](Algorithm/%EC%9E%AC%EA%B7%80%EC%99%80%20%EB%8F%99%EC%A0%81%20%EA%B3%84%ED%9A%8D%EB%B2%95.md)
+- [백트래킹과 그리디](Algorithm/%EB%B0%B1%ED%8A%B8%EB%9E%98%ED%82%B9%EA%B3%BC%20%EA%B7%B8%EB%A6%AC%EB%94%94.md) - 되돌아가며 찾기, 한 번에 고르기
 - [구간을 다루는 방법](Algorithm/%EA%B5%AC%EA%B0%84%EC%9D%84%20%EB%8B%A4%EB%A3%A8%EB%8A%94%20%EB%B0%A9%EB%B2%95.md) - 누적합, 슬라이딩 윈도우, 두 포인터
 - [그래프와 최단 경로](Algorithm/%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80%20%EC%B5%9C%EB%8B%A8%20%EA%B2%BD%EB%A1%9C.md) - 다익스트라, 위상 정렬
 
@@ -104,6 +106,8 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 13. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
 14. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
 15. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
+16. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
+17. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
 
 <br>
 
