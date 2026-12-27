@@ -104,7 +104,8 @@ async function getProducts() {
 |---|---|
 | 모두에게 같고 가끔 바뀜(상품 목록) | `'use cache'`와 `cacheLife` |
 | 요청할 때마다 새로(내 주문) | `<Suspense>`로 감싸 나중에 채운다 |
-| 고친 뒤 바로 보여야 함 | 서버 함수에서 `revalidatePath`를 부르거나, `cacheTag`로 이름을 붙여 두고 `updateTag`나 `revalidateTag`로 알린다 |
+| 고친 뒤 바로 보여야 함 | 서버 함수에서 `revalidatePath`를 부르거나, `cacheTag`로 이름을 붙여 두고 `updateTag`로 알린다 |
+| 조금 늦게 바뀌어도 됨 | `revalidateTag(이름, 'max')`. 옛것을 먼저 보여 주고 뒤에서 새로 만든다 |
 
 개인의 자료를 캐시할 때는 특히 조심한다. 누구의 것인지가 구분되지 않으면 남의 화면이 보인다.
 
@@ -148,6 +149,7 @@ async function getProducts() {
 확인 날짜: 2026-12-27 (확인한 버전 Next.js 16.5. 예시는 실행하지 못하고 공식 문서와 대조했다)
 - [Next.js - 서버와 클라이언트 컴포넌트](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 - [Next.js - 캐시](https://nextjs.org/docs/app/getting-started/caching)
+- [Next.js - updateTag](https://nextjs.org/docs/app/api-reference/functions/updateTag)와 [revalidateTag](https://nextjs.org/docs/app/api-reference/functions/revalidateTag)
 - [Next.js - 자료 바꾸기](https://nextjs.org/docs/app/getting-started/mutating-data)
 - [Next.js - 자료 보안](https://nextjs.org/docs/app/guides/data-security)
 - [Next.js - 직접 운영하기](https://nextjs.org/docs/app/guides/self-hosting)
