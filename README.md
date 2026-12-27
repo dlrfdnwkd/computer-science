@@ -123,6 +123,18 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 
 <br>
 
+## Spring
+Java 백엔드에서 가장 많이 만나는 도구다. 위에서부터 읽는다.
+
+1. [스프링 핵심](Backend/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%95%B5%EC%8B%AC.md) - DI, 프록시, 트랜잭션
+2. [스프링이 요청을 처리하는 과정](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4%20%EC%9A%94%EC%B2%AD%EC%9D%84%20%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 컨테이너, 부트의 자동 설정, 필터와 인터셉터
+3. [AOP](Spring/AOP.md) - 여러 곳에 똑같이 필요한 일을 한곳에
+4. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
+5. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
+6. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
+
+<br>
+
 ## Git
 - [Git 협업](Git/Git%20%ED%98%91%EC%97%85.md)
 
