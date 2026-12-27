@@ -358,6 +358,7 @@ Java 21부터는 기다리는 일이 많을 때 **가상 스레드**(`Executors.
 - [객체지향](../Design/객체지향.md)
 - [스프링 핵심](../Backend/스프링%20핵심.md)
 - [Java 동시성](Java%20동시성.md)
+- [Kotlin](Kotlin.md)
 
 ## Reference
 확인 날짜: 2026-12-27

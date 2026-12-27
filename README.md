@@ -145,10 +145,17 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [Java](Language/Java.md) - 특징, 타입, 컬렉션, 클래스, 스트림, 예외
 - [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
 - [Python](Language/Python.md) - 특징, 자료형, 함수, 클래스, 타입 힌트
+- [Kotlin](Language/Kotlin.md) - Java와 함께 쓰는 짧고 안전한 언어
+- [Go](Language/Go.md) - 단순한 서버와 클라우드 도구, 고루틴
+- [Rust](Language/Rust.md) - 소유권으로 메모리 실수를 막는 언어
+- [C](Language/C.md) - 포인터와 메모리, 모든 것의 바닥
+- [C++](Language/C++.md) - RAII와 스마트 포인터, 요즘 방식으로
 - [세 언어 비교](Language/%EC%84%B8%20%EC%96%B8%EC%96%B4%20%EB%B9%84%EA%B5%90.md) - 같은 문제를 세 언어로, 문법 대응표, 헷갈리는 곳
 - [Java 동시성](Language/Java%20%EB%8F%99%EC%8B%9C%EC%84%B1.md) - 스레드 풀, 결과 합치기, 가상 스레드
 - [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md)
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
+- [CSS](Language/CSS.md) - 박스, 우선순위, Flexbox와 Grid
+- [React](Language/React.md) - 컴포넌트, state, 흔한 useEffect 실수
 - [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md)
 - [JavaScript](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/JavaScript.md)
 - [JVM과 가비지 컬렉션](Language/JVM%EA%B3%BC%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98.md)
