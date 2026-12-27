@@ -115,6 +115,8 @@ Content-Type: application/problem+json
 ## 이어서 읽기
 - [트랜잭션과 격리 수준](../Database/트랜잭션과%20격리%20수준.md)
 - [메시지 큐와 이벤트](메시지%20큐와%20이벤트.md)
+- [목록과 검색 API](목록과%20검색%20API.md)
+- [예외 처리](../Design/예외%20처리.md)
 
 ## Reference
 확인 날짜: 2026-12-26
