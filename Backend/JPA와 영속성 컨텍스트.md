@@ -82,6 +82,7 @@ LAZY 연관을 영속성 컨텍스트가 끝난 뒤 건드리면 `LazyInitializa
 </details>
 
 ## 이어서 읽기
+- [MyBatis](MyBatis.md)
 - [스프링 핵심](스프링%20핵심.md)
 - [실행 계획 읽기](../Database/실행%20계획%20읽기.md)
 
