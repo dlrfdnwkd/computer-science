@@ -48,6 +48,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 12. [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) - 틀리고, 느리고, 멈출 때의 설계
 13. [이미지와 문서 읽히기](AI/%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80%20%EB%AC%B8%EC%84%9C%20%EC%9D%BD%ED%9E%88%EA%B8%B0.md) - 읽은 값을 코드로 다시 확인하기
 14. [에이전트 오래 일하게 하기](AI/%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EC%98%A4%EB%9E%98%20%EC%9D%BC%ED%95%98%EA%B2%8C%20%ED%95%98%EA%B8%B0.md) - 잊지 않고, 맴돌지 않고, 제대로 끝내게
+15. [RAG 검색 품질 높이기](AI/RAG%20%EA%B2%80%EC%83%89%20%ED%92%88%EC%A7%88%20%EB%86%92%EC%9D%B4%EA%B8%B0.md) - 감 대신 숫자로 찾기를 고치기
 
 <br>
 
@@ -61,6 +62,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [예외 처리](Design/%EC%98%88%EC%99%B8%20%EC%B2%98%EB%A6%AC.md) - 실패를 숨기지 않고 알맞게 알리기
 - [코드 리뷰와 결정 기록](Design/%EC%BD%94%EB%93%9C%20%EB%A6%AC%EB%B7%B0%EC%99%80%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) - 작게 올리고, 왜를 남기기
 - [의존성 관리](Design/%EC%9D%98%EC%A1%B4%EC%84%B1%20%EA%B4%80%EB%A6%AC.md) - 남의 코드를 안전하게 쓰기
+- [레거시 코드 고치기](Design/%EB%A0%88%EA%B1%B0%EC%8B%9C%20%EC%BD%94%EB%93%9C%20%EA%B3%A0%EC%B9%98%EA%B8%B0.md) - 지금 동작을 붙잡고 조금씩 바꾸기
 - [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
 
 <br>
@@ -108,6 +110,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 15. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
 16. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
 17. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
+18. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
 
 <br>
 
@@ -123,6 +126,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 2. [해시 테이블](Data-structure/%ED%95%B4%EC%8B%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94.md) - HashMap이 동작하는 방식
 3. [트리와 힙](Data-structure/%ED%8A%B8%EB%A6%AC%EC%99%80%20%ED%9E%99.md) - 순서와 범위, 가장 급한 것 하나
 4. [배열과 연결 리스트, 스택과 큐](Data-structure/%EB%B0%B0%EC%97%B4%EA%B3%BC%20%EC%97%B0%EA%B2%B0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8,%20%EC%8A%A4%ED%83%9D%EA%B3%BC%20%ED%81%90.md) - 모든 자료구조의 바탕
+5. [트라이와 유니온 파인드](Data-structure/%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%99%80%20%EC%9C%A0%EB%8B%88%EC%98%A8%20%ED%8C%8C%EC%9D%B8%EB%93%9C.md) - 앞 글자로 찾기, 같은 묶음인지 묻기
 
 <br>
 

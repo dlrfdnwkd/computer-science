@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 316" width="460" height="316" role="img" aria-label="사과, 사자, 사자왕, 바다를 넣은 트라이" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>사과, 사자, 사자왕, 바다를 넣은 트라이</title>
+<rect width="460" height="316" rx="10" fill="#ffffff"/>
+<rect x="20" y="16" width="15" height="15" rx="3" fill="#bbf7d0" stroke="#16a34a"/><text x="41" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">여기서 낱말이 끝난다</text>
+<rect x="201" y="16" width="15" height="15" rx="3" fill="#bfdbfe" stroke="#2563eb"/><text x="222" y="28" font-size="13" text-anchor="start" fill="#475569" font-weight="400">"사"를 따라간 길</text>
+<line x1="235.70104280056933" y1="82.51158754950184" x2="184.29895719943067" y2="127.48841245049816" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="157.6349639043366" y1="154.42587544494063" x2="122.3650360956634" y2="195.57412455505937" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="182.3650360956634" y1="154.42587544494063" x2="217.6349639043366" y2="195.57412455505937" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="230.0" y1="229.0" x2="230.0" y2="261.0" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="265.56540648986174" y1="80.89578454290324" x2="334.43459351013826" y2="129.10421545709676" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="350.0" y1="159.0" x2="350.0" y2="191.0" stroke="#94a3b8" stroke-width="1.8"/>
+<circle cx="250" cy="70" r="19" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/><text x="250" y="76" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600"></text>
+<circle cx="170" cy="140" r="19" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8"/><text x="170" y="146" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">사</text>
+<circle cx="110" cy="210" r="19" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="110" y="216" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">과</text>
+<circle cx="230" cy="210" r="19" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="230" y="216" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">자</text>
+<circle cx="230" cy="280" r="19" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="230" y="286" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">왕</text>
+<circle cx="350" cy="140" r="19" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/><text x="350" y="146" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">바</text>
+<circle cx="350" cy="210" r="19" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/><text x="350" y="216" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">다</text>
+<text x="282" y="75" font-size="13" text-anchor="start" fill="#475569" font-weight="400">시작</text>
+</svg>
