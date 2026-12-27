@@ -69,6 +69,8 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [합병 정렬(Merge Sort)](https://github.com/dlrfdnwkd/computer-science/blob/main/Algorithm/Sorting-algorithm/%ED%95%A9%EB%B3%91%20%EC%A0%95%EB%A0%AC(Merge%20Sort).md)
 - [탐색 알고리즘](Algorithm/%ED%83%90%EC%83%89%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98.md)
 - [재귀와 동적 계획법](Algorithm/%EC%9E%AC%EA%B7%80%EC%99%80%20%EB%8F%99%EC%A0%81%20%EA%B3%84%ED%9A%8D%EB%B2%95.md)
+- [구간을 다루는 방법](Algorithm/%EA%B5%AC%EA%B0%84%EC%9D%84%20%EB%8B%A4%EB%A3%A8%EB%8A%94%20%EB%B0%A9%EB%B2%95.md) - 누적합, 슬라이딩 윈도우, 두 포인터
+- [그래프와 최단 경로](Algorithm/%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80%20%EC%B5%9C%EB%8B%A8%20%EA%B2%BD%EB%A1%9C.md) - 다익스트라, 위상 정렬
 
 <br>
 
@@ -108,6 +110,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 1. [시간복잡도와 자료구조 선택](Data-structure/%EC%8B%9C%EA%B0%84%EB%B3%B5%EC%9E%A1%EB%8F%84%EC%99%80%20%EC%9E%90%EB%A3%8C%EA%B5%AC%EC%A1%B0%20%EC%84%A0%ED%83%9D.md) - 무엇을 언제 쓸지 고르기
 2. [해시 테이블](Data-structure/%ED%95%B4%EC%8B%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94.md) - HashMap이 동작하는 방식
 3. [트리와 힙](Data-structure/%ED%8A%B8%EB%A6%AC%EC%99%80%20%ED%9E%99.md) - 순서와 범위, 가장 급한 것 하나
+4. [배열과 연결 리스트, 스택과 큐](Data-structure/%EB%B0%B0%EC%97%B4%EA%B3%BC%20%EC%97%B0%EA%B2%B0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8,%20%EC%8A%A4%ED%83%9D%EA%B3%BC%20%ED%81%90.md) - 모든 자료구조의 바탕
 
 <br>
 
@@ -118,6 +121,7 @@ AI 시대에 개발자가 알아 둘 것만 골랐다. AI 도구를 쓰기만 �
 - [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
 - [Python](Language/Python.md) - 특징, 자료형, 함수, 클래스, 타입 힌트
 - [세 언어 비교](Language/%EC%84%B8%20%EC%96%B8%EC%96%B4%20%EB%B9%84%EA%B5%90.md) - 같은 문제를 세 언어로, 문법 대응표, 헷갈리는 곳
+- [Java 동시성](Language/Java%20%EB%8F%99%EC%8B%9C%EC%84%B1.md) - 스레드 풀, 결과 합치기, 가상 스레드
 - [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md)
 - [HTML](https://github.com/dlrfdnwkd/computer-science/blob/main/Language/HTML.md)
 - [문자와 숫자와 시간](Language/%EB%AC%B8%EC%9E%90%EC%99%80%20%EC%88%AB%EC%9E%90%EC%99%80%20%EC%8B%9C%EA%B0%84.md)

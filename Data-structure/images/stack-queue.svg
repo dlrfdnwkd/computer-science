@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" width="640" height="264" role="img" aria-label="A, B, C를 넣었을 때 스택과 큐에서 꺼내는 순서" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>A, B, C를 넣었을 때 스택과 큐에서 꺼내는 순서</title>
+<rect width="640" height="264" rx="10" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<text x="120" y="30" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700">스택: 나중에 넣은 것이 먼저</text>
+<text x="450" y="30" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700">큐: 먼저 넣은 것이 먼저</text>
+<rect x="90" y="84" width="60" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="120.0" y="107.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">C</text>
+<rect x="90" y="126" width="60" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="120.0" y="149.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">B</text>
+<rect x="90" y="168" width="60" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="120.0" y="191.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">A</text>
+<path d="M82 76V214H158V76" fill="none" stroke="#475569" stroke-width="2.5"/>
+<line x1="40" y1="54" x2="100" y2="76" stroke="#2563eb" stroke-width="2"  marker-end="url(#a)"/>
+<text x="20" y="48" font-size="13" text-anchor="start" fill="#334155" font-weight="400">넣기 push</text>
+<line x1="142" y1="76" x2="196" y2="54" stroke="#2563eb" stroke-width="2"  marker-end="url(#a)"/>
+<text x="172" y="48" font-size="13" text-anchor="start" fill="#334155" font-weight="400">꺼내기 pop</text>
+<rect x="372" y="120" width="50" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="397.0" y="143.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">C</text>
+<rect x="428" y="120" width="50" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="453.0" y="143.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">B</text>
+<rect x="484" y="120" width="50" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="509.0" y="143.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">A</text>
+<path d="M364 110H546M364 166H546" stroke="#475569" stroke-width="2.5"/>
+<line x1="316" y1="138" x2="362" y2="138" stroke="#2563eb" stroke-width="2"  marker-end="url(#a)"/>
+<text x="338" y="190" font-size="13" text-anchor="middle" fill="#334155" font-weight="400">뒤에 넣기</text>
+<line x1="546" y1="138" x2="592" y2="138" stroke="#2563eb" stroke-width="2"  marker-end="url(#a)"/>
+<text x="572" y="190" font-size="13" text-anchor="middle" fill="#334155" font-weight="400">앞에서 꺼내기</text>
+<text x="120" y="246" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="600">꺼내는 순서 C → B → A</text>
+<text x="450" y="246" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="600">꺼내는 순서 A → B → C</text>
+</svg>
