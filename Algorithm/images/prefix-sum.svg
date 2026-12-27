@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 216" width="560" height="216" role="img" aria-label="누적합 두 개의 차로 가운데 구간의 합을 구하는 모습" font-family="Pretendard,Noto Sans KR,Malgun Gothic,Apple SD Gothic Neo,sans-serif">
+<title>누적합 두 개의 차로 가운데 구간의 합을 구하는 모습</title>
+<rect width="560" height="216" rx="10" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" text-anchor="start" fill="#1e293b" font-weight="700">2번째부터 4번째까지의 합 = 앞에서 4개의 합 - 앞에서 1개의 합</text>
+<text x="20" y="75" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">값</text>
+<text x="20" y="135" font-size="14" text-anchor="start" fill="#1e293b" font-weight="600">누적합</text>
+<rect x="140" y="52" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="164.0" y="75.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text>
+<rect x="194" y="52" width="48" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="218.0" y="75.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="248" y="52" width="48" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="272.0" y="75.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text>
+<rect x="302" y="52" width="48" height="36" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6"/><text x="326.0" y="75.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">1</text>
+<rect x="356" y="52" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="380.0" y="75.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">5</text>
+<rect x="86" y="112" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="110.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">0</text><text x="110" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">0개</text>
+<rect x="140" y="112" width="48" height="36" rx="5" fill="#fecaca" stroke="#dc2626" stroke-width="1.6"/><text x="164.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">3</text><text x="164" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">1개</text>
+<rect x="194" y="112" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="218.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">4</text><text x="218" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">2개</text>
+<rect x="248" y="112" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="272.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">8</text><text x="272" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">3개</text>
+<rect x="302" y="112" width="48" height="36" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.6"/><text x="326.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">9</text><text x="326" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">4개</text>
+<rect x="356" y="112" width="48" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/><text x="380.0" y="135.5" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="600">14</text><text x="380" y="166" font-size="12" text-anchor="middle" fill="#475569" font-weight="400">5개</text>
+<text x="20" y="198" font-size="15" text-anchor="start" fill="#1e293b" font-weight="600">9 - 3 = 6   (1 + 4 + 1)</text>
+</svg>
