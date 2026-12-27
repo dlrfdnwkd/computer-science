@@ -3,7 +3,7 @@
 > **한 줄 요약**: Zig는 [C](C.md)의 자리를 노리는 작은 언어다. **숨은 것이 없다**가 원칙이라, 메모리를 어디서 얻고 언제 돌려주는지, 어디서 실패할 수 있는지가 코드에 모두 보인다. 아직 1.0 전이라 버전마다 문법이 바뀐다.
 
 ## 어디에 쓰는가
-작고 빠른 도구, 운영체제에 가까운 프로그램, C 라이브러리를 이어 쓰는 일에 쓴다. JavaScript 실행기 Bun과 DB TigerBeetle이 Zig로 시작했다. C와 C++ 코드를 다른 기계용으로 컴파일하는 도구로만 쓰는 곳도 있다.
+작고 빠른 도구, 운영체제에 가까운 프로그램, C 라이브러리를 이어 쓰는 일에 쓴다. 금융 거래용 DB인 TigerBeetle이 Zig로 만들어졌다. C와 C++ 코드를 다른 기계용으로 컴파일하는 도구로만 쓰는 곳도 있다.
 
 지금 업무용으로 고르기보다는 **메모리와 컴파일을 이해하려고** 배우기에 좋다.
 
@@ -151,3 +151,4 @@ Zig는 이미 돌려준 메모리를 쓰는 실수를 컴파일할 때 막아 �
 - [Zig - 받기와 버전](https://ziglang.org/download/)
 - [Zig 언어 문서](https://ziglang.org/documentation/master/)
 - [Zig 살펴보기](https://ziglang.org/learn/overview/)
+- [TigerBeetle](https://github.com/tigerbeetle/tigerbeetle)

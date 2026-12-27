@@ -112,7 +112,7 @@ $st = $pdo->prepare('SELECT id, name FROM member WHERE email = ?');      // 값�
 $st->execute([$email]);
 $row = $st->fetch(PDO::FETCH_ASSOC);
 ?>
-<p><?= htmlspecialchars($row['name'] ?? '없음', ENT_QUOTES) ?></p>
+<p><?= htmlspecialchars($row['name'] ?? '없음') ?></p>
 ```
 
 - 요청마다 새로 시작하므로 한 요청의 변수가 다음 요청에 남지 않는다. 메모리를 조금 흘려도 덜 위험하고, 대신 요청 사이에 남길 것은 DB나 Redis에 둔다. FrankenPHP나 Swoole처럼 계속 떠 있는 방식에서는 이 가정이 깨진다.
@@ -148,4 +148,5 @@ $row = $st->fetch(PDO::FETCH_ASSOC);
 확인 날짜: 2026-12-27 (번호가 붙은 예시는 php.net의 브라우저 실행기(PHP 8.6.0)에서 돌렸다. "웹에서 쓰기" 예시는 실행하지 못했다)
 - [PHP - 지원하는 버전](https://www.php.net/supported-versions.php)
 - [PHP - 비교표](https://www.php.net/manual/en/types.comparisons.php)
+- [PHP - htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php)
 - [PHP - 새 버전 소식](https://www.php.net/releases/)

@@ -29,12 +29,15 @@ app/
 ```tsx
 // app/orders/[id]/page.tsx - 서버에서 돈다
 import { notFound } from 'next/navigation'
-import { findOrder } from '@/lib/orders'
+import { currentUser } from '@/lib/auth'
+import { findOrderOf } from '@/lib/orders'
 import { CancelButton } from './cancel-button'
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const order = await findOrder(id)          // API를 따로 만들지 않고 바로 조회한다
+  const user = await currentUser()
+  if (!user) notFound()                      // 실제로는 로그인 화면으로 보낸다
+  const order = await findOrderOf(user.id, id)   // 서버라서 바로 조회한다. 내 주문만 찾는다
   if (!order) notFound()
   return (
     <main>
@@ -82,7 +85,7 @@ export async function cancelOrder(id: string) {
 }
 ```
 
-함수처럼 부르지만 실제로는 `POST` 요청이다. 버튼을 숨겨도 **누구나 직접 부를 수 있다.** 함수 안에서 로그인, 권한, 입력을 모두 다시 확인한다. 앞의 화면에서 확인했다는 것은 소용없다.
+함수처럼 부르지만 실제로는 `POST` 요청이다. 버튼을 숨겨도 **누구나 직접 부를 수 있다.** 함수 안에서 로그인, 권한, 입력을 모두 다시 확인한다. 앞의 화면에서 확인했다는 것은 소용없다. **조회할 때도** 똑같이 주인을 확인한다. 주소의 숫자는 누구나 바꿀 수 있다.
 
 ### 캐시: 가장 헷갈리는 곳
 버전마다 기본값이 바뀌어 온 부분이라 인터넷의 옛 글이 맞지 않는 일이 많다. 확인일의 새 프로젝트는 **Cache Components** 방식이 켜진 채 만들어진다.
@@ -101,7 +104,7 @@ async function getProducts() {
 |---|---|
 | 모두에게 같고 가끔 바뀜(상품 목록) | `'use cache'`와 `cacheLife` |
 | 요청할 때마다 새로(내 주문) | `<Suspense>`로 감싸 나중에 채운다 |
-| 고친 뒤 바로 보여야 함 | 서버 함수에서 다시 만들라고 알린다 |
+| 고친 뒤 바로 보여야 함 | 서버 함수에서 `revalidatePath`를 부르거나, `cacheTag`로 이름을 붙여 두고 `updateTag`나 `revalidateTag`로 알린다 |
 
 개인의 자료를 캐시할 때는 특히 조심한다. 누구의 것인지가 구분되지 않으면 남의 화면이 보인다.
 
@@ -132,7 +135,7 @@ async function getProducts() {
 
 1. 상태가 필요한 작은 부분만 새 파일로 빼 `'use client'`를 붙이고, 자료는 서버 컴포넌트가 조회해 필요한 값만 넘긴다.
 2. 그렇다. 버튼을 숨기는 것은 보이는 모습일 뿐이고, 서버 함수는 직접 부를 수 있다.
-3. `'use cache'`의 수명, 고친 뒤 다시 만들라고 알렸는지, 앞단의 CDN을 차례로 본다. 결제에서는 화면의 가격을 믿지 않고 서버에서 다시 계산한다.
+3. `'use cache'`의 수명, 고친 뒤 `revalidatePath`나 `updateTag`로 알렸는지, 앞단의 CDN을 차례로 본다. 결제에서는 화면의 가격을 믿지 않고 서버에서 다시 계산한다.
 
 </details>
 
