@@ -158,6 +158,7 @@ flowchart TD
 
 ## 이어서 읽기
 - [TypeScript](TypeScript.md)
+- [Next.js](Next.js.md)
 - [CSS](CSS.md)
 - [비동기와 이벤트 루프](비동기와%20이벤트%20루프.md)
 - [브라우저에 주소를 입력하면](../Network/브라우저에%20주소를%20입력하면.md)

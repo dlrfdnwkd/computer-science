@@ -28,18 +28,9 @@
 - [ ] AI 기능 하나를 만들고 시험지로 점수 재기
 - [ ] 부하를 걸어 병목을 찾고 고친 기록 남기기
 
-**백엔드와 인프라**
-- [ ] Terraform - 서버와 네트워크를 코드로 만들기
-- [ ] 클라우드 핵심 서비스와 비용 읽기
-
 **AI**
 - [x] 이미지 인식 모델 직접 돌려 보기 - YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
 - [ ] 작은 언어 모델(LLM)을 내 PC에서 돌리고 크기별로 견준 기록 남기기
-- [ ] 추천 시스템
-
-**언어와 화면**
-- [ ] PHP, Elixir, Zig
-- [ ] Next.js와 서버 컴포넌트
 
 <br>
 
@@ -126,7 +117,9 @@
 - [Go](Language/Go.md) - 단순한 서버와 클라우드 도구, 고루틴
 - [C#](Language/C%23.md) - LINQ와 async, .NET과 Unity
 - [Ruby](Language/Ruby.md) - 블록과 객체, Rails
+- [PHP](Language/PHP.md) - 요청마다 새로 시작하는 웹 언어
 - [Scala](Language/Scala.md) - 함수형과 JVM, Spark
+- [Elixir](Language/Elixir.md) - 가벼운 프로세스와 다시 살리는 감독자
 
 #### 웹 화면
 
@@ -135,6 +128,7 @@
 - [JavaScript](Language/JavaScript.md) - 비교, 클로저, this, 호이스팅
 - [TypeScript](Language/TypeScript.md) - 특징, 타입 만들기, 좁히기, 비동기
 - [React](Language/React.md) - 컴포넌트, state, 흔한 useEffect 실수
+- [Next.js](Language/Next.js.md) - 서버에서 도는 코드와 브라우저에서 도는 코드
 - [웹 접근성](Web/%EC%9B%B9%20%EC%A0%91%EA%B7%BC%EC%84%B1.md) - 키보드와 낭독기로도 쓸 수 있는 화면
 - [서버가 그리는 화면과 jQuery](Web/%EC%84%9C%EB%B2%84%EA%B0%80%20%EA%B7%B8%EB%A6%AC%EB%8A%94%20%ED%99%94%EB%A9%B4%EA%B3%BC%20jQuery.md) - FreeMarker와 옛 화면을 조금씩 바꾸기
 
@@ -145,6 +139,7 @@
 - [C](Language/C.md) - 포인터와 메모리, 모든 것의 바닥
 - [C++](Language/C++.md) - RAII와 스마트 포인터, 요즘 방식으로
 - [Rust](Language/Rust.md) - 소유권으로 메모리 실수를 막는 언어
+- [Zig](Language/Zig.md) - 숨은 것이 없는 작은 시스템 언어
 - [Bash 셸 스크립트](Language/Bash%20%EC%85%B8%20%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8.md) - 따옴표, 파이프, 안전한 틀
 - [PowerShell](Language/PowerShell.md) - 객체를 넘기는 Windows 자동화
 
@@ -208,10 +203,12 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 2. [컨테이너와 배포](Backend/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EC%99%80%20%EB%B0%B0%ED%8F%AC.md) - 끊김 없이 새 버전으로 바꾸기
 3. [쿠버네티스 기초](Backend/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B8%B0%EC%B4%88.md) - 원하는 상태를 적어 두고 맡기기
 4. [쿠버네티스 깊이 보기](Infra/%EC%BF%A0%EB%B2%84%EB%84%A4%ED%8B%B0%EC%8A%A4%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 상태를 맞추는 원리, 네트워크, 확장, 권한
-5. [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
-6. [관측성](Backend/%EA%B4%80%EC%B8%A1%EC%84%B1.md) - 왜 느린지 데이터로 답하기
-7. [성능 측정과 부하 테스트](Backend/%EC%84%B1%EB%8A%A5%20%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EB%B6%80%ED%95%98%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 평균 대신 느린 쪽 보기
-8. [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) - 당황해도 따라갈 수 있는 순서
+5. [Terraform](Infra/Terraform.md) - 서버를 파일로 적고, 계획을 읽고 바꾸기
+6. [클라우드 비용 읽기](Infra/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%B9%84%EC%9A%A9%20%EC%9D%BD%EA%B8%B0.md) - 무엇이 돈이 되는지 만들기 전에 어림하기
+7. [CI와 CD](Backend/CI%EC%99%80%20CD.md) - 검사와 배포를 자동으로
+8. [관측성](Backend/%EA%B4%80%EC%B8%A1%EC%84%B1.md) - 왜 느린지 데이터로 답하기
+9. [성능 측정과 부하 테스트](Backend/%EC%84%B1%EB%8A%A5%20%EC%B8%A1%EC%A0%95%EA%B3%BC%20%EB%B6%80%ED%95%98%20%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 평균 대신 느린 쪽 보기
+10. [서버 장애 대응](Backend/%EC%84%9C%EB%B2%84%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EC%9D%91.md) - 당황해도 따라갈 수 있는 순서
 
 #### 개발 방식
 
@@ -242,6 +239,7 @@ AI 도구를 쓰는 개발자라면 누구나.
 1. [머신러닝 기초](AI/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%20%EA%B8%B0%EC%B4%88.md) - 학습, 과적합, 정밀도와 재현율
 2. [신경망과 트랜스포머](AI/%EC%8B%A0%EA%B2%BD%EB%A7%9D%EA%B3%BC%20%ED%8A%B8%EB%9E%9C%EC%8A%A4%ED%8F%AC%EB%A8%B8.md) - 어텐션을 직접 계산해 보기
 3. [LLM 기본 원리와 한계](AI/LLM%20%EA%B8%B0%EB%B3%B8%20%EC%9B%90%EB%A6%AC%EC%99%80%20%ED%95%9C%EA%B3%84.md) - 무엇을 맡기고 무엇을 확인할지
+4. [추천 시스템](AI/%EC%B6%94%EC%B2%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md) - 함께 산 상품에서 시작해 실험으로 확인하기
 
 #### AI 기능 만들기
 
@@ -307,3 +305,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 메시지가 밀리거나 순서가 뒤집힌다 | [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 실험이나 평가의 차이가 진짜인지 모르겠다 | [확률과 통계](Math/%ED%99%95%EB%A5%A0%EA%B3%BC%20%ED%86%B5%EA%B3%84.md) |
 | AI 기능을 내놓기 전에 무엇을 확인할지 모르겠다 | [AI와 법](AI/AI%EC%99%80%20%EB%B2%95.md), [AI 기능을 서비스에 넣기](AI/AI%20%EA%B8%B0%EB%8A%A5%EC%9D%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%EC%97%90%20%EB%84%A3%EA%B8%B0.md) |
+| 클라우드 요금이 왜 나왔는지 모르겠다 | [클라우드 비용 읽기](Infra/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EB%B9%84%EC%9A%A9%20%EC%9D%BD%EA%B8%B0.md) |
+| 서버를 똑같이 하나 더 만들어야 한다 | [Terraform](Infra/Terraform.md) |
