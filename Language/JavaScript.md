@@ -197,6 +197,7 @@ import { tax } from "./price.js";
 </details>
 
 ## 이어서 읽기
+- [JavaScript, jQuery, React, Laravel은 무엇이 다른가](언어와%20라이브러리와%20프레임워크.md)
 - [TypeScript](TypeScript.md)
 - [비동기와 이벤트 루프](비동기와%20이벤트%20루프.md)
 - [React](React.md)

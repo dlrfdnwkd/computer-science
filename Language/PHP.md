@@ -140,6 +140,7 @@ $row = $st->fetch(PDO::FETCH_ASSOC);
 </details>
 
 ## 이어서 읽기
+- [JavaScript, jQuery, React, Laravel은 무엇이 다른가](언어와%20라이브러리와%20프레임워크.md)
 - [언어 고르기](언어%20고르기.md)
 - [웹 보안](../Web/웹%20보안.md)
 - [서버가 그리는 화면과 jQuery](../Web/서버가%20그리는%20화면과%20jQuery.md)
