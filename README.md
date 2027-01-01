@@ -116,6 +116,7 @@
 #### 서버와 데이터
 
 - [Java](Language/Java.md) - 특징, 타입, 컬렉션, 클래스, 스트림, 예외
+- [Java 컬렉션 깊이 보기](Language/Java%20%EC%BB%AC%EB%A0%89%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 고르는 법과 실제로 돌려 본 함정 여섯 가지
 - [Java 동시성](Language/Java%20%EB%8F%99%EC%8B%9C%EC%84%B1.md) - 스레드 풀, 결과 합치기, 가상 스레드
 - [JVM과 가비지 컬렉션](Language/JVM%EA%B3%BC%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98.md) - 메모리를 치우는 방법
 - [Kotlin](Language/Kotlin.md) - Java와 함께 쓰는 짧고 안전한 언어
@@ -174,18 +175,19 @@
 4. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
 5. [검색 엔진](Backend/%EA%B2%80%EC%83%89%20%EC%97%94%EC%A7%84.md) - 역색인과 점수, 한국어 자르기
 6. [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) - 누구인지, 해도 되는지 확인하기
-7. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
-8. [Redis 깊이 보기](Backend/Redis%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 자료형, 만료, 꺼지면 사라지는 것
-9. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
-10. [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 파티션, 오프셋, 밀릴 때 보는 순서
-11. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
-12. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
-13. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
-14. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
-15. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
-16. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
-17. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
-18. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
+7. [권한 설계](Backend/%EA%B6%8C%ED%95%9C%20%EC%84%A4%EA%B3%84.md) - 역할과 데이터 범위, 정해지지 않은 것은 막기
+8. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
+9. [Redis 깊이 보기](Backend/Redis%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 자료형, 만료, 꺼지면 사라지는 것
+10. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
+11. [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 파티션, 오프셋, 밀릴 때 보는 순서
+12. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
+13. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
+14. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
+15. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
+16. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
+17. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
+18. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
+19. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
 
 #### 스프링
 Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
@@ -209,9 +211,10 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 1. [시스템 설계 연습](Backend/%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EC%84%A4%EA%B3%84%20%EC%97%B0%EC%8A%B5.md) - 묻고, 어림하고, 막힐 곳만 고치기
 2. [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 3. [분산 시스템 기초](Backend/%EB%B6%84%EC%82%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B8%B0%EC%B4%88.md) - 시계, 락, 사가
-4. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
-5. [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) - 기준 정하기, 중복과 순서, 맞춰 보기
-6. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
+4. [여러 회사가 함께 쓰는 서비스](Backend/%EC%97%AC%EB%9F%AC%20%ED%9A%8C%EC%82%AC%EA%B0%80%20%ED%95%A8%EA%BB%98%20%EC%93%B0%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) - 멀티테넌시. 회사끼리 데이터가 섞이지 않게
+5. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
+6. [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) - 기준 정하기, 중복과 순서, 맞춰 보기
+7. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
 
 #### Docker, 쿠버네티스, 운영
 만든 것을 띄우고 지키는 일.
@@ -241,6 +244,7 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 - [TDD](Design/TDD.md) - 실패하는 테스트 하나에서 시작하는 차례
 - [예외 처리](Design/%EC%98%88%EC%99%B8%20%EC%B2%98%EB%A6%AC.md) - 실패를 숨기지 않고 알맞게 알리기
 - [디버깅](Design/%EB%94%94%EB%B2%84%EA%B9%85.md) - 짐작 대신 좁혀 가며 원인 찾기
+- [요구사항을 일감으로 나누기](Design/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%9D%84%20%EC%9D%BC%EA%B0%90%EC%9C%BC%EB%A1%9C%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 문제 찾기, 얇게 자르기, 끝난 기준 적기
 - [코드 리뷰와 결정 기록](Design/%EC%BD%94%EB%93%9C%20%EB%A6%AC%EB%B7%B0%EC%99%80%20%EA%B2%B0%EC%A0%95%20%EA%B8%B0%EB%A1%9D.md) - 작게 올리고, 왜를 남기기
 - [의존성 관리](Design/%EC%9D%98%EC%A1%B4%EC%84%B1%20%EA%B4%80%EB%A6%AC.md) - 남의 코드를 안전하게 쓰기
 - [레거시 코드 고치기](Design/%EB%A0%88%EA%B1%B0%EC%8B%9C%20%EC%BD%94%EB%93%9C%20%EA%B3%A0%EC%B9%98%EA%B8%B0.md) - 지금 동작을 붙잡고 조금씩 바꾸기
@@ -345,3 +349,6 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 취소된 주문이 발송됐다 | [상태와 이력 다루기](Backend/%EC%83%81%ED%83%9C%EC%99%80%20%EC%9D%B4%EB%A0%A5%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
 | 두 시스템의 값이 다르다 | [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) |
 | 하위 부서나 하위 부품을 모두 구해야 한다 | [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) |
+| 남의 팀 자료가 보인다 | [권한 설계](Backend/%EA%B6%8C%ED%95%9C%20%EC%84%A4%EA%B3%84.md) |
+| 다른 고객사의 데이터가 섞였다 | [여러 회사가 함께 쓰는 서비스](Backend/%EC%97%AC%EB%9F%AC%20%ED%9A%8C%EC%82%AC%EA%B0%80%20%ED%95%A8%EA%BB%98%20%EC%93%B0%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) |
+| 만들었는데 고객이 쓰지 않는다 | [요구사항을 일감으로 나누기](Design/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%9D%84%20%EC%9D%BC%EA%B0%90%EC%9C%BC%EB%A1%9C%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
