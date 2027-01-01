@@ -113,6 +113,7 @@ Content-Type: application/problem+json
 </details>
 
 ## 이어서 읽기
+- [외부 API 부르기](외부%20API%20부르기.md)
 - [트랜잭션과 격리 수준](../Database/트랜잭션과%20격리%20수준.md)
 - [메시지 큐와 이벤트](메시지%20큐와%20이벤트.md)
 - [목록과 검색 API](목록과%20검색%20API.md)

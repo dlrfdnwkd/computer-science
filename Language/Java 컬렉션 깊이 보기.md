@@ -157,6 +157,7 @@ public class Team {
 </details>
 
 ## 이어서 읽기
+- [Java 제네릭 이해하기](Java%20제네릭%20이해하기.md)
 - [Java](Java.md)
 - [해시 테이블](../Data-structure/해시%20테이블.md)
 - [Java 동시성](Java%20동시성.md)

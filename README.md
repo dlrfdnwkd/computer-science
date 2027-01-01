@@ -117,6 +117,7 @@
 
 - [Java](Language/Java.md) - 특징, 타입, 컬렉션, 클래스, 스트림, 예외
 - [Java 컬렉션 깊이 보기](Language/Java%20%EC%BB%AC%EB%A0%89%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 고르는 법과 실제로 돌려 본 함정 여섯 가지
+- [Java 제네릭 이해하기](Language/Java%20%EC%A0%9C%EB%84%A4%EB%A6%AD%20%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0.md) - extends와 super, 실행할 때 사라지는 타입
 - [Java 동시성](Language/Java%20%EB%8F%99%EC%8B%9C%EC%84%B1.md) - 스레드 풀, 결과 합치기, 가상 스레드
 - [JVM과 가비지 컬렉션](Language/JVM%EA%B3%BC%20%EA%B0%80%EB%B9%84%EC%A7%80%20%EC%BB%AC%EB%A0%89%EC%85%98.md) - 메모리를 치우는 방법
 - [Kotlin](Language/Kotlin.md) - Java와 함께 쓰는 짧고 안전한 언어
@@ -212,9 +213,11 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 2. [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 3. [분산 시스템 기초](Backend/%EB%B6%84%EC%82%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B8%B0%EC%B4%88.md) - 시계, 락, 사가
 4. [여러 회사가 함께 쓰는 서비스](Backend/%EC%97%AC%EB%9F%AC%20%ED%9A%8C%EC%82%AC%EA%B0%80%20%ED%95%A8%EA%BB%98%20%EC%93%B0%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) - 멀티테넌시. 회사끼리 데이터가 섞이지 않게
-5. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
-6. [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) - 기준 정하기, 중복과 순서, 맞춰 보기
-7. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
+5. [외부 API 부르기](Backend/%EC%99%B8%EB%B6%80%20API%20%EB%B6%80%EB%A5%B4%EA%B8%B0.md) - 시간 제한의 범위, 실패와 모름 나누기
+6. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
+7. [메일과 알림 보내기](Backend/%EB%A9%94%EC%9D%BC%EA%B3%BC%20%EC%95%8C%EB%A6%BC%20%EB%B3%B4%EB%82%B4%EA%B8%B0.md) - 스팸함을 피하고 한 번만 보내기
+8. [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) - 기준 정하기, 중복과 순서, 맞춰 보기
+9. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
 
 #### Docker, 쿠버네티스, 운영
 만든 것을 띄우고 지키는 일.
@@ -352,3 +355,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 남의 팀 자료가 보인다 | [권한 설계](Backend/%EA%B6%8C%ED%95%9C%20%EC%84%A4%EA%B3%84.md) |
 | 다른 고객사의 데이터가 섞였다 | [여러 회사가 함께 쓰는 서비스](Backend/%EC%97%AC%EB%9F%AC%20%ED%9A%8C%EC%82%AC%EA%B0%80%20%ED%95%A8%EA%BB%98%20%EC%93%B0%EB%8A%94%20%EC%84%9C%EB%B9%84%EC%8A%A4.md) |
 | 만들었는데 고객이 쓰지 않는다 | [요구사항을 일감으로 나누기](Design/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%9D%84%20%EC%9D%BC%EA%B0%90%EC%9C%BC%EB%A1%9C%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
+| 남의 API가 시간 초과됐다. 다시 보내도 되나 | [외부 API 부르기](Backend/%EC%99%B8%EB%B6%80%20API%20%EB%B6%80%EB%A5%B4%EA%B8%B0.md) |
+| 보낸 메일이 스팸함으로 간다 | [메일과 알림 보내기](Backend/%EB%A9%94%EC%9D%BC%EA%B3%BC%20%EC%95%8C%EB%A6%BC%20%EB%B3%B4%EB%82%B4%EA%B8%B0.md) |
