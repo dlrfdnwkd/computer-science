@@ -186,13 +186,18 @@
 #### 스프링
 Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 
-1. [스프링 핵심](Backend/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%95%B5%EC%8B%AC.md) - DI, 프록시, 트랜잭션
-2. [스프링이 요청을 처리하는 과정](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4%20%EC%9A%94%EC%B2%AD%EC%9D%84%20%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 컨테이너, 부트의 자동 설정, 필터와 인터셉터
-3. [AOP](Spring/AOP.md) - 여러 곳에 똑같이 필요한 일을 한곳에
-4. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
-5. [MyBatis](Backend/MyBatis.md) - JPA와의 차이, 안전하게 값 넣기
-6. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
-7. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
+1. [스프링의 특징과 시작 과정](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%98%20%ED%8A%B9%EC%A7%95%EA%B3%BC%20%EC%8B%9C%EC%9E%91%20%EA%B3%BC%EC%A0%95.md) - IoC, DI, PSA와 빈 하나의 일생
+2. [스프링 핵심](Backend/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%95%B5%EC%8B%AC.md) - DI, 프록시, 트랜잭션
+3. [스프링이 요청을 처리하는 과정](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4%20%EC%9A%94%EC%B2%AD%EC%9D%84%20%EC%B2%98%EB%A6%AC%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 컨테이너, 부트의 자동 설정, 필터와 인터셉터
+4. [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 상태 코드로 막힌 자리 짚기
+5. [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) - 실제로 재 본 순서, 어디에 넣을지
+6. [AOP](Spring/AOP.md) - 여러 곳에 똑같이 필요한 일을 한곳에
+7. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
+8. [MyBatis](Backend/MyBatis.md) - JPA와의 차이, 안전하게 값 넣기
+9. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
+10. [시큐리티가 인증하는 과정](Spring/%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EA%B0%80%20%EC%9D%B8%EC%A6%9D%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 401과 403이 갈리는 곳
+11. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
+12. [API 게이트웨이](Spring/API%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4.md) - 여러 서비스 앞의 정문에 맡길 일
 
 #### 큰 시스템
 
@@ -326,3 +331,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 오래된 로그를 지우는 데 너무 오래 걸린다 | [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
 | 정규식 하나에 CPU가 가득 찼다 | [문자열 찾기와 정규식](Algorithm/%EB%AC%B8%EC%9E%90%EC%97%B4%20%EC%B0%BE%EA%B8%B0%EC%99%80%20%EC%A0%95%EA%B7%9C%EC%8B%9D.md) |
 | AI, 머신러닝, 딥러닝, LLM이 헷갈린다 | [AI, 머신러닝, 딥러닝, LLM은 무엇이 다른가](AI/AI%EC%99%80%20%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC%20%EB%94%A5%EB%9F%AC%EB%8B%9D%EA%B3%BC%20LLM.md) |
+| 필터와 인터셉터 중 어디에 넣을지 모르겠다 | [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) |
+| 컨트롤러에 닿기도 전에 400이나 404가 난다 | [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
