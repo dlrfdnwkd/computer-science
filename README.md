@@ -247,10 +247,13 @@ AI 도구를 쓰는 개발자라면 누구나.
 
 #### AI가 동작하는 원리
 
-1. [머신러닝 기초](AI/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%20%EA%B8%B0%EC%B4%88.md) - 학습, 과적합, 정밀도와 재현율
-2. [신경망과 트랜스포머](AI/%EC%8B%A0%EA%B2%BD%EB%A7%9D%EA%B3%BC%20%ED%8A%B8%EB%9E%9C%EC%8A%A4%ED%8F%AC%EB%A8%B8.md) - 어텐션을 직접 계산해 보기
-3. [LLM 기본 원리와 한계](AI/LLM%20%EA%B8%B0%EB%B3%B8%20%EC%9B%90%EB%A6%AC%EC%99%80%20%ED%95%9C%EA%B3%84.md) - 무엇을 맡기고 무엇을 확인할지
-4. [추천 시스템](AI/%EC%B6%94%EC%B2%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md) - 함께 산 상품에서 시작해 실험으로 확인하기
+1. [AI, 머신러닝, 딥러닝, LLM은 무엇이 다른가](AI/AI%EC%99%80%20%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC%20%EB%94%A5%EB%9F%AC%EB%8B%9D%EA%B3%BC%20LLM.md) - 각 말의 정의와 나누는 기준
+2. [머신러닝 기초](AI/%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%20%EA%B8%B0%EC%B4%88.md) - 학습, 과적합, 정밀도와 재현율
+3. [딥러닝 기초](AI/%EB%94%A5%EB%9F%AC%EB%8B%9D%20%EA%B8%B0%EC%B4%88.md) - 스스로 배우는 과정, CNN부터 확산 모델까지
+4. [신경망과 트랜스포머](AI/%EC%8B%A0%EA%B2%BD%EB%A7%9D%EA%B3%BC%20%ED%8A%B8%EB%9E%9C%EC%8A%A4%ED%8F%AC%EB%A8%B8.md) - 어텐션을 직접 계산해 보기
+5. [LLM 기본 원리와 한계](AI/LLM%20%EA%B8%B0%EB%B3%B8%20%EC%9B%90%EB%A6%AC%EC%99%80%20%ED%95%9C%EA%B3%84.md) - 무엇을 맡기고 무엇을 확인할지
+6. [추천 시스템](AI/%EC%B6%94%EC%B2%9C%20%EC%8B%9C%EC%8A%A4%ED%85%9C.md) - 함께 산 상품에서 시작해 실험으로 확인하기
+7. [AI 용어 사전](AI/AI%20%EC%9A%A9%EC%96%B4%20%EC%82%AC%EC%A0%84.md) - 막힐 때 찾아보는 말
 
 #### AI 기능 만들기
 
@@ -322,3 +325,4 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 기획자와 개발자가 같은 말을 다르게 쓴다 | [도메인 주도 설계(DDD)](Design/%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A3%BC%EB%8F%84%20%EC%84%A4%EA%B3%84.md) |
 | 오래된 로그를 지우는 데 너무 오래 걸린다 | [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
 | 정규식 하나에 CPU가 가득 찼다 | [문자열 찾기와 정규식](Algorithm/%EB%AC%B8%EC%9E%90%EC%97%B4%20%EC%B0%BE%EA%B8%B0%EC%99%80%20%EC%A0%95%EA%B7%9C%EC%8B%9D.md) |
+| AI, 머신러닝, 딥러닝, LLM이 헷갈린다 | [AI, 머신러닝, 딥러닝, LLM은 무엇이 다른가](AI/AI%EC%99%80%20%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC%20%EB%94%A5%EB%9F%AC%EB%8B%9D%EA%B3%BC%20LLM.md) |
