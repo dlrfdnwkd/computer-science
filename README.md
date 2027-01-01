@@ -116,6 +116,7 @@
 #### 서버와 데이터
 
 - [Java](Language/Java.md) - 특징, 타입, 컬렉션, 클래스, 스트림, 예외
+- [Java는 어떻게 바뀌었나](Language/Java%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B0%94%EB%80%8C%EC%97%88%EB%82%98.md) - 8에서 25까지, 옛 코드와 새 코드
 - [Java 컬렉션 깊이 보기](Language/Java%20%EC%BB%AC%EB%A0%89%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 고르는 법과 실제로 돌려 본 함정 여섯 가지
 - [Java 제네릭 이해하기](Language/Java%20%EC%A0%9C%EB%84%A4%EB%A6%AD%20%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0.md) - extends와 super, 실행할 때 사라지는 타입
 - [Java 동시성](Language/Java%20%EB%8F%99%EC%8B%9C%EC%84%B1.md) - 스레드 풀, 결과 합치기, 가상 스레드
@@ -157,16 +158,18 @@
 #### 데이터베이스
 
 1. [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) - 그럴듯하게 틀린 결과 피하기
-2. [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
-3. [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) - 조직도, 부품 구성(BOM), 재귀 쿼리
-4. [인덱스](Database/%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) - 느린 조회의 원인을 찾고 고치기
-5. [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md) - 느린 쿼리를 짐작 없이 고치기
-6. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
-7. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
-8. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
-9. [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 파티셔닝으로 오래된 자료 한 번에 버리기
-10. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
-11. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+2. [통계와 보고서 SQL](Database/%ED%86%B5%EA%B3%84%EC%99%80%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20SQL.md) - 빈 날 채우기, 누적, 비율이 틀리는 까닭
+3. [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
+4. [겹치지 않는 번호 만들기](Database/%EA%B2%B9%EC%B9%98%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EB%B2%88%ED%98%B8%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 자동 증가, UUID, 문서 번호
+5. [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) - 조직도, 부품 구성(BOM), 재귀 쿼리
+6. [인덱스](Database/%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) - 느린 조회의 원인을 찾고 고치기
+7. [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md) - 느린 쿼리를 짐작 없이 고치기
+8. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
+9. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
+10. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
+11. [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 파티셔닝으로 오래된 자료 한 번에 버리기
+12. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
+13. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
 
 #### API와 서버
 
@@ -357,3 +360,6 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 만들었는데 고객이 쓰지 않는다 | [요구사항을 일감으로 나누기](Design/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD%EC%9D%84%20%EC%9D%BC%EA%B0%90%EC%9C%BC%EB%A1%9C%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
 | 남의 API가 시간 초과됐다. 다시 보내도 되나 | [외부 API 부르기](Backend/%EC%99%B8%EB%B6%80%20API%20%EB%B6%80%EB%A5%B4%EA%B8%B0.md) |
 | 보낸 메일이 스팸함으로 간다 | [메일과 알림 보내기](Backend/%EB%A9%94%EC%9D%BC%EA%B3%BC%20%EC%95%8C%EB%A6%BC%20%EB%B3%B4%EB%82%B4%EA%B8%B0.md) |
+| 화면과 엑셀의 합계가 다르다 | [통계와 보고서 SQL](Database/%ED%86%B5%EA%B3%84%EC%99%80%20%EB%B3%B4%EA%B3%A0%EC%84%9C%20SQL.md) |
+| 같은 문서 번호가 두 개 생겼다 | [겹치지 않는 번호 만들기](Database/%EA%B2%B9%EC%B9%98%EC%A7%80%20%EC%95%8A%EB%8A%94%20%EB%B2%88%ED%98%B8%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) |
+| 이 Java 문법이 우리 버전에서 되나 | [Java는 어떻게 바뀌었나](Language/Java%EB%8A%94%20%EC%96%B4%EB%96%BB%EA%B2%8C%20%EB%B0%94%EB%80%8C%EC%97%88%EB%82%98.md) |
