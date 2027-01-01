@@ -133,13 +133,13 @@ public class Team {
 목록은 얼었지만 **안에 든 객체**까지 얼지는 않는다. 안의 것도 바뀌지 않게 하려면 `record`처럼 바뀌지 않는 것을 담는다.
 
 ### 자바 21부터: 처음과 끝
-`getFirst()`, `getLast()`, `reversed()`가 `List`, `LinkedHashMap` 등에 생겼다. `list.get(list.size() - 1)`을 쓰지 않아도 된다. 빈 목록에서 부르면 예외가 난다.
+`getFirst()`, `getLast()`, `reversed()`가 `List`, `LinkedHashSet` 등에 생겼다. `list.get(list.size() - 1)`을 쓰지 않아도 된다. `LinkedHashMap`에서는 `firstEntry()`, `lastEntry()`, `reversed()`를 쓴다. 빈 목록에서 `getFirst()`나 `getLast()`를 부르면 예외가 난다.
 
 ## 실무에서 자주 하는 실수
 - **null을 돌려준다.** 결과가 없으면 빈 목록을 준다. 받는 쪽이 검사하지 않아도 된다.
 - **`HashMap`의 순서를 믿는다.** 지금 우연히 맞아 보여도 원소가 늘거나 자바를 올리면 달라질 수 있다.
-- **목록에서 `contains`를 되풀이한다.** 만 건 안에서 만 번 찾으면 1억 번 견준다. `HashSet`으로 바꾼다.
-- **스트림에서 밖의 목록에 `add`한다.** 병렬로 바꾸는 순간 깨진다. `toList`나 `collect`로 모은다.
+- **목록에서 `contains`를 되풀이한다.** 만 건 안에서 만 번 찾으면 많게는 1억 번 견준다. `HashSet`으로 바꾼다.
+- **스트림에서 밖의 목록에 `add`한다.** 병렬로 바꾸면 값이 빠지거나 예외가 날 수 있다. `toList`나 `collect`로 모은다.
 - **조회한 것을 모두 목록에 담는다.** 백만 행이면 메모리가 모자란다. 나눠 읽는다.
 
 ## 스스로 확인할 질문
