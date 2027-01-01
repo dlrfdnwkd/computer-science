@@ -125,13 +125,13 @@ public class TinyDispatcher {
 | 코드 | 어디서 | 먼저 볼 것 |
 |---|---|---|
 | `401`, `403` | 대개 디스패처 **앞의** 시큐리티 필터 | 컨트롤러 로그가 없으면 시큐리티 설정 |
-| `404` | HandlerMapping, 또는 내 코드 | 컨트롤러가 불렸는지 |
+| `404` | HandlerMapping이나 정적 파일 담당, 또는 내 코드 | 컨트롤러가 불렸는지 |
 | `405` | HandlerMapping | 주소는 맞고 GET, POST가 다르다 |
-| `415` | 본문을 읽는 변환기 | 요청의 `Content-Type` |
-| `406` | 응답을 쓰는 변환기 | 요청의 `Accept` |
+| `415` | 본문을 읽는 변환기. `consumes`를 적었다면 HandlerMapping | 요청의 `Content-Type` |
+| `406` | 응답을 쓰는 변환기. `produces`를 적었다면 HandlerMapping | 요청의 `Accept` |
 | `400` | 매개변수 채우기, 검증 | 요청 JSON의 모양, `@Valid` |
 
-시작할 때 어떤 주소가 어느 메서드로 이어졌는지 보려면 `org.springframework.web` 로그를 `DEBUG`나 `TRACE`로 잠시 올린다.
+시작할 때 어떤 주소가 어느 메서드로 이어졌는지 보려면 `org.springframework.web` 로그를 `TRACE`로 잠시 올린다. `DEBUG`에서는 개수만 나온다.
 
 ### 스레드는 어떻게 쓰나
 전통적인 방식에서는 요청 하나를 **톰캣의 스레드 하나가** 필터부터 응답까지 맡는다. 컨트롤러 안에서 10초를 기다리면 스레드도 10초 동안 묶인다. 모두 묶이면 새 요청은 줄을 선다([프로세스와 스레드](../OS/프로세스와%20스레드.md)).
@@ -142,7 +142,7 @@ WebFlux는 `DispatcherServlet`이 아니라 `DispatcherHandler`를 쓰는 다른
 
 ## 실무에서 자주 하는 실수
 - **컨트롤러에 `try-catch`를 되풀이한다.** `@RestControllerAdvice`에 모은다.
-- **`@ExceptionHandler(Exception.class)` 하나로 모두 `200`에 담는다.** 부르는 쪽과 감시 도구가 실패를 모른다. 알맞은 상태 코드를 쓴다.
+- **`@ExceptionHandler(Exception.class)` 하나로 모두 `200`에 담는다.** 부르는 쪽과 감시 도구가 실패를 모른다. 알맞은 상태 코드를 쓴다. 이렇게 모두 잡으면 없는 주소의 `NoResourceFoundException`(404)과 `@PreAuthorize`의 거절(403)까지 삼켜 `500`이 되기도 한다. 스프링의 예외는 `ResponseEntityExceptionHandler`에 맡기고, `AccessDeniedException`은 다시 던진다.
 - **오류의 `getMessage()`를 그대로 내보낸다.** SQL이나 안쪽 주소가 샌다. 자세한 것은 로그에만 남긴다.
 - **`/orders/{id}`와 `/orders/new`가 부딪칠까 걱정해 이상한 주소를 만든다.** 스프링은 더 구체적인 쪽을 고른다. 같은 정도로 맞는 둘이 있으면 오류로 알린다.
 
@@ -156,7 +156,7 @@ WebFlux는 `DispatcherServlet`이 아니라 `DispatcherHandler`를 쓰는 다른
 
 1. 요청의 `Content-Type`이 `application/json`인지 본다. 본문을 객체로 바꿀 변환기를 찾지 못한 것이다.
 2. 처리하는 쪽의 모양이 여러 가지라서다. 새로운 모양이 생겨도 어댑터만 더하면 디스패처는 그대로다.
-3. 시큐리티 필터가 디스패처 서블릿보다 앞에서 막았기 때문이다. 시큐리티의 `AccessDeniedHandler`에서 응답을 정한다.
+3. 시큐리티 필터가 디스패처 서블릿보다 앞에서 막았기 때문이다. 시큐리티의 `AccessDeniedHandler`에서 응답을 정한다. `@PreAuthorize`에서 난 거절은 다르다. 디스패처 안쪽이라 advice가 먼저 받는다.
 
 </details>
 

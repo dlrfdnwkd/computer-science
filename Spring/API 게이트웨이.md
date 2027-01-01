@@ -49,9 +49,11 @@ spring:
                 - StripPrefix=1                     # /api/orders/7 → /orders/7
 ```
 
-버전에 따라 설정 이름이 바뀌었다. 옛 글의 `spring.cloud.gateway.routes`를 그대로 옮기지 말고 쓰는 버전의 문서를 본다.
+`X-User-Id`를 지우는 일은 **모든 길에** 필요하다. 길을 더할 때 빠뜨리지 않도록 모든 길에 걸리는 `default-filters`에 두는 편이 낫다.
 
-두 가지 종류가 있다. **WebFlux**판은 Netty에서 돌고 서블릿 컨테이너에서는 돌지 않는다. **WebMVC**판은 익숙한 서블릿 방식이다. 둘의 스타터와 설정 이름이 다르므로 하나를 고르고 섞지 않는다.
+위는 WebFlux판의 설정이다. 버전에 따라 설정 이름이 바뀌었다. 옛 글의 `spring.cloud.gateway.routes`를 그대로 옮기지 말고 쓰는 버전의 문서를 본다.
+
+두 가지 종류가 있다. **WebFlux**판(`spring-cloud-starter-gateway-server-webflux`)은 Netty에서 돌고 서블릿 컨테이너에서는 돌지 않는다. **WebMVC**판(`spring-cloud-starter-gateway-server-webmvc`)은 익숙한 서블릿 방식이다. 둘의 스타터와 설정 이름이 다르므로 하나를 고르고 섞지 않는다.
 
 ### 작게 만들어 보기
 ```java
@@ -90,7 +92,7 @@ public class TinyGateway {
     public static void main(String[] args) {
         List<Route> routes = List.of(
             new Route("orders", "http://order-service:8080", path("/api/orders"), List.of(removeHeader("X-User-Id"), strip(1))),
-            new Route("products", "http://product-service:8080", path("/api/products"), List.of(strip(1))));
+            new Route("products", "http://product-service:8080", path("/api/products"), List.of(removeHeader("X-User-Id"), strip(1))));
         System.out.println(send(routes, new Request("/api/orders/7", Map.of("x-user-id", "admin", "Accept", "json"))));
         System.out.println(send(routes, new Request("/api/products", Map.of())));
         System.out.println(send(routes, new Request("/api/orders-old", Map.of())));
@@ -116,7 +118,7 @@ public class TinyGateway {
 2. **게이트웨이를 여러 대 둔다.** 하나가 죽으면 모두 멈춘다.
 3. **시간 제한을 둔다.** 느린 서비스 하나가 게이트웨이의 연결을 모두 붙잡으면 멀쩡한 서비스까지 막힌다. 바깥의 제한은 안쪽보다 조금 길게 둔다.
 4. **다시 시도는 조심한다.** 결제 같은 POST를 다시 보내면 두 번 처리될 수 있다([확장과 장애 대비](../Backend/확장과%20장애%20대비.md)).
-5. **`X-Forwarded-For`를 아무에게서나 믿지 않는다.** 누구나 지어낼 수 있다. 믿는 프록시를 설정으로 정한다.
+5. **`X-Forwarded-For`를 아무에게서나 믿지 않는다.** 누구나 지어낼 수 있다. 믿는 프록시를 `spring.cloud.gateway.server.webflux.trusted-proxies`에 정규식으로 정한다.
 
 WebFlux판에서는 적은 수의 스레드가 많은 요청을 번갈아 맡는다. 필터 안에서 **기다리는 코드**(JDBC 조회, `Thread.sleep`)를 쓰면 다른 요청까지 함께 멈춘다.
 
@@ -157,4 +159,5 @@ WebFlux판에서는 적은 수의 스레드가 많은 요청을 번갈아 맡는
 - [Spring Cloud Gateway - 낱말](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/glossary.html)
 - [Spring Cloud Gateway - 동작 방식](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)
 - [Spring Cloud Gateway - 조건](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/request-predicates-factories.html)
+- [Spring Cloud Gateway - 모든 길에 거는 필터](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/default-filters.html)
 - [Spring Cloud Gateway - 전달 헤더](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/httpheadersfilters.html)
