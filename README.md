@@ -293,6 +293,7 @@ AI 도구를 쓰는 개발자라면 누구나.
 버그가 있는 코드를 돌려 틀린 결과를 보고, 고친 뒤 정답과 비교한다.
 
 - [백엔드 버그 잡기](Practice/%EB%B0%B1%EC%97%94%EB%93%9C%20%EB%B2%84%EA%B7%B8%20%EC%9E%A1%EA%B8%B0.md) - 두 번 결제, 남의 주문, 느린 목록, 장부와 다른 매출
+- [업무 시스템 버그 잡기](Practice/%EC%97%85%EB%AC%B4%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EB%B2%84%EA%B7%B8%20%EC%9E%A1%EA%B8%B0.md) - 남은 주문, 두 번 나간 환불, 되살아난 거래처, 모자란 볼트, 사라진 데이터
 - [SQL 버그 잡기](Practice/SQL%20%EB%B2%84%EA%B7%B8%20%EC%9E%A1%EA%B8%B0.md) - 그럴듯하게 틀리는 쿼리 셋과 직접 써 보는 문제 둘
 - [AI 기능 버그 잡기](Practice/AI%20%EA%B8%B0%EB%8A%A5%20%EB%B2%84%EA%B7%B8%20%EC%9E%A1%EA%B8%B0.md) - 모델이 아니라 둘러싼 코드의 문제 네 개
 
@@ -340,6 +341,10 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 필터와 인터셉터 중 어디에 넣을지 모르겠다 | [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) |
 | 컨트롤러에 닿기도 전에 400이나 404가 난다 | [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 언어, 라이브러리, 프레임워크가 헷갈린다 | [JavaScript, jQuery, React, Laravel은 무엇이 다른가](Language/%EC%96%B8%EC%96%B4%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%EC%99%80%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC.md) |
+| 오류가 났는데 저장이 남아 있다 | [스프링 트랜잭션 깊이 보기](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
+| 취소된 주문이 발송됐다 | [상태와 이력 다루기](Backend/%EC%83%81%ED%83%9C%EC%99%80%20%EC%9D%B4%EB%A0%A5%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
+| 두 시스템의 값이 다르다 | [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) |
+| 하위 부서나 하위 부품을 모두 구해야 한다 | [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) |
 | 오류가 났는데 저장이 남아 있다 | [스프링 트랜잭션 깊이 보기](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 취소된 주문이 발송됐다 | [상태와 이력 다루기](Backend/%EC%83%81%ED%83%9C%EC%99%80%20%EC%9D%B4%EB%A0%A5%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
 | 두 시스템의 값이 다르다 | [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) |
