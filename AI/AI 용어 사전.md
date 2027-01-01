@@ -118,5 +118,8 @@ public class ModelSize {
 
 ## Reference
 확인 날짜: 2027-01-01 (예시는 Java 17에서 실행)
+
+추론 모델, 오픈 웨이트, SLM은 아래 용어집에 정의가 없어 널리 쓰이는 뜻으로 풀었다.
+
 - [Google - 머신러닝 용어집](https://developers.google.com/machine-learning/glossary)
 - [OSI - 오픈 소스 AI의 정의](https://opensource.org/ai/open-source-ai-definition)
