@@ -105,6 +105,8 @@
 #### 언어 전체를 보는 글
 무엇부터 볼지 모르겠다면 첫 번째 글부터.
 
+- [JavaScript, jQuery, React, Laravel은 무엇이 다른가](Language/%EC%96%B8%EC%96%B4%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%EC%99%80%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC.md) - 언어, 라이브러리, 프레임워크를 가르는 기준
+- [웹 기술 이름 사전](Language/%EC%9B%B9%20%EA%B8%B0%EC%88%A0%20%EC%9D%B4%EB%A6%84%20%EC%82%AC%EC%A0%84.md) - Vue, Next.js, Vite, Django… 이름의 정체
 - [언어 고르기](Language/%EC%96%B8%EC%96%B4%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 만들 것으로 고르기, 언어끼리 견주기
 - [세 언어 비교](Language/%EC%84%B8%20%EC%96%B8%EC%96%B4%20%EB%B9%84%EA%B5%90.md) - 같은 문제를 세 언어로, 문법 대응표, 헷갈리는 곳
 - [비동기와 이벤트 루프](Language/%EB%B9%84%EB%8F%99%EA%B8%B0%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%A3%A8%ED%94%84.md) - 기다리는 동안 다른 일 하기
@@ -333,3 +335,4 @@ AI 도구를 쓰는 개발자라면 누구나.
 | AI, 머신러닝, 딥러닝, LLM이 헷갈린다 | [AI, 머신러닝, 딥러닝, LLM은 무엇이 다른가](AI/AI%EC%99%80%20%EB%A8%B8%EC%8B%A0%EB%9F%AC%EB%8B%9D%EA%B3%BC%20%EB%94%A5%EB%9F%AC%EB%8B%9D%EA%B3%BC%20LLM.md) |
 | 필터와 인터셉터 중 어디에 넣을지 모르겠다 | [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) |
 | 컨트롤러에 닿기도 전에 400이나 404가 난다 | [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
+| 언어, 라이브러리, 프레임워크가 헷갈린다 | [JavaScript, jQuery, React, Laravel은 무엇이 다른가](Language/%EC%96%B8%EC%96%B4%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%EC%99%80%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC.md) |

@@ -157,6 +157,7 @@ flowchart TD
 </details>
 
 ## 이어서 읽기
+- [JavaScript, jQuery, React, Laravel은 무엇이 다른가](언어와%20라이브러리와%20프레임워크.md)
 - [TypeScript](TypeScript.md)
 - [Next.js](Next.js.md)
 - [CSS](CSS.md)

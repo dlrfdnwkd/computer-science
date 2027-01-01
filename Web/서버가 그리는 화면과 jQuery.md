@@ -102,6 +102,7 @@ $("#orders").on("click", ".delete", function () {
 </details>
 
 ## 이어서 읽기
+- [JavaScript, jQuery, React, Laravel은 무엇이 다른가](../Language/언어와%20라이브러리와%20프레임워크.md)
 - [HTML](../Language/HTML.md)
 - [웹 보안](웹%20보안.md)
 - [Web Server vs WAS](Web%20Server%20vs%20WAS.md)
