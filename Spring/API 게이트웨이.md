@@ -49,7 +49,7 @@ spring:
                 - StripPrefix=1                     # /api/orders/7 → /orders/7
 ```
 
-`X-User-Id`를 지우는 일은 **모든 길에** 필요하다. 길을 더할 때 빠뜨리지 않도록 모든 길에 걸리는 `default-filters`에 두는 편이 낫다.
+`X-User-Id`를 지우는 일은 **모든 길에** 필요하다. 길을 더할 때 빠뜨리지 않도록 모든 길에 걸리는 `default-filters`에 두는 편이 낫다. 위의 `routes`와 같은 높이(`spring.cloud.gateway.server.webflux.default-filters`)에 적는다. 공식 문서의 예시에는 옛 위치가 남아 있는데, 5.1.1 소스에서 확인한 이름은 이것이다.
 
 위는 WebFlux판의 설정이다. 버전에 따라 설정 이름이 바뀌었다. 옛 글의 `spring.cloud.gateway.routes`를 그대로 옮기지 말고 쓰는 버전의 문서를 본다.
 
