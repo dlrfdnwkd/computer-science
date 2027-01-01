@@ -156,34 +156,36 @@
 
 1. [SQL 핵심](Database/SQL%20%ED%95%B5%EC%8B%AC.md) - 그럴듯하게 틀린 결과 피하기
 2. [테이블 설계](Database/%ED%85%8C%EC%9D%B4%EB%B8%94%20%EC%84%A4%EA%B3%84.md) - 나중에 고생하지 않는 데이터 만들기
-3. [인덱스](Database/%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) - 느린 조회의 원인을 찾고 고치기
-4. [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md) - 느린 쿼리를 짐작 없이 고치기
-5. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
-6. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
-7. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
-8. [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 파티셔닝으로 오래된 자료 한 번에 버리기
-9. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
-10. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+3. [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) - 조직도, 부품 구성(BOM), 재귀 쿼리
+4. [인덱스](Database/%EC%9D%B8%EB%8D%B1%EC%8A%A4.md) - 느린 조회의 원인을 찾고 고치기
+5. [실행 계획 읽기](Database/%EC%8B%A4%ED%96%89%20%EA%B3%84%ED%9A%8D%20%EC%9D%BD%EA%B8%B0.md) - 느린 쿼리를 짐작 없이 고치기
+6. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
+7. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
+8. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
+9. [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 파티셔닝으로 오래된 자료 한 번에 버리기
+10. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
+11. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
 
 #### API와 서버
 
 1. [API 설계와 멱등성](Backend/API%20%EC%84%A4%EA%B3%84%EC%99%80%20%EB%A9%B1%EB%93%B1%EC%84%B1.md) - 같은 요청이 두 번 와도 안전하게
-2. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
-3. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
-4. [검색 엔진](Backend/%EA%B2%80%EC%83%89%20%EC%97%94%EC%A7%84.md) - 역색인과 점수, 한국어 자르기
-5. [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) - 누구인지, 해도 되는지 확인하기
-6. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
-7. [Redis 깊이 보기](Backend/Redis%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 자료형, 만료, 꺼지면 사라지는 것
-8. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
-9. [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 파티션, 오프셋, 밀릴 때 보는 순서
-10. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
-11. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
-12. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
-13. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
-14. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
-15. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
-16. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
-17. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
+2. [상태와 이력 다루기](Backend/%EC%83%81%ED%83%9C%EC%99%80%20%EC%9D%B4%EB%A0%A5%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 상태 바꾸기, 변경 이력, 소프트 삭제
+3. [REST, gRPC, GraphQL 고르기](Backend/REST,%20gRPC,%20GraphQL%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 유행 대신 부르는 쪽을 보고 정하기
+4. [목록과 검색 API](Backend/%EB%AA%A9%EB%A1%9D%EA%B3%BC%20%EA%B2%80%EC%83%89%20API.md) - 많아져도 느려지지 않는 목록
+5. [검색 엔진](Backend/%EA%B2%80%EC%83%89%20%EC%97%94%EC%A7%84.md) - 역색인과 점수, 한국어 자르기
+6. [인증과 인가](Backend/%EC%9D%B8%EC%A6%9D%EA%B3%BC%20%EC%9D%B8%EA%B0%80.md) - 누구인지, 해도 되는지 확인하기
+7. [캐시](Backend/%EC%BA%90%EC%8B%9C.md) - 빠르게 하되 옛값 문제 다루기
+8. [Redis 깊이 보기](Backend/Redis%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 자료형, 만료, 꺼지면 사라지는 것
+9. [메시지 큐와 이벤트](Backend/%EB%A9%94%EC%8B%9C%EC%A7%80%20%ED%81%90%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8.md) - 나중에 할 일을 안전하게 넘기기
+10. [Kafka 깊이 보기](Backend/Kafka%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 파티션, 오프셋, 밀릴 때 보는 순서
+11. [DB 연결 풀](Backend/DB%20%EC%97%B0%EA%B2%B0%20%ED%92%80.md) - 늘리기 전에 누가 쥐고 있는지 보기
+12. [요청 수 제한](Backend/%EC%9A%94%EC%B2%AD%20%EC%88%98%20%EC%A0%9C%ED%95%9C.md) - 독차지하지 못하게 나누기
+13. [파일 업로드와 웹훅](Backend/%ED%8C%8C%EC%9D%BC%20%EC%97%85%EB%A1%9C%EB%93%9C%EC%99%80%20%EC%9B%B9%ED%9B%85.md) - 밖에서 들어오는 것을 믿지 않기
+14. [엑셀 파일 다루기](Backend/%EC%97%91%EC%85%80%20%ED%8C%8C%EC%9D%BC%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 큰 파일을 흘려 읽고 쓰기
+15. [배치와 예약 작업](Backend/%EB%B0%B0%EC%B9%98%EC%99%80%20%EC%98%88%EC%95%BD%20%EC%9E%91%EC%97%85.md) - 두 번 돌거나 멈춰도 괜찮게
+16. [설정과 비밀값](Backend/%EC%84%A4%EC%A0%95%EA%B3%BC%20%EB%B9%84%EB%B0%80%EA%B0%92.md) - 비밀번호를 코드에 두지 않기
+17. [개인정보 다루기](Backend/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) - 받지 않고, 줄이고, 지우기
+18. [테스트](Backend/%ED%85%8C%EC%8A%A4%ED%8A%B8.md) - 고쳐도 괜찮다는 확신 만들기
 
 #### 스프링
 Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
@@ -194,12 +196,13 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 4. [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 상태 코드로 막힌 자리 짚기
 5. [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) - 실제로 재 본 순서, 어디에 넣을지
 6. [AOP](Spring/AOP.md) - 여러 곳에 똑같이 필요한 일을 한곳에
-7. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
-8. [MyBatis](Backend/MyBatis.md) - JPA와의 차이, 안전하게 값 넣기
-9. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
-10. [시큐리티가 인증하는 과정](Spring/%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EA%B0%80%20%EC%9D%B8%EC%A6%9D%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 401과 403이 갈리는 곳
-11. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
-12. [API 게이트웨이](Spring/API%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4.md) - 여러 서비스 앞의 정문에 맡길 일
+7. [스프링 트랜잭션 깊이 보기](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) - 롤백되는 때와 안 되는 때, 전파, 커밋 뒤의 일
+8. [JPA와 영속성 컨텍스트](Backend/JPA%EC%99%80%20%EC%98%81%EC%86%8D%EC%84%B1%20%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8.md) - 쿼리가 몇 번 나가는지 알고 쓰기
+9. [MyBatis](Backend/MyBatis.md) - JPA와의 차이, 안전하게 값 넣기
+10. [스프링 시큐리티와 JWT](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EC%99%80%20JWT.md) - 누구인지 확인하고, 해도 되는지 막기
+11. [시큐리티가 인증하는 과정](Spring/%EC%8B%9C%ED%81%90%EB%A6%AC%ED%8B%B0%EA%B0%80%20%EC%9D%B8%EC%A6%9D%ED%95%98%EB%8A%94%20%EA%B3%BC%EC%A0%95.md) - 401과 403이 갈리는 곳
+12. [MSA와 스프링](Spring/MSA%EC%99%80%20%EC%8A%A4%ED%94%84%EB%A7%81.md) - 나눌 때 얻는 것과 내는 값
+13. [API 게이트웨이](Spring/API%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4.md) - 여러 서비스 앞의 정문에 맡길 일
 
 #### 큰 시스템
 
@@ -207,7 +210,8 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 2. [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 3. [분산 시스템 기초](Backend/%EB%B6%84%EC%82%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B8%B0%EC%B4%88.md) - 시계, 락, 사가
 4. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
-5. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
+5. [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) - 기준 정하기, 중복과 순서, 맞춰 보기
+6. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
 
 #### Docker, 쿠버네티스, 운영
 만든 것을 띄우고 지키는 일.
@@ -336,3 +340,7 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 필터와 인터셉터 중 어디에 넣을지 모르겠다 | [필터와 인터셉터의 차이](Spring/%ED%95%84%ED%84%B0%EC%99%80%20%EC%9D%B8%ED%84%B0%EC%85%89%ED%84%B0%EC%9D%98%20%EC%B0%A8%EC%9D%B4.md) |
 | 컨트롤러에 닿기도 전에 400이나 404가 난다 | [DispatcherServlet 깊이 보기](Spring/DispatcherServlet%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
 | 언어, 라이브러리, 프레임워크가 헷갈린다 | [JavaScript, jQuery, React, Laravel은 무엇이 다른가](Language/%EC%96%B8%EC%96%B4%EC%99%80%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%EC%99%80%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC.md) |
+| 오류가 났는데 저장이 남아 있다 | [스프링 트랜잭션 깊이 보기](Spring/%EC%8A%A4%ED%94%84%EB%A7%81%20%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%20%EA%B9%8A%EC%9D%B4%20%EB%B3%B4%EA%B8%B0.md) |
+| 취소된 주문이 발송됐다 | [상태와 이력 다루기](Backend/%EC%83%81%ED%83%9C%EC%99%80%20%EC%9D%B4%EB%A0%A5%20%EB%8B%A4%EB%A3%A8%EA%B8%B0.md) |
+| 두 시스템의 값이 다르다 | [다른 시스템과 데이터 맞추기](Backend/%EB%8B%A4%EB%A5%B8%20%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EB%A7%9E%EC%B6%94%EA%B8%B0.md) |
+| 하위 부서나 하위 부품을 모두 구해야 한다 | [트리 구조를 DB에 담는 법](Database/%ED%8A%B8%EB%A6%AC%20%EA%B5%AC%EC%A1%B0%EB%A5%BC%20%EB%8B%B4%EB%8A%94%20%EB%B2%95.md) |
