@@ -56,6 +56,7 @@ public class CallOut {
         String base = "http://127.0.0.1:" + server.getAddress().getPort();
 
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(1)).build();
+        client.send(HttpRequest.newBuilder(URI.create(base + "/error")).build(), HttpResponse.BodyHandlers.ofString());   // 첫 호출은 준비로 느려 따로 한다
         for (String path : new String[]{"/error", "/order", "/slow-body"}) {
             HttpRequest req = HttpRequest.newBuilder(URI.create(base + path)).timeout(Duration.ofMillis(500)).build();
             long t = System.nanoTime();
@@ -73,9 +74,11 @@ public class CallOut {
 
         // 본문까지 포함해 시간을 재는 방법
         HttpRequest req = HttpRequest.newBuilder(URI.create(base + "/slow-body")).build();
+        var call = client.sendAsync(req, HttpResponse.BodyHandlers.ofString());
         try {
-            client.sendAsync(req, HttpResponse.BodyHandlers.ofString()).get(500, TimeUnit.MILLISECONDS);
+            call.get(500, TimeUnit.MILLISECONDS);
         } catch (TimeoutException e) {
+            call.cancel(true);                                 // 그만 기다리는 것과 그만두는 것은 다르다
             System.out.println("전체 제한: 시간 초과");
         }
         server.stop(0);
@@ -96,18 +99,18 @@ public class CallOut {
 
 1. **500이어도 예외가 나지 않는다.** 상태 코드를 직접 보지 않으면 오류 글을 정상 응답으로 읽는다. 라이브러리마다 다르니 확인한다.
 2. **시간 초과여도 상대는 주문을 받았다.** 시간 초과는 "실패"가 아니라 "**모름**"이다.
-3. **이 버전의 요청 시간 제한은 본문을 기다리는 시간을 재지 않았다.** 본문까지 재려면 전체 시간을 따로 둔다.
+3. **이 버전의 요청 시간 제한은 본문을 기다리는 시간을 재지 않았다.** 본문까지 재려면 전체 시간을 따로 둔다. 기다리기를 그만둬도 요청은 뒤에서 계속되니 `cancel`로 취소도 한다.
 
 ### 결과를 세 가지로 나눈다
 | 결과 | 예 | 할 일 |
 |---|---|---|
 | **됐다** | 2xx이고 내용도 맞다 | 다음으로 간다 |
 | **안 됐다** | 400, 404, 잔액 부족 | 다시 보내도 같다. 이유를 알린다 |
-| **모른다** | 시간 초과, 끊김, 500, 502, 504 | **상대에게 물어보거나**, 같은 멱등 키로 다시 보낸다 |
+| **모른다** | 시간 초과, 끊김, 500, 502, 504, 처리 중이라는 409 | **상대에게 물어보거나**, 같은 멱등 키로 다시 보낸다 |
 
 "모른다"를 실패로 적고 새 번호로 다시 보내면 결제가 두 번 된다([API 설계와 멱등성](API%20설계와%20멱등성.md)). 결과를 물어볼 조회 API가 있는지 **연동을 시작할 때** 확인한다.
 
-429나 503에는 `Retry-After`가 올 수 있다. 얼마 뒤에 다시 오라는 말이니 따른다.
+429나 503에는 `Retry-After`가 올 수 있다. 얼마 뒤에 다시 오라는 말이니 따른다. 409는 "같은 요청을 아직 처리하는 중"일 수도, "이미 있는 것과 부딪힌다"일 수도 있다. API마다 다르니 문서에서 확인하고, 모르면 "모른다"에 둔다.
 
 ### 부르는 코드를 한곳에 모은다
 ```java
@@ -118,7 +121,7 @@ public class Gateway {
     enum Paid { 됨, 안됨, 모름 }
 
     static Paid read(int status, Map<String, String> body) {
-        if (status >= 500 || status == 408) return Paid.모름;
+        if (status >= 500 || status == 408 || status == 409 || status == 429) return Paid.모름;
         if (status >= 400) return Paid.안됨;
         return switch (body.getOrDefault("result", "")) {
             case "SUCCESS" -> Paid.됨;
@@ -133,11 +136,13 @@ public class Gateway {
         System.out.println(read(200, Map.of("result", "REVIEWING")));   // 모름
         System.out.println(read(200, Map.of()));                        // 모름
         System.out.println(read(504, Map.of()));                        // 모름
+        System.out.println(read(409, Map.of()));                        // 모름
+        System.out.println(read(400, Map.of()));                        // 안됨
     }
 }
 ```
 
-- 상대가 바뀌어도 이 파일만 고친다. 이런 번역 층을 **부패 방지 계층**이라고도 한다([도메인 주도 설계](../Design/도메인%20주도%20설계.md)).
+- 상대가 바뀌어도 이 파일만 고친다. 이런 번역 층을 **부패 방지 계층**이라고도 한다([다른 시스템과 데이터 맞추기](다른%20시스템과%20데이터%20맞추기.md)).
 - 200 안에 실패가 들어 있는 API도 많다. 상태 코드와 내용을 **둘 다** 본다.
 - 처음 보는 칸은 무시하고, 꼭 필요한 칸이 없으면 멈춘다.
 
@@ -177,7 +182,7 @@ public class Gateway {
 - [파일 업로드와 웹훅](파일%20업로드와%20웹훅.md)
 
 ## Reference
-확인 날짜: 2027-01-02 (예시는 Java 17에서 이 PC 안의 가짜 서버로 실행. 다른 버전과 라이브러리에서는 시간을 재는 범위가 다를 수 있다)
+확인 날짜: 2027-01-02 (예시는 Java 17에서 이 PC 안의 가짜 서버로 실행. PC가 바쁘면 시간 초과가 더 나올 수 있다. 다른 버전과 라이브러리에서는 시간을 재는 범위가 다를 수 있다)
 - [Java 17 - HttpClient.Builder](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpClient.Builder.html)
 - [Java 17 - HttpRequest.Builder](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html)
 - [RFC 9110 - HTTP 의미](https://www.rfc-editor.org/rfc/rfc9110.html)
