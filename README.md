@@ -28,11 +28,6 @@
 - [ ] AI 기능 하나를 만들고 시험지로 점수 재기
 - [ ] 부하를 걸어 병목을 찾고 고친 기록 남기기
 
-**글로 정리하기**
-- [ ] LRU 캐시, 블룸 필터, 비트 연산
-- [ ] CQRS와 이벤트 소싱, 큰 테이블 나누기(파티셔닝)
-- [ ] CPU 스케줄링, 정규식, 문자열 찾기
-
 **AI**
 - [x] 이미지 인식 모델 직접 돌려 보기 - YOLO v3([Team_MLD](https://github.com/dlrfdnwkd/Team_MLD))
 - [ ] 작은 언어 모델(LLM)을 내 PC에서 돌리고 크기별로 견준 기록 남기기
@@ -51,6 +46,8 @@
 3. [해시 테이블](Data-structure/%ED%95%B4%EC%8B%9C%20%ED%85%8C%EC%9D%B4%EB%B8%94.md) - HashMap이 동작하는 방식
 4. [트리와 힙](Data-structure/%ED%8A%B8%EB%A6%AC%EC%99%80%20%ED%9E%99.md) - 순서와 범위, 가장 급한 것 하나
 5. [트라이와 유니온 파인드](Data-structure/%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%99%80%20%EC%9C%A0%EB%8B%88%EC%98%A8%20%ED%8C%8C%EC%9D%B8%EB%93%9C.md) - 앞 글자로 찾기, 같은 묶음인지 묻기
+6. [LRU 캐시와 블룸 필터](Data-structure/LRU%20%EC%BA%90%EC%8B%9C%EC%99%80%20%EB%B8%94%EB%A3%B8%20%ED%95%84%ED%84%B0.md) - 오래된 것 버리기, 확실히 없는 것 거르기
+7. [비트 연산](Data-structure/%EB%B9%84%ED%8A%B8%20%EC%97%B0%EC%82%B0.md) - 권한 표시와 네트워크 주소의 속
 
 #### 알고리즘
 정렬은 이 저장소에서 가장 먼저 쓴 글이다.
@@ -66,6 +63,7 @@
 - [백트래킹과 그리디](Algorithm/%EB%B0%B1%ED%8A%B8%EB%9E%98%ED%82%B9%EA%B3%BC%20%EA%B7%B8%EB%A6%AC%EB%94%94.md) - 되돌아가며 찾기, 한 번에 고르기
 - [구간을 다루는 방법](Algorithm/%EA%B5%AC%EA%B0%84%EC%9D%84%20%EB%8B%A4%EB%A3%A8%EB%8A%94%20%EB%B0%A9%EB%B2%95.md) - 누적합, 슬라이딩 윈도우, 두 포인터
 - [그래프와 최단 경로](Algorithm/%EA%B7%B8%EB%9E%98%ED%94%84%EC%99%80%20%EC%B5%9C%EB%8B%A8%20%EA%B2%BD%EB%A1%9C.md) - 다익스트라, 위상 정렬
+- [문자열 찾기와 정규식](Algorithm/%EB%AC%B8%EC%9E%90%EC%97%B4%20%EC%B0%BE%EA%B8%B0%EC%99%80%20%EC%A0%95%EA%B7%9C%EC%8B%9D.md) - KMP, 그리고 서버를 멈추는 정규식
 - [문제 풀이](Algorithm/Problems/README.md) - 프로그래머스 문제와 풀이
 
 #### 운영체제
@@ -77,6 +75,7 @@
 4. [리눅스 기본](OS/%EB%A6%AC%EB%88%85%EC%8A%A4%20%EA%B8%B0%EB%B3%B8.md) - 파일, 권한, 프로세스, 셸
 5. [파일과 입출력](OS/%ED%8C%8C%EC%9D%BC%EA%B3%BC%20%EC%9E%85%EC%B6%9C%EB%A0%A5.md) - 저장했다는 말의 뜻
 6. [컴퓨터 구조](OS/%EC%BB%B4%ED%93%A8%ED%84%B0%20%EA%B5%AC%EC%A1%B0.md) - CPU 캐시가 속도를 바꾸는 까닭
+7. [CPU 스케줄링](OS/CPU%20%EC%8A%A4%EC%BC%80%EC%A4%84%EB%A7%81.md) - 누구를 얼마나 돌릴지 정하기
 
 #### 네트워크와 웹
 요청 하나가 오가는 길.
@@ -160,8 +159,9 @@
 5. [트랜잭션과 격리 수준](Database/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC%20%EA%B2%A9%EB%A6%AC%20%EC%88%98%EC%A4%80.md) - 동시에 바꿔도 값이 깨지지 않게
 6. [잠금과 MVCC](Database/%EC%9E%A0%EA%B8%88%EA%B3%BC%20MVCC.md) - 누가 누구를 기다리는가
 7. [스키마 변경과 백업](Database/%EC%8A%A4%ED%82%A4%EB%A7%88%20%EB%B3%80%EA%B2%BD%EA%B3%BC%20%EB%B0%B1%EC%97%85.md) - 서비스를 멈추지 않고 구조 바꾸기
-8. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
-9. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
+8. [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) - 파티셔닝으로 오래된 자료 한 번에 버리기
+9. [DB마다 다른 SQL](Database/DB%EB%A7%88%EB%8B%A4%20%EB%8B%A4%EB%A5%B8%20SQL.md) - Oracle, SQL Server, PostgreSQL의 함정
+10. [저장소 고르기](Database/%EC%A0%80%EC%9E%A5%EC%86%8C%20%EA%B3%A0%EB%A5%B4%EA%B8%B0.md) - 관계형 DB와 NoSQL 사이에서 정하기
 
 #### API와 서버
 
@@ -200,6 +200,7 @@ Java 백엔드에서 가장 많이 만나는 도구. 위에서부터 읽는다.
 2. [확장과 장애 대비](Backend/%ED%99%95%EC%9E%A5%EA%B3%BC%20%EC%9E%A5%EC%95%A0%20%EB%8C%80%EB%B9%84.md) - 작은 문제가 번지지 않게 막기
 3. [분산 시스템 기초](Backend/%EB%B6%84%EC%82%B0%20%EC%8B%9C%EC%8A%A4%ED%85%9C%20%EA%B8%B0%EC%B4%88.md) - 시계, 락, 사가
 4. [아웃박스와 사가 만들기](Backend/%EC%95%84%EC%9B%83%EB%B0%95%EC%8A%A4%EC%99%80%20%EC%82%AC%EA%B0%80%20%EB%A7%8C%EB%93%A4%EA%B8%B0.md) - 죽었다 살아나도 이어서 끝내기
+5. [CQRS와 이벤트 소싱](Backend/CQRS%EC%99%80%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EC%86%8C%EC%8B%B1.md) - 바꾸기와 보기를 나누고, 일어난 일을 저장하기
 
 #### Docker, 쿠버네티스, 운영
 만든 것을 띄우고 지키는 일.
@@ -319,3 +320,5 @@ AI 도구를 쓰는 개발자라면 누구나.
 | 서버를 똑같이 하나 더 만들어야 한다 | [Terraform](Infra/Terraform.md) |
 | 퍼사드, 어댑터, 프록시가 헷갈린다 | [감싸고 잇는 패턴](Design/%EA%B0%90%EC%8B%B8%EA%B3%A0%20%EC%9E%87%EB%8A%94%20%ED%8C%A8%ED%84%B4.md) |
 | 기획자와 개발자가 같은 말을 다르게 쓴다 | [도메인 주도 설계(DDD)](Design/%EB%8F%84%EB%A9%94%EC%9D%B8%20%EC%A3%BC%EB%8F%84%20%EC%84%A4%EA%B3%84.md) |
+| 오래된 로그를 지우는 데 너무 오래 걸린다 | [큰 테이블 나누기](Database/%ED%81%B0%20%ED%85%8C%EC%9D%B4%EB%B8%94%20%EB%82%98%EB%88%84%EA%B8%B0.md) |
+| 정규식 하나에 CPU가 가득 찼다 | [문자열 찾기와 정규식](Algorithm/%EB%AC%B8%EC%9E%90%EC%97%B4%20%EC%B0%BE%EA%B8%B0%EC%99%80%20%EC%A0%95%EA%B7%9C%EC%8B%9D.md) |
